@@ -111,6 +111,10 @@
   gap: 12px;
   min-height: 0;
 }
+.fe-side.three {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
 
 /* Rutas del módulo con su guard */
 .fe-routes {
@@ -1596,4 +1600,21 @@
   .slide:has(.fe-module, .fe-routemap, .fe-tokens, .fe-palette, .fe-rules2, .fe-kpis) .slide-header {
     zoom: 1.25;
   }
+}
+
+/* Captura pendiente (se completa al agregar el archivo de imagen) */
+.fe-shot-media.missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  border: 2px dashed var(--border-subtle, #cfcfc8);
+  border-radius: 8px;
+  color: var(--text-muted, #8a8a80);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 16px;
+}
+.fe-shot-media.missing::after {
+  content: "Captura pendiente: assets_presentacion/frontend/fe_auditoria.png";
 }

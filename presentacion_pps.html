@@ -403,7 +403,7 @@
             <div class="in-card grow in-person">
             <div class="in-person-head"><span class="in-avatar" style="background: #388e3c">GM</span><div><b>Germán Muñoz</b><span class="in-chip">Backend API</span></div></div>
             <div class="in-section-label">Responsabilidades</div>
-            <ul class="in-list-fill"><li>API RESTful</li><li>JWT con doble token</li><li>Middlewares RBAC</li><li>MercadoPago, Resend, Cloudinary y XLSX</li></ul>
+            <ul class="in-list-fill"><li>API RESTful</li><li>JWT con doble token</li><li>Middlewares RBAC</li><li>MercadoPago, Resend y XLSX</li></ul>
             <div class="in-section-label" style="margin-top: auto">Tecnologías</div>
             <div class="in-chips"><span class="in-chip">Node.js</span><span class="in-chip">Express.js</span></div>
           </div>
@@ -566,9 +566,9 @@
               <span class="slide-block-tag"
                 >Bloque 2 · Arquitectura Lógica</span
               >
-              <h2 class="slide-title">Arquitectura General del Sistema</h2>
+              <h2 class="slide-title">Arquitectura de 3 Capas</h2>
               <p class="slide-subtitle">
-                Patrón MVC desacoplado para web moderna y API RESTful
+                Tres capas desacopladas con el patrón MVC
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-matias">
@@ -576,57 +576,22 @@
               <span>MG · Frontend</span>
             </div>
           </div>
-          <div class="slide-body in-body"><div class="in-flow" style="flex: 1; min-height: 0">
-            <div class="in-tier front"><div class="in-tier-head"><img src="assets_presentacion/logo_react.svg" alt="" /><div><span>Vista</span><b>React 19 + Vite</b></div></div><ul><li>Single Page Application</li><li>Enrutamiento en el cliente</li><li>Material UI v6 responsivo</li><li><code>fetch</code> centralizado en <code>apiFetch</code></li></ul></div>
-            <div class="in-flow-arrow">⇄<small>HTTPS / JSON</small></div>
-            <div class="in-tier back"><div class="in-tier-head"><img src="assets_presentacion/logo_nodejs.svg" alt="" /><div><span>Controlador</span><b>Node.js + Express</b></div></div><ul><li>API RESTful stateless</li><li>Doble JWT y express-validator</li><li>Lógica de negocio</li><li>Pagos y webhooks</li></ul></div>
-            <div class="in-flow-arrow">⇄<small>SQL Pool (mysql2)</small></div>
-            <div class="in-tier db"><div class="in-tier-head"><img src="assets_presentacion/logo_mysql.svg" alt="" /><div><span>Modelo</span><b>MySQL 8.0 · InnoDB</b></div></div><ul><li>Transacciones ACID</li><li>Claves foráneas</li><li>Índices B-Tree y FULLTEXT</li><li>Event Scheduler</li></ul></div>
+          <div class="slide-body in-body">
+            <div class="tl-stack">
+              <div class="tl-layer tl-1"><div class="tl-id"><span class="tl-num">1</span><div><b>Capa de presentación</b><span>Vista · cliente</span></div></div><div class="tl-desc"><p>Portal del socio y panel de administración en el navegador, en cualquier dispositivo.</p><p>Muestra datos y envía pedidos: <strong>no contiene reglas de negocio</strong>.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" /></svg></div></div>
+              <div class="tl-link"><span class="tl-arrow">⇅</span><span>Peticiones y respuestas HTTPS en formato JSON</span></div>
+              <div class="tl-layer tl-2"><div class="tl-id"><span class="tl-num">2</span><div><b>Capa de lógica de negocio</b><span>Controlador · API REST</span></div></div><div class="tl-desc"><p>Recibe cada pedido, <strong>valida permisos por rol</strong> y aplica las reglas del club.</p><p>Es la única que decide qué se guarda y qué se devuelve.</p></div><div class="tl-cron"><div class="tl-cron-head"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" /></svg><b>Tareas programadas (cron jobs)</b></div><ul><li><strong>Cada minuto:</strong> cancela señas vencidas</li><li><strong>Día 1 del mes:</strong> suma la cuota a la deuda</li></ul></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" /></svg></div></div>
+              <div class="tl-link"><span class="tl-arrow">⇅</span><span>Consultas SQL</span></div>
+              <div class="tl-layer tl-3"><div class="tl-id"><span class="tl-num">3</span><div><b>Capa de datos</b><span>Modelo · base de datos</span></div></div><div class="tl-desc"><p>Socios, reservas, cuotas y noticias con <strong>integridad transaccional</strong>.</p><p>Solo la capa de lógica accede a la base.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36v2.81z" /></svg></div></div>
+            </div>
+            <div class="tl-foot">Cada capa habla solo con la de al lado: se puede cambiar una sin tocar las otras.</div>
           </div>
-          <div class="in-services">
-            <div class="in-service"><span class="in-stack-logo">MP</span><div><b>MercadoPago</b><span>Pagos de cuotas y alquileres</span></div></div>
-            <div class="in-service"><img src="assets_presentacion/logo_cloudinary.svg" alt="" /><div><b>Cloudinary</b><span>Imágenes en la nube</span></div></div>
-            <div class="in-service"><span class="in-stack-logo">R</span><div><b>Resend</b><span>Emails transaccionales</span></div></div>
-            <div class="in-service"><img src="assets_presentacion/logo_railway.svg" alt="" /><div><b>Railway</b><span>Despliegue en la nube</span></div></div>
-          </div></div>
         </section>
 
-        <!-- SLIDE 9: STACK TECNOLÓGICO COMPLETO -->
+        <!-- SLIDE 9: ACTORES DEL SISTEMA Y ROLES (RBAC) -->
         <section
           class="slide"
           data-slide="9"
-          data-speaker="german"
-          data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
-        >
-          <div class="slide-header">
-            <div class="slide-meta">
-              <span class="slide-block-tag">Bloque 2 · Tecnologías</span>
-              <h2 class="slide-title">Stack Tecnológico Completo</h2>
-              <p class="slide-subtitle">
-                Ecosistema moderno, mantenible y de alto rendimiento
-              </p>
-            </div>
-            <div class="speaker-subtle-badge speaker-german">
-              <span class="dot"></span>
-              <span>GM · Backend</span>
-            </div>
-          </div>
-          <div class="slide-body in-body"><div class="in-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-            <div class="in-card gold grow"><h3>Frontend</h3><div class="in-stack-list"><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_react.svg" alt="" /></span><div><b>React 19</b><span>Interfaz por componentes</span></div></div><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_materialui.svg" alt="" /></span><div><b>Material UI v6</b><span>Componentes y tema</span></div></div><div class="in-stack-item"><span class="in-stack-logo">V</span><div><b>Vite 7</b><span>Build y servidor de desarrollo</span></div></div><div class="in-stack-item"><span class="in-stack-logo">RR</span><div><b>React Router 7</b><span>Rutas del cliente</span></div></div></div></div>
-            <div class="in-card green grow"><h3>Backend API</h3><div class="in-stack-list"><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_nodejs.svg" alt="" /></span><div><b>Node.js 20</b><span>Entorno de ejecución</span></div></div><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_express.svg" alt="" /></span><div><b>Express 4</b><span>API REST</span></div></div><div class="in-stack-item"><span class="in-stack-logo">JWT</span><div><b>JWT</b><span>Sesiones con doble token</span></div></div><div class="in-stack-item"><span class="in-stack-logo">B</span><div><b>BcryptJS</b><span>Hash de contraseñas</span></div></div><div class="in-stack-item"><span class="in-stack-logo">M</span><div><b>Multer</b><span>Subida de archivos</span></div></div></div></div>
-            <div class="in-card blue grow"><h3>Base de datos</h3><div class="in-stack-list"><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_mysql.svg" alt="" /></span><div><b>MySQL 8.0</b><span>Motor relacional</span></div></div><div class="in-stack-item"><span class="in-stack-logo">DB</span><div><b>InnoDB</b><span>Transacciones ACID</span></div></div><div class="in-stack-item"><span class="in-stack-logo">IX</span><div><b>B-Tree y FULLTEXT</b><span>Índices y búsquedas</span></div></div><div class="in-stack-item"><span class="in-stack-logo">EV</span><div><b>Event Scheduler</b><span>Tareas programadas</span></div></div></div></div>
-            <div class="in-card  grow"><h3>Cloud &amp; QA</h3><div class="in-stack-list"><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_cloudinary.svg" alt="" /></span><div><b>Cloudinary</b><span>Imágenes</span></div></div><div class="in-stack-item"><span class="in-stack-logo"><img src="assets_presentacion/logo_railway.svg" alt="" /></span><div><b>Railway</b><span>Despliegue</span></div></div><div class="in-stack-item"><span class="in-stack-logo">MP</span><div><b>MercadoPago</b><span>Pagos online</span></div></div><div class="in-stack-item"><span class="in-stack-logo">R</span><div><b>Resend</b><span>Emails</span></div></div><div class="in-stack-item"><span class="in-stack-logo">PW</span><div><b>Playwright</b><span>Tests E2E</span></div></div></div></div>
-          </div>
-          <div class="in-grid" style="grid-template-columns: 1fr 1fr; flex: 0 0 auto">
-            <div class="in-card green"><h3><span class="in-icon green"><svg viewBox="0 0 24 24"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" /></svg></span>Experiencia previa en la carrera</h3><p>Ya habíamos trabajado con <strong>React</strong> y <strong>Node.js</strong> en Programación Web: arrancamos sin aprender desde cero y nos enfocamos en los requerimientos del club.</p></div>
-            <div class="in-card blue"><h3><span class="in-icon green"><svg viewBox="0 0 24 24"><path d="M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z" /></svg></span>¿Por qué MySQL?</h3><p>Es confiable, conocido y fácil de integrar. Con dinero, cuotas y turnos que no pueden superponerse, las tablas bien relacionadas evitan que los datos se mezclen o se pierdan.</p></div>
-          </div></div>
-        </section>
-
-        <!-- SLIDE 10: ACTORES DEL SISTEMA Y ROLES (RBAC) -->
-        <section
-          class="slide"
-          data-slide="10"
           data-speaker="elenio"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -666,10 +631,10 @@
           </div></div>
         </section>
 
-        <!-- SLIDE 11: DIAGRAMAS DE CASOS DE USO -->
+        <!-- SLIDE 10: DIAGRAMAS DE CASOS DE USO -->
         <section
           class="slide"
-          data-slide="11"
+          data-slide="10"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -695,7 +660,7 @@
                 <p class="uc-text">Sin cuenta, consulta noticias, mira el catálogo y alquila como invitado.</p>
                 <div class="uc-progress"><i></i></div>
                 <div class="uc-dots"><button type="button" class="uc-dot" data-i="0" title="1. Particular">1</button><button type="button" class="uc-dot" data-i="1" title="2. Registro">2</button><button type="button" class="uc-dot" data-i="2" title="3. Socio">3</button><button type="button" class="uc-dot" data-i="3" title="4. Mi cuenta y perfil">4</button><button type="button" class="uc-dot" data-i="4" title="5. Reservas">5</button><button type="button" class="uc-dot" data-i="5" title="6. Pagos online">6</button><span class="uc-dots-sep"></span><button type="button" class="uc-dot" data-i="6" title="7. Secretaría">7</button><button type="button" class="uc-dot" data-i="7" title="8. Encargado de alquileres">8</button><button type="button" class="uc-dot" data-i="8" title="9. Tesorería">9</button><button type="button" class="uc-dot" data-i="9" title="10. Prensa">10</button><button type="button" class="uc-dot" data-i="10" title="11. Superadmin">11</button></div>
-                <button type="button" class="uc-play">❚❚ Pausar</button>
+                <button type="button" class="uc-play">▶ Reanudar</button>
                 <div class="uc-legend">
                   <span><svg viewBox="0 0 30 16"><ellipse cx="15" cy="8" rx="13" ry="6.5" fill="#fff" stroke="#476946" stroke-width="1.5" /></svg>Caso de uso</span>
                   <span><svg viewBox="0 0 30 16"><line x1="2" y1="8" x2="28" y2="8" stroke="#273b27" stroke-width="1.6" stroke-dasharray="3 2" /></svg>«include» / «extend»</span>
@@ -710,16 +675,16 @@
   <marker id="uc-open" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
     <path d="M2 2 L 10 6 L 2 10" fill="none" stroke="#273b27" stroke-width="1.6" />
   </marker>
-</defs><g class="uc-diagram" data-tab="portal"><rect class="uc-system" x="200" y="6" width="606" height="572" rx="14" /><text class="uc-system-t" x="503" y="26" text-anchor="middle">Portal público y autogestión del socio</text><g class="uc-el" data-step="1" data-focus="3"><rect class="uc-pkg" x="214" y="38" width="578" height="145" rx="10" /><text class="uc-pkg-t" x="503.0" y="55" text-anchor="middle">Acceso público y novedades</text></g><g class="uc-el" data-step="4"><rect class="uc-pkg" x="214" y="191" width="578" height="145" rx="10" /><text class="uc-pkg-t" x="503.0" y="208" text-anchor="middle">Mi cuenta y perfil</text></g><g class="uc-el" data-step="5"><rect class="uc-pkg" x="214" y="344" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="361" text-anchor="middle">Gestión de reservas</text></g><g class="uc-el" data-step="6"><rect class="uc-pkg" x="214" y="457" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="474" text-anchor="middle">Finanzas y pagos online</text></g><g class="uc-el" data-step="1"><path id="uc-l-1" class="uc-link" d="M132 112 C 176.55 112, 176.55 118, 231.0 118" pathLength="1" /></g><g class="uc-el" data-step="1"><path id="uc-l-2" class="uc-link" d="M132 112 C 182 112, 183.0 98, 223.0 98 L 505.0 98 Q 568 98, 582 105" pathLength="1" /></g><g class="uc-el" data-step="1"><path id="uc-l-3" class="uc-link" d="M132 112 C 176.55 112, 176.55 158, 231.0 158" pathLength="1" /></g><g class="uc-el" data-step="2"><path id="uc-l-4" class="uc-link" d="M132 112 C 176.55 112, 176.55 78, 231.0 78" pathLength="1" /></g><g class="uc-el" data-step="2"><path id="uc-l-6" class="uc-link uc-ext" d="M428 91 Q 438 98, 458 98 L 789.0 98 C 829.0 98, 845 250, 885 250" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="3" data-focus="3"><path id="uc-l-7" class="uc-link uc-gen" d="M112 363 L 112 172" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="4"><path id="uc-l-8" class="uc-link" d="M132 395 C 176.55 395, 176.55 231, 231.0 231" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-9" class="uc-link" d="M132 395 C 182 395, 183.0 211, 223.0 211 L 505.0 211 Q 568 211, 582 218" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-10" class="uc-link" d="M132 395 C 176.55 395, 176.55 271, 231.0 271" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-11" class="uc-link" d="M132 395 C 182 395, 183.0 251, 223.0 251 L 505.0 251 Q 568 251, 582 258" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-12" class="uc-link" d="M132 395 C 176.55 395, 176.55 311, 231.0 311" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-13" class="uc-link uc-ext" d="M428 324 Q 438 331, 458 331 L 789.0 331 C 829.0 331, 845 250, 885 250" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="5"><path id="uc-l-14" class="uc-link" d="M132 395 C 176.55 395, 176.55 384, 231.0 384" pathLength="1" /></g><g class="uc-el" data-step="5"><path id="uc-l-15" class="uc-link" d="M132 395 C 182 395, 183.0 364, 223.0 364 L 505.0 364 Q 568 364, 582 371" pathLength="1" /></g><g class="uc-el" data-step="5"><path id="uc-l-16" class="uc-link" d="M132 395 C 176.55 395, 176.55 424, 231.0 424" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-17" class="uc-link" d="M132 395 C 176.55 395, 176.55 497, 231.0 497" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-18" class="uc-link" d="M132 395 C 182 395, 183.0 477, 223.0 477 L 505.0 477 Q 568 477, 582 484" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-19" class="uc-link" d="M132 395 C 176.55 395, 176.55 537, 231.0 537" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-20" class="uc-link uc-ext" d="M779.0 497 C 832.0 497, 832.0 505, 885 505" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="6"><path id="uc-l-21" class="uc-link uc-ext" d="M428 550 Q 438 557, 458 557 L 789.0 557 C 829.0 557, 845 505, 885 505" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="2"><path id="uc-l-5" class="uc-link uc-dash" d="M493.0 78 L 517.0 78" pathLength="1" marker-end="url(#uc-open)" /><text class="uc-stereo" x="505.0" y="72.0" text-anchor="middle">«include»</text></g><g class="uc-el" data-step="2"><ellipse class="uc-case" cx="362" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="82.5" text-anchor="middle">Registrarse (fotos de perfil y DNI)</text></g><g class="uc-el" data-step="2"><ellipse class="uc-case" cx="648" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="82.5" text-anchor="middle">Validar email</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="362" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="122.5" text-anchor="middle">Consultar noticias y novedades</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="648" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="122.5" text-anchor="middle">Consultar catálogo de espacios</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="362" cy="158" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="162.5" text-anchor="middle">Alquilar como invitado</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="235.5" text-anchor="middle">Iniciar sesión</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="648" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="235.5" text-anchor="middle">Cambiar / restablecer contraseña</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="271" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="275.5" text-anchor="middle">Consultar perfil propio</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="648" cy="271" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="275.5" text-anchor="middle">Solicitar modificación de datos</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="311" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="315.5" text-anchor="middle">Gestionar miembros familiares</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="362" cy="384" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="388.5" text-anchor="middle">Reservar espacio deportivo</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="648" cy="384" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="388.5" text-anchor="middle">Consultar historial (Mis Alquileres)</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="362" cy="424" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="428.5" text-anchor="middle">Cancelar reserva propia</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="362" cy="497" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="501.5" text-anchor="middle">Consultar estado de deuda y cuotas</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="648" cy="497" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="501.5" text-anchor="middle">Pagar cuota societaria</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="362" cy="537" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="541.5" text-anchor="middle">Pagar alquiler y seña</text></g><g class="uc-el" data-step="1" data-focus="3"><circle class="uc-halo" cx="112" cy="112" r="44" /><g class="uc-fig"><circle cx="112" cy="90" r="10" /><line x1="112" y1="100" x2="112" y2="120" /><line x1="98" y1="108" x2="126" y2="108" /><line x1="112" y1="120" x2="101" y2="136" /><line x1="112" y1="120" x2="123" y2="136" /></g><text class="uc-actor-t" x="112" y="153" text-anchor="middle">Particular</text><text class="uc-actor-s" x="112" y="168" text-anchor="middle">(invitado)</text></g><g class="uc-el" data-step="3"><circle class="uc-halo" cx="112" cy="395" r="44" /><g class="uc-fig"><circle cx="112" cy="373" r="10" /><line x1="112" y1="383" x2="112" y2="403" /><line x1="98" y1="391" x2="126" y2="391" /><line x1="112" y1="403" x2="101" y2="419" /><line x1="112" y1="403" x2="123" y2="419" /></g><text class="uc-actor-t" x="112" y="436" text-anchor="middle">Socio</text></g><g class="uc-el" data-step="2" data-focus="4"><circle class="uc-halo" cx="905" cy="250" r="44" /><text class="uc-stereo" x="905" y="210" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="228" r="10" /><line x1="905" y1="238" x2="905" y2="258" /><line x1="891" y1="246" x2="919" y2="246" /><line x1="905" y1="258" x2="894" y2="274" /><line x1="905" y1="258" x2="916" y2="274" /></g><text class="uc-actor-t" x="905" y="291" text-anchor="middle">Cloudinary</text><text class="uc-actor-s" x="905" y="306" text-anchor="middle">(imágenes)</text></g><g class="uc-el" data-step="6"><circle class="uc-halo" cx="905" cy="505" r="44" /><text class="uc-stereo" x="905" y="465" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="483" r="10" /><line x1="905" y1="493" x2="905" y2="513" /><line x1="891" y1="501" x2="919" y2="501" /><line x1="905" y1="513" x2="894" y2="529" /><line x1="905" y1="513" x2="916" y2="529" /></g><text class="uc-actor-t" x="905" y="546" text-anchor="middle">MercadoPago</text><text class="uc-actor-s" x="905" y="561" text-anchor="middle">(pasarela)</text></g></g><g class="uc-diagram" data-tab="back" style="opacity:0"><rect class="uc-system" x="200" y="6" width="606" height="572" rx="14" /><text class="uc-system-t" x="503" y="26" text-anchor="middle">Panel de administración (backoffice)</text><g class="uc-el" data-step="7"><rect class="uc-pkg" x="214" y="38" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="55" text-anchor="middle">Gestión de padrón</text></g><g class="uc-el" data-step="8"><rect class="uc-pkg" x="214" y="151" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="168" text-anchor="middle">Gestión de instalaciones</text></g><g class="uc-el" data-step="9"><rect class="uc-pkg" x="214" y="264" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="281" text-anchor="middle">Tesorería y cobranzas</text></g><g class="uc-el" data-step="10"><rect class="uc-pkg" x="214" y="377" width="578" height="65" rx="10" /><text class="uc-pkg-t" x="503.0" y="394" text-anchor="middle">Prensa institucional</text></g><g class="uc-el" data-step="11"><rect class="uc-pkg" x="214" y="450" width="578" height="65" rx="10" /><text class="uc-pkg-t" x="503.0" y="467" text-anchor="middle">Control y configuración</text></g><g class="uc-el" data-step="7"><path id="uc-l-22" class="uc-link" d="M132 94 C 176.55 94, 176.55 78, 231.0 78" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-23" class="uc-link" d="M132 94 C 182 94, 183.0 58, 223.0 58 L 505.0 58 Q 568 58, 582 65" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-24" class="uc-link" d="M132 94 C 176.55 94, 176.55 118, 231.0 118" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-25" class="uc-link" d="M132 94 C 182 94, 183.0 98, 223.0 98 L 505.0 98 Q 568 98, 582 105" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-26" class="uc-link" d="M132 207 C 176.55 207, 176.55 191, 231.0 191" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-27" class="uc-link" d="M132 207 C 182 207, 183.0 171, 223.0 171 L 505.0 171 Q 568 171, 582 178" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-28" class="uc-link" d="M132 207 C 176.55 207, 176.55 231, 231.0 231" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-29" class="uc-link uc-ext" d="M428 204 Q 438 211, 458 211 L 789.0 211 C 829.0 211, 845 300, 885 300" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="9"><path id="uc-l-30" class="uc-link" d="M132 320 C 176.55 320, 176.55 304, 231.0 304" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-31" class="uc-link" d="M132 320 C 182 320, 183.0 284, 223.0 284 L 505.0 284 Q 568 284, 582 291" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-32" class="uc-link" d="M132 320 C 176.55 320, 176.55 344, 231.0 344" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-33" class="uc-link" d="M132 320 C 182 320, 183.0 324, 223.0 324 L 505.0 324 Q 568 324, 582 331" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-35" class="uc-link" d="M132 423 C 176.55 423, 176.55 417, 231.0 417" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-36" class="uc-link" d="M132 423 C 182 423, 183.0 397, 223.0 397 L 505.0 397 Q 568 397, 582 404" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-37" class="uc-link uc-ext" d="M779.0 417 C 832.0 417, 832.0 300, 885 300" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="11"><path id="uc-l-38" class="uc-link" d="M132 535 C 176.55 535, 176.55 490, 231.0 490" pathLength="1" /></g><g class="uc-el" data-step="11"><path id="uc-l-39" class="uc-link" d="M132 535 C 182 535, 183.0 470, 223.0 470 L 505.0 470 Q 568 470, 582 477" pathLength="1" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 40 528 L 40 94 L 88 94" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 49 528 L 49 207 L 88 207" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 58 528 L 58 320 L 88 320" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 67 528 L 67 423 L 88 423" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="362" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="82.5" text-anchor="middle">Aprobar / rechazar altas</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="648" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="82.5" text-anchor="middle">Aprobar / rechazar cambios de datos</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="362" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="122.5" text-anchor="middle">Consultar padrón y editar datos</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="648" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="122.5" text-anchor="middle">Suspender / activar cuentas</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="362" cy="191" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="195.5" text-anchor="middle">Administrar espacios y horarios</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="648" cy="191" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="195.5" text-anchor="middle">Administrar accesorios deportivos</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="362" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="235.5" text-anchor="middle">Auditar alquileres y cancelaciones</text></g><g class="uc-el" data-step="9"><path id="uc-l-34" class="uc-link uc-dash" d="M517.0 304 L 493.0 304" pathLength="1" marker-end="url(#uc-open)" /><text class="uc-stereo" x="505.0" y="298.0" text-anchor="middle">«extend»</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="362" cy="304" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="308.5" text-anchor="middle">Importar planilla de pagos (Excel)</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="648" cy="304" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="308.5" text-anchor="middle">Rollback de importación</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="362" cy="344" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="348.5" text-anchor="middle">Exportar planilla de cobro (Excel)</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="648" cy="344" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="348.5" text-anchor="middle">Ajustar saldos y cuotas</text></g><g class="uc-el" data-step="10"><ellipse class="uc-case" cx="362" cy="417" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="421.5" text-anchor="middle">Administrar categorías de noticias</text></g><g class="uc-el" data-step="10"><ellipse class="uc-case" cx="648" cy="417" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="421.5" text-anchor="middle">Publicar y editar noticias</text></g><g class="uc-el" data-step="11"><ellipse class="uc-case" cx="362" cy="490" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="494.5" text-anchor="middle">Administrar cuentas de admins</text></g><g class="uc-el" data-step="11"><ellipse class="uc-case" cx="648" cy="490" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="494.5" text-anchor="middle">Visualizar dashboard y métricas</text></g><g class="uc-el" data-step="7" data-focus="11"><circle class="uc-halo" cx="112" cy="94" r="44" /><g class="uc-fig"><circle cx="112" cy="72" r="10" /><line x1="112" y1="82" x2="112" y2="102" /><line x1="98" y1="90" x2="126" y2="90" /><line x1="112" y1="102" x2="101" y2="118" /><line x1="112" y1="102" x2="123" y2="118" /></g><text class="uc-actor-t" x="112" y="135" text-anchor="middle">Secretaría</text><text class="uc-actor-s" x="112" y="150" text-anchor="middle">(Admin Usuarios)</text></g><g class="uc-el" data-step="8" data-focus="11"><circle class="uc-halo" cx="112" cy="207" r="44" /><g class="uc-fig"><circle cx="112" cy="185" r="10" /><line x1="112" y1="195" x2="112" y2="215" /><line x1="98" y1="203" x2="126" y2="203" /><line x1="112" y1="215" x2="101" y2="231" /><line x1="112" y1="215" x2="123" y2="231" /></g><text class="uc-actor-t" x="112" y="248" text-anchor="middle">Encargado</text><text class="uc-actor-s" x="112" y="263" text-anchor="middle">(Admin Alquiler)</text></g><g class="uc-el" data-step="9" data-focus="11"><circle class="uc-halo" cx="112" cy="320" r="44" /><g class="uc-fig"><circle cx="112" cy="298" r="10" /><line x1="112" y1="308" x2="112" y2="328" /><line x1="98" y1="316" x2="126" y2="316" /><line x1="112" y1="328" x2="101" y2="344" /><line x1="112" y1="328" x2="123" y2="344" /></g><text class="uc-actor-t" x="112" y="361" text-anchor="middle">Tesorería</text><text class="uc-actor-s" x="112" y="376" text-anchor="middle">(Admin Planillas)</text></g><g class="uc-el" data-step="10" data-focus="11"><circle class="uc-halo" cx="112" cy="423" r="44" /><g class="uc-fig"><circle cx="112" cy="401" r="10" /><line x1="112" y1="411" x2="112" y2="431" /><line x1="98" y1="419" x2="126" y2="419" /><line x1="112" y1="431" x2="101" y2="447" /><line x1="112" y1="431" x2="123" y2="447" /></g><text class="uc-actor-t" x="112" y="464" text-anchor="middle">Prensa</text><text class="uc-actor-s" x="112" y="479" text-anchor="middle">(Admin Noticias)</text></g><g class="uc-el" data-step="11"><circle class="uc-halo" cx="112" cy="535" r="44" /><g class="uc-fig"><circle cx="112" cy="513" r="10" /><line x1="112" y1="523" x2="112" y2="543" /><line x1="98" y1="531" x2="126" y2="531" /><line x1="112" y1="543" x2="101" y2="559" /><line x1="112" y1="543" x2="123" y2="559" /></g><text class="uc-actor-t" x="112" y="576" text-anchor="middle">Superadmin</text></g><g class="uc-el" data-step="8" data-focus="10"><circle class="uc-halo" cx="905" cy="300" r="44" /><text class="uc-stereo" x="905" y="260" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="278" r="10" /><line x1="905" y1="288" x2="905" y2="308" /><line x1="891" y1="296" x2="919" y2="296" /><line x1="905" y1="308" x2="894" y2="324" /><line x1="905" y1="308" x2="916" y2="324" /></g><text class="uc-actor-t" x="905" y="341" text-anchor="middle">Cloudinary</text><text class="uc-actor-s" x="905" y="356" text-anchor="middle">(imágenes)</text></g></g></svg>
+</defs><g class="uc-diagram" data-tab="portal"><rect class="uc-system" x="200" y="6" width="606" height="572" rx="14" /><text class="uc-system-t" x="503" y="26" text-anchor="middle">Portal público y autogestión del socio</text><g class="uc-el" data-step="1" data-focus="3"><rect class="uc-pkg" x="214" y="38" width="578" height="145" rx="10" /><text class="uc-pkg-t" x="503.0" y="55" text-anchor="middle">Acceso público y novedades</text></g><g class="uc-el" data-step="4"><rect class="uc-pkg" x="214" y="191" width="578" height="145" rx="10" /><text class="uc-pkg-t" x="503.0" y="208" text-anchor="middle">Mi cuenta y perfil</text></g><g class="uc-el" data-step="5"><rect class="uc-pkg" x="214" y="344" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="361" text-anchor="middle">Gestión de reservas</text></g><g class="uc-el" data-step="6"><rect class="uc-pkg" x="214" y="457" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="474" text-anchor="middle">Finanzas y pagos online</text></g><g class="uc-el" data-step="1"><path id="uc-l-1" class="uc-link" d="M132 112 C 176.55 112, 176.55 118, 231.0 118" pathLength="1" /></g><g class="uc-el" data-step="1"><path id="uc-l-2" class="uc-link" d="M132 112 C 182 112, 183.0 98, 223.0 98 L 505.0 98 Q 568 98, 582 105" pathLength="1" /></g><g class="uc-el" data-step="1"><path id="uc-l-3" class="uc-link" d="M132 112 C 176.55 112, 176.55 158, 231.0 158" pathLength="1" /></g><g class="uc-el" data-step="2"><path id="uc-l-4" class="uc-link" d="M132 112 C 176.55 112, 176.55 78, 231.0 78" pathLength="1" /></g><g class="uc-el" data-step="2"><path id="uc-l-6" class="uc-link uc-ext" d="M428 91 Q 438 98, 458 98 L 789.0 98 C 829.0 98, 845 250, 885 250" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="3" data-focus="3"><path id="uc-l-7" class="uc-link uc-gen" d="M112 363 L 112 172" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="4"><path id="uc-l-8" class="uc-link" d="M132 395 C 176.55 395, 176.55 231, 231.0 231" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-9" class="uc-link" d="M132 395 C 182 395, 183.0 211, 223.0 211 L 505.0 211 Q 568 211, 582 218" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-10" class="uc-link" d="M132 395 C 176.55 395, 176.55 271, 231.0 271" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-11" class="uc-link" d="M132 395 C 182 395, 183.0 251, 223.0 251 L 505.0 251 Q 568 251, 582 258" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-12" class="uc-link" d="M132 395 C 176.55 395, 176.55 311, 231.0 311" pathLength="1" /></g><g class="uc-el" data-step="4"><path id="uc-l-13" class="uc-link uc-ext" d="M428 324 Q 438 331, 458 331 L 789.0 331 C 829.0 331, 845 250, 885 250" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="5"><path id="uc-l-14" class="uc-link" d="M132 395 C 176.55 395, 176.55 384, 231.0 384" pathLength="1" /></g><g class="uc-el" data-step="5"><path id="uc-l-15" class="uc-link" d="M132 395 C 182 395, 183.0 364, 223.0 364 L 505.0 364 Q 568 364, 582 371" pathLength="1" /></g><g class="uc-el" data-step="5"><path id="uc-l-16" class="uc-link" d="M132 395 C 176.55 395, 176.55 424, 231.0 424" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-17" class="uc-link" d="M132 395 C 176.55 395, 176.55 497, 231.0 497" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-18" class="uc-link" d="M132 395 C 182 395, 183.0 477, 223.0 477 L 505.0 477 Q 568 477, 582 484" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-19" class="uc-link" d="M132 395 C 176.55 395, 176.55 537, 231.0 537" pathLength="1" /></g><g class="uc-el" data-step="6"><path id="uc-l-20" class="uc-link uc-ext" d="M779.0 497 C 832.0 497, 832.0 505, 885 505" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="6"><path id="uc-l-21" class="uc-link uc-ext" d="M428 550 Q 438 557, 458 557 L 789.0 557 C 829.0 557, 845 505, 885 505" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="2"><path id="uc-l-5" class="uc-link uc-dash" d="M493.0 78 L 517.0 78" pathLength="1" marker-end="url(#uc-open)" /><text class="uc-stereo" x="505.0" y="72.0" text-anchor="middle">«include»</text></g><g class="uc-el" data-step="2"><ellipse class="uc-case" cx="362" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="82.5" text-anchor="middle">Registrarse (fotos de perfil y DNI)</text></g><g class="uc-el" data-step="2"><ellipse class="uc-case" cx="648" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="82.5" text-anchor="middle">Validar email</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="362" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="122.5" text-anchor="middle">Consultar noticias y novedades</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="648" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="122.5" text-anchor="middle">Consultar catálogo de espacios</text></g><g class="uc-el" data-step="1"><ellipse class="uc-case" cx="362" cy="158" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="162.5" text-anchor="middle">Alquilar como invitado</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="235.5" text-anchor="middle">Iniciar sesión</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="648" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="235.5" text-anchor="middle">Cambiar / restablecer contraseña</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="271" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="275.5" text-anchor="middle">Consultar perfil propio</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="648" cy="271" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="275.5" text-anchor="middle">Solicitar modificación de datos</text></g><g class="uc-el" data-step="4"><ellipse class="uc-case" cx="362" cy="311" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="315.5" text-anchor="middle">Gestionar miembros familiares</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="362" cy="384" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="388.5" text-anchor="middle">Reservar espacio deportivo</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="648" cy="384" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="388.5" text-anchor="middle">Consultar historial (Mis Alquileres)</text></g><g class="uc-el" data-step="5"><ellipse class="uc-case" cx="362" cy="424" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="428.5" text-anchor="middle">Cancelar reserva propia</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="362" cy="497" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="501.5" text-anchor="middle">Consultar estado de deuda y cuotas</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="648" cy="497" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="501.5" text-anchor="middle">Pagar cuota societaria</text></g><g class="uc-el" data-step="6"><ellipse class="uc-case" cx="362" cy="537" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="541.5" text-anchor="middle">Pagar alquiler y seña</text></g><g class="uc-el" data-step="1" data-focus="3"><circle class="uc-halo" cx="112" cy="112" r="44" /><g class="uc-fig"><circle cx="112" cy="90" r="10" /><line x1="112" y1="100" x2="112" y2="120" /><line x1="98" y1="108" x2="126" y2="108" /><line x1="112" y1="120" x2="101" y2="136" /><line x1="112" y1="120" x2="123" y2="136" /></g><text class="uc-actor-t" x="112" y="153" text-anchor="middle">Particular</text><text class="uc-actor-s" x="112" y="168" text-anchor="middle">(invitado)</text></g><g class="uc-el" data-step="3"><circle class="uc-halo" cx="112" cy="395" r="44" /><g class="uc-fig"><circle cx="112" cy="373" r="10" /><line x1="112" y1="383" x2="112" y2="403" /><line x1="98" y1="391" x2="126" y2="391" /><line x1="112" y1="403" x2="101" y2="419" /><line x1="112" y1="403" x2="123" y2="419" /></g><text class="uc-actor-t" x="112" y="436" text-anchor="middle">Socio</text></g><g class="uc-el" data-step="2" data-focus="4"><circle class="uc-halo" cx="905" cy="250" r="44" /><text class="uc-stereo" x="905" y="210" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="228" r="10" /><line x1="905" y1="238" x2="905" y2="258" /><line x1="891" y1="246" x2="919" y2="246" /><line x1="905" y1="258" x2="894" y2="274" /><line x1="905" y1="258" x2="916" y2="274" /></g><text class="uc-actor-t" x="905" y="291" text-anchor="middle">Railway</text><text class="uc-actor-s" x="905" y="306" text-anchor="middle">(imágenes)</text></g><g class="uc-el" data-step="6"><circle class="uc-halo" cx="905" cy="505" r="44" /><text class="uc-stereo" x="905" y="465" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="483" r="10" /><line x1="905" y1="493" x2="905" y2="513" /><line x1="891" y1="501" x2="919" y2="501" /><line x1="905" y1="513" x2="894" y2="529" /><line x1="905" y1="513" x2="916" y2="529" /></g><text class="uc-actor-t" x="905" y="546" text-anchor="middle">MercadoPago</text><text class="uc-actor-s" x="905" y="561" text-anchor="middle">(pasarela)</text></g></g><g class="uc-diagram" data-tab="back" style="opacity:0"><rect class="uc-system" x="200" y="6" width="606" height="572" rx="14" /><text class="uc-system-t" x="503" y="26" text-anchor="middle">Panel de administración (backoffice)</text><g class="uc-el" data-step="7"><rect class="uc-pkg" x="214" y="38" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="55" text-anchor="middle">Gestión de padrón</text></g><g class="uc-el" data-step="8"><rect class="uc-pkg" x="214" y="151" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="168" text-anchor="middle">Gestión de instalaciones</text></g><g class="uc-el" data-step="9"><rect class="uc-pkg" x="214" y="264" width="578" height="105" rx="10" /><text class="uc-pkg-t" x="503.0" y="281" text-anchor="middle">Tesorería y cobranzas</text></g><g class="uc-el" data-step="10"><rect class="uc-pkg" x="214" y="377" width="578" height="65" rx="10" /><text class="uc-pkg-t" x="503.0" y="394" text-anchor="middle">Prensa institucional</text></g><g class="uc-el" data-step="11"><rect class="uc-pkg" x="214" y="450" width="578" height="65" rx="10" /><text class="uc-pkg-t" x="503.0" y="467" text-anchor="middle">Control y configuración</text></g><g class="uc-el" data-step="7"><path id="uc-l-22" class="uc-link" d="M132 94 C 176.55 94, 176.55 78, 231.0 78" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-23" class="uc-link" d="M132 94 C 182 94, 183.0 58, 223.0 58 L 505.0 58 Q 568 58, 582 65" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-24" class="uc-link" d="M132 94 C 176.55 94, 176.55 118, 231.0 118" pathLength="1" /></g><g class="uc-el" data-step="7"><path id="uc-l-25" class="uc-link" d="M132 94 C 182 94, 183.0 98, 223.0 98 L 505.0 98 Q 568 98, 582 105" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-26" class="uc-link" d="M132 207 C 176.55 207, 176.55 191, 231.0 191" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-27" class="uc-link" d="M132 207 C 182 207, 183.0 171, 223.0 171 L 505.0 171 Q 568 171, 582 178" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-28" class="uc-link" d="M132 207 C 176.55 207, 176.55 231, 231.0 231" pathLength="1" /></g><g class="uc-el" data-step="8"><path id="uc-l-29" class="uc-link uc-ext" d="M428 204 Q 438 211, 458 211 L 789.0 211 C 829.0 211, 845 300, 885 300" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="9"><path id="uc-l-30" class="uc-link" d="M132 320 C 176.55 320, 176.55 304, 231.0 304" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-31" class="uc-link" d="M132 320 C 182 320, 183.0 284, 223.0 284 L 505.0 284 Q 568 284, 582 291" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-32" class="uc-link" d="M132 320 C 176.55 320, 176.55 344, 231.0 344" pathLength="1" /></g><g class="uc-el" data-step="9"><path id="uc-l-33" class="uc-link" d="M132 320 C 182 320, 183.0 324, 223.0 324 L 505.0 324 Q 568 324, 582 331" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-35" class="uc-link" d="M132 423 C 176.55 423, 176.55 417, 231.0 417" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-36" class="uc-link" d="M132 423 C 182 423, 183.0 397, 223.0 397 L 505.0 397 Q 568 397, 582 404" pathLength="1" /></g><g class="uc-el" data-step="10"><path id="uc-l-37" class="uc-link uc-ext" d="M779.0 417 C 832.0 417, 832.0 300, 885 300" pathLength="1" marker-end="url(#uc-open)" /></g><g class="uc-el" data-step="11"><path id="uc-l-38" class="uc-link" d="M132 535 C 176.55 535, 176.55 490, 231.0 490" pathLength="1" /></g><g class="uc-el" data-step="11"><path id="uc-l-39" class="uc-link" d="M132 535 C 182 535, 183.0 470, 223.0 470 L 505.0 470 Q 568 470, 582 477" pathLength="1" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 40 528 L 40 94 L 88 94" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 49 528 L 49 207 L 88 207" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 58 528 L 58 320 L 88 320" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="11"><path class="uc-link uc-gen" d="M90 528 L 67 528 L 67 423 L 88 423" pathLength="1" marker-end="url(#uc-tri)" /></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="362" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="82.5" text-anchor="middle">Aprobar / rechazar altas</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="648" cy="78" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="82.5" text-anchor="middle">Aprobar / rechazar cambios de datos</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="362" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="122.5" text-anchor="middle">Consultar padrón y editar datos</text></g><g class="uc-el" data-step="7"><ellipse class="uc-case" cx="648" cy="118" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="122.5" text-anchor="middle">Suspender / activar cuentas</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="362" cy="191" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="195.5" text-anchor="middle">Administrar espacios y horarios</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="648" cy="191" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="195.5" text-anchor="middle">Administrar accesorios deportivos</text></g><g class="uc-el" data-step="8"><ellipse class="uc-case" cx="362" cy="231" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="235.5" text-anchor="middle">Auditar alquileres y cancelaciones</text></g><g class="uc-el" data-step="9"><path id="uc-l-34" class="uc-link uc-dash" d="M517.0 304 L 493.0 304" pathLength="1" marker-end="url(#uc-open)" /><text class="uc-stereo" x="505.0" y="298.0" text-anchor="middle">«extend»</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="362" cy="304" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="308.5" text-anchor="middle">Importar planilla de pagos (Excel)</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="648" cy="304" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="308.5" text-anchor="middle">Rollback de importación</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="362" cy="344" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="348.5" text-anchor="middle">Exportar planilla de cobro (Excel)</text></g><g class="uc-el" data-step="9"><ellipse class="uc-case" cx="648" cy="344" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="348.5" text-anchor="middle">Ajustar saldos y cuotas</text></g><g class="uc-el" data-step="10"><ellipse class="uc-case" cx="362" cy="417" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="421.5" text-anchor="middle">Administrar categorías de noticias</text></g><g class="uc-el" data-step="10"><ellipse class="uc-case" cx="648" cy="417" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="421.5" text-anchor="middle">Publicar y editar noticias</text></g><g class="uc-el" data-step="11"><ellipse class="uc-case" cx="362" cy="490" rx="131.0" ry="15.0" /><text class="uc-case-t" x="362" y="494.5" text-anchor="middle">Administrar cuentas de admins</text></g><g class="uc-el" data-step="11"><ellipse class="uc-case" cx="648" cy="490" rx="131.0" ry="15.0" /><text class="uc-case-t" x="648" y="494.5" text-anchor="middle">Visualizar dashboard y métricas</text></g><g class="uc-el" data-step="7" data-focus="11"><circle class="uc-halo" cx="112" cy="94" r="44" /><g class="uc-fig"><circle cx="112" cy="72" r="10" /><line x1="112" y1="82" x2="112" y2="102" /><line x1="98" y1="90" x2="126" y2="90" /><line x1="112" y1="102" x2="101" y2="118" /><line x1="112" y1="102" x2="123" y2="118" /></g><text class="uc-actor-t" x="112" y="135" text-anchor="middle">Secretaría</text><text class="uc-actor-s" x="112" y="150" text-anchor="middle">(Admin Usuarios)</text></g><g class="uc-el" data-step="8" data-focus="11"><circle class="uc-halo" cx="112" cy="207" r="44" /><g class="uc-fig"><circle cx="112" cy="185" r="10" /><line x1="112" y1="195" x2="112" y2="215" /><line x1="98" y1="203" x2="126" y2="203" /><line x1="112" y1="215" x2="101" y2="231" /><line x1="112" y1="215" x2="123" y2="231" /></g><text class="uc-actor-t" x="112" y="248" text-anchor="middle">Encargado</text><text class="uc-actor-s" x="112" y="263" text-anchor="middle">(Admin Alquiler)</text></g><g class="uc-el" data-step="9" data-focus="11"><circle class="uc-halo" cx="112" cy="320" r="44" /><g class="uc-fig"><circle cx="112" cy="298" r="10" /><line x1="112" y1="308" x2="112" y2="328" /><line x1="98" y1="316" x2="126" y2="316" /><line x1="112" y1="328" x2="101" y2="344" /><line x1="112" y1="328" x2="123" y2="344" /></g><text class="uc-actor-t" x="112" y="361" text-anchor="middle">Tesorería</text><text class="uc-actor-s" x="112" y="376" text-anchor="middle">(Admin Planillas)</text></g><g class="uc-el" data-step="10" data-focus="11"><circle class="uc-halo" cx="112" cy="423" r="44" /><g class="uc-fig"><circle cx="112" cy="401" r="10" /><line x1="112" y1="411" x2="112" y2="431" /><line x1="98" y1="419" x2="126" y2="419" /><line x1="112" y1="431" x2="101" y2="447" /><line x1="112" y1="431" x2="123" y2="447" /></g><text class="uc-actor-t" x="112" y="464" text-anchor="middle">Prensa</text><text class="uc-actor-s" x="112" y="479" text-anchor="middle">(Admin Noticias)</text></g><g class="uc-el" data-step="11"><circle class="uc-halo" cx="112" cy="535" r="44" /><g class="uc-fig"><circle cx="112" cy="513" r="10" /><line x1="112" y1="523" x2="112" y2="543" /><line x1="98" y1="531" x2="126" y2="531" /><line x1="112" y1="543" x2="101" y2="559" /><line x1="112" y1="543" x2="123" y2="559" /></g><text class="uc-actor-t" x="112" y="576" text-anchor="middle">Superadmin</text></g><g class="uc-el" data-step="8" data-focus="10"><circle class="uc-halo" cx="905" cy="300" r="44" /><text class="uc-stereo" x="905" y="260" text-anchor="middle">«sistema»</text><g class="uc-fig"><circle cx="905" cy="278" r="10" /><line x1="905" y1="288" x2="905" y2="308" /><line x1="891" y1="296" x2="919" y2="296" /><line x1="905" y1="308" x2="894" y2="324" /><line x1="905" y1="308" x2="916" y2="324" /></g><text class="uc-actor-t" x="905" y="341" text-anchor="middle">Railway</text><text class="uc-actor-s" x="905" y="356" text-anchor="middle">(imágenes)</text></g></g></svg>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SLIDE 12: FRONTEND ARQUITECTURA SPA Y MAPA DE RUTAS -->
+        <!-- SLIDE 11: FRONTEND ARQUITECTURA SPA Y MAPA DE RUTAS -->
         <section
           class="slide"
-          data-slide="12"
+          data-slide="11"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -824,10 +789,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 13: FRONTEND SISTEMA DE DISEÑO CON TOKENS -->
+        <!-- SLIDE 12: FRONTEND SISTEMA DE DISEÑO CON TOKENS -->
         <section
           class="slide"
-          data-slide="13"
+          data-slide="12"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -908,10 +873,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 14: FRONTEND PALETA DERIVADA DEL LOGO -->
+        <!-- SLIDE 13: FRONTEND PALETA DERIVADA DEL LOGO -->
         <section
           class="slide"
-          data-slide="14"
+          data-slide="13"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -998,10 +963,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 15: REGLAS DE DISEÑO APLICADAS A UNA PANTALLA REAL -->
+        <!-- SLIDE 14: REGLAS DE DISEÑO APLICADAS A UNA PANTALLA REAL -->
         <section
           class="slide"
-          data-slide="15"
+          data-slide="14"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -1059,10 +1024,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 16: DB AUTENTICACIÓN -->
+        <!-- SLIDE 15: DB AUTENTICACIÓN -->
         <section
           class="slide"
-          data-slide="16"
+          data-slide="15"
           data-speaker="elenio"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -1087,7 +1052,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario</code></div><div class="be-ep" data-on="2 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Socio</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Rol</code></div><div class="be-ep" data-on="4 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario_Rol</code></div></div>
 </aside>
 <div class="be-stage db-stage">
@@ -1113,10 +1078,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 17: BACKEND API DE AUTENTICACIÓN -->
+        <!-- SLIDE 16: BACKEND API DE AUTENTICACIÓN -->
         <section
           class="slide"
-          data-slide="17"
+          data-slide="16"
           data-speaker="german"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -1143,7 +1108,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1 2 3"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>login-socio</code></div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>login-admin</code></div><div class="be-ep" data-on="5"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>refresh-token</code></div><div class="be-ep"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>validate-email</code></div><div class="be-ep"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>reset-password</code></div></div>
 </aside>
 <div class="be-stage be-grid-17">
@@ -1197,10 +1162,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 18: FRONTEND ACCESO, REGISTRO Y SESIONES -->
+        <!-- SLIDE 17: FRONTEND ACCESO, REGISTRO Y SESIONES -->
         <section
           class="slide"
-          data-slide="18"
+          data-slide="17"
           data-speaker="matias"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -1262,10 +1227,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 19: DB SOCIOS -->
+        <!-- SLIDE 18: DB SOCIOS -->
         <section
           class="slide"
-          data-slide="19"
+          data-slide="18"
           data-speaker="elenio"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1282,7 +1247,7 @@
           </div>
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
-<ol class="be-src"><li><b>La ficha del titular</b> Socio guarda los datos civiles. DNI y Legajo son únicos, Tipo indica si es común, adherente o vitalicio, y Aprobado arranca en falso: el socio nace pendiente hasta que secretaría lo aprueba.</li><li><b>El grupo familiar</b> Cada familiar es una fila en Miembro_Familiar con su DNI, fecha de nacimiento y foto del DNI en Cloudinary. No hay columnas fijas tipo Hijo1, Hijo2: un socio puede tener 0 o 10 familiares.</li><li><b>Parentesco como catálogo</b> CONYUGE, HIJO, HIJA, PADRE, MADRE… se cargan una sola vez y se referencian por ID, así no aparecen variantes mal escritas. RESTRICT impide borrar un parentesco que está en uso.</li><li><b>Cambios de datos auditados</b> El socio no edita sus datos sensibles directamente: crea una Solicitud_Cambio_Datos con los valores nuevos. Cuando secretaría la aprueba, se aplica y queda registrado quién y cuándo.</li><li><b>Altas y bajas de familiares</b> Lo mismo para la familia: Solicitud_Cambio_Familiar indica si es ALTA, BAJA o MODIFICACION y espera la aprobación de secretaría.</li><li><b>Búsqueda rápida</b> Índices FULLTEXT sobre nombre, apellido y email del socio, y nombre y apellido de los familiares: el buscador del panel encuentra resultados sin recorrer la tabla entera.</li></ol>
+<ol class="be-src"><li><b>La ficha del titular</b> Socio guarda los datos civiles. DNI y Legajo son únicos, Tipo indica si es común, adherente o vitalicio, y Aprobado arranca en falso: el socio nace pendiente hasta que secretaría lo aprueba.</li><li><b>El grupo familiar</b> Cada familiar es una fila en Miembro_Familiar con su DNI, fecha de nacimiento y foto del DNI en Railway. No hay columnas fijas tipo Hijo1, Hijo2: un socio puede tener 0 o 10 familiares.</li><li><b>Parentesco como catálogo</b> CONYUGE, HIJO, HIJA, PADRE, MADRE… se cargan una sola vez y se referencian por ID, así no aparecen variantes mal escritas. RESTRICT impide borrar un parentesco que está en uso.</li><li><b>Cambios de datos auditados</b> El socio no edita sus datos sensibles directamente: crea una Solicitud_Cambio_Datos con los valores nuevos. Cuando secretaría la aprueba, se aplica y queda registrado quién y cuándo.</li><li><b>Altas y bajas de familiares</b> Lo mismo para la familia: Solicitud_Cambio_Familiar indica si es ALTA, BAJA o MODIFICACION y espera la aprobación de secretaría.</li><li><b>Búsqueda rápida</b> Índices FULLTEXT sobre nombre, apellido y email del socio, y nombre y apellido de los familiares: el buscador del panel encuentra resultados sin recorrer la tabla entera.</li></ol>
 <aside class="be-panel">
   <div class="be-kicker">Recorrido · Modelo de datos</div>
   <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
@@ -1290,14 +1255,14 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Socio</code></div><div class="be-ep" data-on="2 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Miembro_Familiar</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Parentesco</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Solicitud_Cambio_Datos</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Solicitud_Cambio_Familiar</code></div></div>
 </aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
     <div class="db-er" style="--c:3; --gx:60px; --gy:64px">
-<div class="db-tbl " id="t19-mf" style="grid-area:1 / 1" data-from="2" data-on="2 6"><div class="db-tbl-h"><b>Miembro_Familiar</b><small>Cada familiar, una fila</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Miembro</div><div class="db-col" data-on="2"><span class="db-k fk">FK</span>ID_Socio<em>titular</em></div><div class="db-col" data-on="3"><span class="db-k fk">FK</span>ID_Parentesco</div><div class="db-col"><span class="db-k"></span>DNI</div><div class="db-col"><span class="db-k"></span>DNI_Foto_URL<em>Cloudinary</em></div><div class="db-col" data-on="6"><span class="db-k ft">FT</span>Name, Surname</div></div></div>
+<div class="db-tbl " id="t19-mf" style="grid-area:1 / 1" data-from="2" data-on="2 6"><div class="db-tbl-h"><b>Miembro_Familiar</b><small>Cada familiar, una fila</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Miembro</div><div class="db-col" data-on="2"><span class="db-k fk">FK</span>ID_Socio<em>titular</em></div><div class="db-col" data-on="3"><span class="db-k fk">FK</span>ID_Parentesco</div><div class="db-col"><span class="db-k"></span>DNI</div><div class="db-col"><span class="db-k"></span>DNI_Foto_URL<em>Railway</em></div><div class="db-col" data-on="6"><span class="db-k ft">FT</span>Name, Surname</div></div></div>
 <div class="db-tbl " id="t19-socio" style="grid-area:1 / 2" data-from="1" data-on="1 6"><div class="db-tbl-h"><b>Socio</b><small>El titular del padrón</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Socio</div><div class="db-col"><span class="db-k uq">UQ</span>DNI</div><div class="db-col"><span class="db-k uq">UQ</span>Legajo</div><div class="db-col" data-on="1"><span class="db-k"></span>Tipo<em>3 tipos</em></div><div class="db-col" data-on="1"><span class="db-k"></span>Aprobado<em>pendiente</em></div><div class="db-col" data-on="6"><span class="db-k ft">FT</span>Name, Surname, Email</div></div></div>
 <div class="db-tbl " id="t19-scd" style="grid-area:1 / 3" data-from="4" data-on="4"><div class="db-tbl-h"><b>Solicitud_Cambio_Datos</b><small>Pedido de cambio del socio</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Solicitud</div><div class="db-col"><span class="db-k fk">FK</span>ID_Socio</div><div class="db-col" data-on="4"><span class="db-k"></span>New_Email, New_DNI…</div><div class="db-col" data-on="4"><span class="db-k"></span>Estado<em>pendiente</em></div><div class="db-col" data-on="4"><span class="db-k fk">FK</span>ID_Admin<em>quién aprobó</em></div></div></div>
 <div class="db-tbl cat" id="t19-par" style="grid-area:2 / 1" data-from="3" data-on="3"><div class="db-tbl-h"><b>Parentesco</b><small>Catálogo fijo</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Parentesco</div><div class="db-col" data-on="3"><span class="db-k uq">UQ</span>Nombre<em>HIJO, HIJA…</em></div></div></div>
@@ -1318,10 +1283,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 20: BACKEND API DE SOCIOS -->
+        <!-- SLIDE 19: BACKEND API DE SOCIOS -->
         <section
           class="slide"
-          data-slide="20"
+          data-slide="19"
           data-speaker="german"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1349,7 +1314,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="2"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>socios <i>paginado + filtros</i></code></div><div class="be-ep" data-on="3"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>socios/<wbr>:id/<wbr>aprobar</code></div><div class="be-ep" data-on="4"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>socios/<wbr>:id/<wbr>rechazar</code></div><div class="be-ep" data-on="5"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>socios/<wbr>solicitud-cambio</code></div></div>
 </aside>
 <div class="be-stage be-grid-20">
@@ -1401,10 +1366,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 21: FRONTEND PERFIL DEL SOCIO Y PANEL DE SOCIOS -->
+        <!-- SLIDE 20: FRONTEND PERFIL DEL SOCIO Y PANEL DE SOCIOS -->
         <section
           class="slide"
-          data-slide="21"
+          data-slide="20"
           data-speaker="matias"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1466,10 +1431,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 22: DB ESPACIOS Y ALQUILERES -->
+        <!-- SLIDE 21: DB ESPACIOS Y ALQUILERES -->
         <section
           class="slide"
-          data-slide="22"
+          data-slide="21"
           data-speaker="elenio"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1494,7 +1459,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio</code></div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio_Precio_Dia</code></div><div class="be-ep" data-on="3 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Horario_Espacio</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio_Accesorio</code></div><div class="be-ep" data-on="5 7"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Alquiler</code></div><div class="be-ep" data-on="6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Alquiler_Espacio</code></div></div>
 </aside>
 <div class="be-stage db-stage">
@@ -1526,10 +1491,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 23: BACKEND API DE ALQUILERES -->
+        <!-- SLIDE 22: BACKEND API DE ALQUILERES -->
         <section
           class="slide"
-          data-slide="23"
+          data-slide="22"
           data-speaker="german"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1558,7 +1523,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>espacios/<wbr>:id/<wbr>horarios-disponibles</code></div><div class="be-ep" data-on="2 3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>alquileres</code></div><div class="be-ep" data-on="6"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>alquileres/<wbr>guest/<wbr>:token</code></div><div class="be-ep" data-on="7"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>alquileres/<wbr>:id/<wbr>cancelar</code></div></div>
 </aside>
 <div class="be-stage be-grid-23">
@@ -1611,10 +1576,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 24: FRONTEND CATÁLOGO Y RESERVA DE ESPACIOS -->
+        <!-- SLIDE 23: FRONTEND CATÁLOGO Y RESERVA DE ESPACIOS -->
         <section
           class="slide"
-          data-slide="24"
+          data-slide="23"
           data-speaker="matias"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1638,6 +1603,7 @@
                     <div class="fe-route"><code>/espacios</code>Catálogo</div>
                     <div class="fe-route"><code>/espacios/:id/reservar</code>Wizard</div>
                     <div class="fe-route"><code>/alquiler-guest/:token</code>Invitado</div>
+                    <div class="fe-route"><code>/mis-alquileres</code>Mis reservas</div>
                     <div class="fe-route"><code>/pagos-alquileres/…</code>Retornos</div>
                   </div>
                 </div>
@@ -1661,10 +1627,14 @@
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/espacios/1/reservar</b></span></div>
                   <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_reservar.jpg" alt="Wizard de reserva con turnos" onclick="openLightbox(this.src)" /></div>
                 </div>
-                <div class="fe-side">
+                <div class="fe-side three">
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/espacios</b></span></div>
                     <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_espacios.jpg" alt="Catálogo de espacios" onclick="openLightbox(this.src)" /></div>
+                  </div>
+                  <div class="fe-shot">
+                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/mis-alquileres</b></span></div>
+                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_mis_alquileres.png" alt="Mis reservas del socio" onclick="openLightbox(this.src)" /></div>
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/pagos-alquileres/pending</b></span></div>
@@ -1676,10 +1646,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 25: FRONTEND MIS RESERVAS Y PANEL DE ALQUILERES -->
+        <!-- SLIDE 24: FRONTEND MIS RESERVAS Y PANEL DE ALQUILERES -->
         <section
           class="slide"
-          data-slide="25"
+          data-slide="24"
           data-speaker="matias"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1740,10 +1710,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 26: DB CUOTAS Y PAGOS -->
+        <!-- SLIDE 25: DB CUOTAS Y PAGOS -->
         <section
           class="slide"
-          data-slide="26"
+          data-slide="25"
           data-speaker="elenio"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1768,7 +1738,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Cuota</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Pago</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Pago_Cuota</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Deuda_Socio</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Caja_Movimiento</code></div><div class="be-ep" data-on="6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Importacion_Planilla</code></div></div>
 </aside>
 <div class="be-stage db-stage">
@@ -1798,10 +1768,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 27: BACKEND INTEGRACIÓN PAGOS -->
+        <!-- SLIDE 26: BACKEND INTEGRACIÓN PAGOS -->
         <section
           class="slide"
-          data-slide="27"
+          data-slide="26"
           data-speaker="german"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1830,7 +1800,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos/<wbr>preference</code></div><div class="be-ep" data-on="3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos/<wbr>webhook</code></div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos-alquileres/<wbr>crear-preferencia</code></div><div class="be-ep" data-on="3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos-alquileres/<wbr>webhook</code></div></div>
 </aside>
 <div class="be-stage be-scenes">
@@ -1882,10 +1852,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 28: FRONTEND PAGO DE CUOTAS CON MERCADOPAGO -->
+        <!-- SLIDE 27: FRONTEND PAGO DE CUOTAS CON MERCADOPAGO -->
         <section
           class="slide"
-          data-slide="28"
+          data-slide="27"
           data-speaker="matias"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1945,10 +1915,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 29: DB NOTICIAS -->
+        <!-- SLIDE 28: DB NOTICIAS -->
         <section
           class="slide"
-          data-slide="29"
+          data-slide="28"
           data-speaker="elenio"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
@@ -1965,7 +1935,7 @@
           </div>
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
-<ol class="be-src"><li><b>La anatomía de una noticia</b> Noticia sigue la estructura de un diario: Volanta (la sección), Título, Copete (la bajada) y Cuerpo en LONGTEXT, más imagen destacada con epígrafe y un link de video opcional.</li><li><b>Categorías como catálogo</b> Institucional, Deportes, Innovación y Beneficios viven en Categoria y se referencian por ID. RESTRICT impide borrar una categoría que todavía tiene noticias.</li><li><b>La galería de fotos</b> Noticia_Imagen guarda varias fotos por nota con su orden. Se guarda la Url y el PublicId de Cloudinary para poder borrarlas de la nube; si se elimina la noticia, CASCADE borra su galería.</li><li><b>El autor no rompe nada</b> ID_Autor apunta al Usuario que la escribió con ON DELETE SET NULL: si esa cuenta se da de baja, la noticia sigue publicada y el historial del club no se pierde.</li><li><b>Borrador, programada o publicada</b> Estado y FechaPublicacion permiten escribir con tiempo y dejar la nota en borrador o programada. El portal solo pide las publicadas.</li></ol>
+<ol class="be-src"><li><b>La anatomía de una noticia</b> Noticia sigue la estructura de un diario: Volanta (la sección), Título, Copete (la bajada) y Cuerpo en LONGTEXT, más imagen destacada con epígrafe y un link de video opcional.</li><li><b>Categorías como catálogo</b> Institucional, Deportes, Innovación y Beneficios viven en Categoria y se referencian por ID. RESTRICT impide borrar una categoría que todavía tiene noticias.</li><li><b>La galería de fotos</b> Noticia_Imagen guarda varias fotos por nota con su orden. Se guarda la Url de cada foto, alojada en Railway; si se elimina la noticia, CASCADE borra su galería.</li><li><b>El autor no rompe nada</b> ID_Autor apunta al Usuario que la escribió con ON DELETE SET NULL: si esa cuenta se da de baja, la noticia sigue publicada y el historial del club no se pierde.</li><li><b>Borrador, programada o publicada</b> Estado y FechaPublicacion permiten escribir con tiempo y dejar la nota en borrador o programada. El portal solo pide las publicadas.</li></ol>
 <aside class="be-panel">
   <div class="be-kicker">Recorrido · Modelo de datos</div>
   <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
@@ -1973,7 +1943,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Noticia</code></div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Categoria</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Noticia_Imagen</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario</code></div></div>
 </aside>
 <div class="be-stage db-stage">
@@ -1983,7 +1953,7 @@
 <div class="db-tbl cat" id="t29-cat" style="grid-area:1 / 1" data-from="2" data-on="2"><div class="db-tbl-h"><b>Categoria</b><small>Catálogo de secciones</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Categoria</div><div class="db-col" data-on="2"><span class="db-k uq">UQ</span>Nombre<em>Deportes…</em></div></div></div>
 <div class="db-tbl ext" id="t29-usr" style="grid-area:2 / 1" data-from="4" data-on="4"><div class="db-tbl-h"><b>Usuario</b><small>Quien la redacta</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Usuario</div><div class="db-col"><span class="db-k"></span>Username</div></div></div>
 <div class="db-tbl " id="t29-not" style="grid-area:1 / 2 / 3 / 3" data-from="1" data-on="1 5"><div class="db-tbl-h"><b>Noticia</b><small>El artículo</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Noticia</div><div class="db-col" data-on="1"><span class="db-k"></span>Volanta<em>sección</em></div><div class="db-col" data-on="1"><span class="db-k"></span>Titulo</div><div class="db-col" data-on="1"><span class="db-k"></span>Copete<em>bajada</em></div><div class="db-col" data-on="1"><span class="db-k"></span>Cuerpo<em>LONGTEXT</em></div><div class="db-col"><span class="db-k"></span>ImagenDestacada</div><div class="db-col"><span class="db-k"></span>EmbedLink<em>video</em></div><div class="db-col" data-on="5"><span class="db-k"></span>Estado</div><div class="db-col" data-on="5"><span class="db-k"></span>FechaPublicacion</div><div class="db-col" data-on="2"><span class="db-k fk">FK</span>ID_Categoria</div><div class="db-col" data-on="4"><span class="db-k fk">FK</span>ID_Autor</div></div></div>
-<div class="db-tbl " id="t29-img" style="grid-area:1 / 3 / 3 / 4" data-from="3" data-on="3"><div class="db-tbl-h"><b>Noticia_Imagen</b><small>La galería de fotos</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Imagen</div><div class="db-col"><span class="db-k fk">FK</span>ID_Noticia</div><div class="db-col" data-on="3"><span class="db-k"></span>Url<em>Cloudinary</em></div><div class="db-col" data-on="3"><span class="db-k"></span>PublicId</div><div class="db-col" data-on="3"><span class="db-k"></span>Orden</div></div></div>
+<div class="db-tbl " id="t29-img" style="grid-area:1 / 3 / 3 / 4" data-from="3" data-on="3"><div class="db-tbl-h"><b>Noticia_Imagen</b><small>La galería de fotos</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Imagen</div><div class="db-col"><span class="db-k fk">FK</span>ID_Noticia</div><div class="db-col" data-on="3"><span class="db-k"></span>Url<em>Railway</em></div><div class="db-col" data-on="3"><span class="db-k"></span>Orden</div></div></div>
 <svg class="db-link" data-a="t29-cat" data-b="t29-not" data-ca="1" data-cb="N" data-label="RESTRICT" data-from="2" data-on="2"></svg>
 <svg class="db-link" data-a="t29-usr" data-b="t29-not" data-ca="1" data-cb="N" data-label="SET NULL" data-from="4" data-on="4"></svg>
 <svg class="db-link" data-a="t29-not" data-b="t29-img" data-ca="1" data-cb="N" data-label="CASCADE" data-from="3" data-on="3"></svg>
@@ -1999,19 +1969,19 @@
 </div>
         </section>
 
-        <!-- SLIDE 30: BACKEND API DE NOTICIAS -->
+        <!-- SLIDE 29: BACKEND API DE NOTICIAS -->
         <section
           class="slide"
-          data-slide="30"
+          data-slide="29"
           data-speaker="german"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
           <div class="slide-header">
             <div class="slide-meta">
               <span class="slide-block-tag">Bloque 7 · Prensa & Noticias</span>
-              <h2 class="slide-title">Backend: API de Prensa y Cloudinary</h2>
+              <h2 class="slide-title">Backend: API de Prensa e Imágenes en Railway</h2>
               <p class="slide-subtitle">
-                Subida en memoria, optimización en la nube y sanitización XSS
+                Subida con Multer, almacenamiento en Railway y sanitización XSS
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-german">
@@ -2021,7 +1991,7 @@
           </div>
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="5200">
-<ol class="be-src"><li><b>Control de rol</b> El middleware canManageNoticias solo deja pasar a ADMIN_NOTICIAS y SUPERADMIN; cualquier otro rol recibe 403 Forbidden.</li><li><b>Multer en memoria</b> La imagen llega como buffer en memoria: nunca se escribe en el disco del servidor.</li><li><b>Cloudinary</b> El SDK la sube a Cloudinary, que la transforma a WebP y la sirve desde su CDN.</li><li><b>Sanitización XSS</b> El HTML enriquecido del cuerpo se limpia: se eliminan scripts y atributos peligrosos antes de guardar.</li><li><b>Publicación</b> Se guarda la noticia con la URL de la imagen y la portada solo lista las publicadas.</li></ol>
+<ol class="be-src"><li><b>Control de rol</b> El middleware canManageNoticias solo deja pasar a ADMIN_NOTICIAS y SUPERADMIN; cualquier otro rol recibe 403 Forbidden.</li><li><b>Multer en memoria</b> La imagen llega como buffer en memoria, antes de guardarse en su destino final.</li><li><b>Almacenamiento en Railway</b> La imagen se guarda en Railway, junto al backend, y la API la sirve por una URL pública.</li><li><b>Sanitización XSS</b> El HTML enriquecido del cuerpo se limpia: se eliminan scripts y atributos peligrosos antes de guardar.</li><li><b>Publicación</b> Se guarda la noticia con la URL de la imagen y la portada solo lista las publicadas.</li></ol>
 <aside class="be-panel">
   <div class="be-kicker">Recorrido · Prensa institucional</div>
   <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
@@ -2029,7 +1999,7 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
+  <button class="be-play" type="button">▶ Reanudar</button>
   <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1 2 3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>noticias</code></div><div class="be-ep"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>noticias/<wbr>:id</code></div><div class="be-ep" data-on="5"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>noticias <i>publicadas</i></code></div><div class="be-ep"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>categorias</code></div></div>
 </aside>
 <div class="be-stage be-grid-30">
@@ -2037,9 +2007,9 @@
     <div class="be-pst" data-from="1" data-on="1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><b>Editor de prensa</b><small>título · cuerpo · foto.jpg</small></div>
     <div class="be-pst" data-from="1" data-on="1"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>canManageNoticias</b><small>middleware de rol</small></div>
     <div class="be-pst" data-from="2" data-on="2"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><b>Multer</b><small>buffer en memoria</small></div>
-    <div class="be-pst" data-from="3" data-on="3"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg></span><b>Cloudinary</b><small>WebP + CDN</small></div>
+    <div class="be-pst" data-from="3" data-on="3"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/></svg></span><b>Railway</b><small>almacena las imágenes</small></div>
     <div class="be-pst" data-from="5" data-on="5"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>MySQL</b><small>noticia + URL</small></div>
-    <div class="be-pipe-track"><i class="be-file"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg></span><b class="f0">.jpg</b><b class="f1">.webp</b></i></div>
+    <div class="be-pipe-track"><i class="be-file"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg></span><b class="f0">.jpg</b></i></div>
   </div>
   <div class="be-row3">
     <div class="be-card be-roles" data-on="1">
@@ -2051,8 +2021,7 @@
     <div class="be-card be-img" data-on="2 3">
       <div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg></span>La imagen</div>
       <div class="be-imgbar"><span>foto.jpg</span><div><i class="orig"></i></div></div>
-      <div class="be-imgbar webp"><span>foto.webp</span><div><i></i></div></div>
-      <small><span class="t2">Multer: sin tocar el disco del servidor</span><span class="t3">Cloudinary: formato liviano + CDN</span></small>
+      <small><span class="t2">Multer: sin tocar el disco del servidor</span><span class="t3">Railway: guarda la imagen y la sirve por URL</span></small>
     </div>
     <div class="be-card be-xss" data-on="4">
       <div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Sanitización XSS</div>
@@ -2063,7 +2032,7 @@
       <div class="be-np-img"></div>
       <span class="be-pill sm act">Publicada</span>
       <b>Torneo de pádel de primavera</b>
-      <small>res.cloudinary.com/…/torneo.webp</small>
+      <small>…railway.app/…/torneo.jpg</small>
     </div>
   </div>
 </div>
@@ -2071,10 +2040,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 31: FRONTEND PORTADA Y NOTICIAS -->
+        <!-- SLIDE 30: FRONTEND PORTADA Y NOTICIAS -->
         <section
           class="slide"
-          data-slide="31"
+          data-slide="30"
           data-speaker="matias"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
@@ -2111,7 +2080,7 @@
                   <h4>Editor</h4>
                   <ul>
                     <li><strong>Borrador, programado o publicado</strong>.</li>
-                    <li>Categorías e imágenes en Cloudinary.</li>
+                    <li>Categorías e imágenes guardadas en Railway.</li>
                   </ul>
                 </div>
               </div>
@@ -2135,10 +2104,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 32: ESTRATEGIA DE TESTING E2E -->
+        <!-- SLIDE 31: ESTRATEGIA DE TESTING E2E -->
         <section
           class="slide"
-          data-slide="32"
+          data-slide="31"
           data-speaker="matias"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -2193,10 +2162,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 33: INTEGRACIÓN CONTINUA Y AISLAMIENTO -->
+        <!-- SLIDE 32: INTEGRACIÓN CONTINUA Y AISLAMIENTO -->
         <section
           class="slide"
-          data-slide="33"
+          data-slide="32"
           data-speaker="german"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -2250,10 +2219,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 34: DESPLIEGUE EN PRODUCCIÓN -->
+        <!-- SLIDE 33: DESPLIEGUE EN PRODUCCIÓN -->
         <section
           class="slide"
-          data-slide="34"
+          data-slide="33"
           data-speaker="elenio"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -2270,7 +2239,7 @@
           </div>
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
-<ol class="be-src"><li><b>Entra el socio</b> Abre el sitio desde el celular o la computadora, sin instalar nada. Toda la comunicación viaja por HTTPS, cifrada.</li><li><b>La pantalla web</b> Railway publica la aplicación React ya compilada. El navegador la descarga y desde ahí solo le pide datos a la API.</li><li><b>La API</b> El servidor Node.js con Express recibe cada pedido, verifica el token y aplica las reglas del club. Las claves (MercadoPago, base de datos) son variables de entorno de Railway, no están en el código.</li><li><b>La base de datos</b> MySQL vive en el mismo proyecto de Railway y la API se conecta por la red interna. Solo el servidor habla con la base.</li><li><b>Servicios externos</b> Desde la API se cobra con MercadoPago, se suben las fotos a Cloudinary y se envían los emails con Resend.</li><li><b>Trabaja sola</b> Un job de la API corre cada minuto y cancela las reservas con la seña vencida. En MySQL, un evento programado arma cada día el resumen de pagos.</li></ol>
+<ol class="be-src"><li><b>Entra el socio</b> Abre el sitio desde el celular o la computadora, sin instalar nada. Toda la comunicación viaja por HTTPS, cifrada.</li><li><b>La pantalla web</b> Railway publica la aplicación React ya compilada. El navegador la descarga y desde ahí solo le pide datos a la API.</li><li><b>La API</b> El servidor Node.js con Express recibe cada pedido, verifica el token y aplica las reglas del club. Las claves (MercadoPago, base de datos) son variables de entorno de Railway, no están en el código.</li><li><b>La base de datos</b> MySQL vive en el mismo proyecto de Railway y la API se conecta por la red interna. Solo el servidor habla con la base.</li><li><b>Servicios externos</b> Desde la API se cobra con MercadoPago, se guardan las fotos en Railway y se envían los emails con Resend.</li><li><b>Trabaja sola</b> Un job de la API corre cada minuto y cancela las reservas con la seña vencida. En MySQL, un evento programado arma cada día el resumen de pagos.</li></ol>
 <aside class="be-panel">
   <div class="be-kicker">Recorrido · Un pedido en producción</div>
   <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
@@ -2278,8 +2247,8 @@
   <p class="be-text"></p>
   <div class="be-progress"><i></i></div>
   <div class="be-dots"></div>
-  <button class="be-play" type="button">❚❚ Pausar</button>
-  <div class="be-eps"><div class="be-eps-h">Piezas del sistema</div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>React · pantalla web</code></div><div class="be-ep" data-on="3 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Node + Express · API</code></div><div class="be-ep" data-on="4 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MySQL · base de datos</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MercadoPago · Cloudinary · Resend</code></div></div>
+  <button class="be-play" type="button">▶ Reanudar</button>
+  <div class="be-eps"><div class="be-eps-h">Piezas del sistema</div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>React · pantalla web</code></div><div class="be-ep" data-on="3 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Node + Express · API</code></div><div class="be-ep" data-on="4 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MySQL · base de datos</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MercadoPago · Resend</code></div></div>
 </aside>
 <div class="be-stage db-stage">
   <div class="db-board">
@@ -2291,7 +2260,7 @@
 <div class="db-node " id="n34-api" style="grid-area:1 / 3" data-from="3" data-on="3 6"><img src="assets_presentacion/logo_nodejs.svg" alt="" /><b>API</b><small>Node.js + Express · las reglas</small><span class="db-tag gold" data-on="6">job cada minuto</span></div>
 <div class="db-node " id="n34-db" style="grid-area:1 / 4" data-from="4" data-on="4 6"><img src="assets_presentacion/logo_mysql.svg" alt="" /><b>Base de datos</b><small>MySQL · donde se guarda todo</small><span class="db-tag gold" data-on="6">resumen diario</span></div>
 <div class="db-node sm" id="n34-mp" style="grid-area:2 / 2" data-from="5" data-on="5"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span><div><b>MercadoPago</b><small>cobra cuotas y señas</small></div></div>
-<div class="db-node sm" id="n34-cl" style="grid-area:2 / 3" data-from="5" data-on="5"><img src="assets_presentacion/logo_cloudinary.svg" alt="" /><div><b>Cloudinary</b><small>guarda las fotos</small></div></div>
+<div class="db-node sm" id="n34-cl" style="grid-area:2 / 3" data-from="5" data-on="5"><img src="assets_presentacion/logo_railway.svg" alt="" /><div><b>Railway</b><small>guarda las fotos</small></div></div>
 <div class="db-node sm" id="n34-rs" style="grid-area:2 / 4" data-from="5" data-on="5"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Resend</b><small>envía los emails</small></div></div>
 <svg class="db-link" data-a="n34-user" data-b="n34-front" data-from="2" data-on="1 2"></svg>
 <svg class="db-link" data-a="n34-front" data-b="n34-api" data-from="3" data-on="3"></svg>
@@ -2309,6 +2278,52 @@
 </div>
 </div>
 </div>
+        </section>
+
+        <!-- SLIDE 34: AUDITORÍA Y REGISTRO DE ACTIVIDAD -->
+        <section
+          class="slide"
+          data-slide="34"
+          data-speaker="elenio"
+          data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
+        >
+          <div class="slide-header">
+            <div class="slide-meta">
+              <span class="slide-block-tag">Bloque 8 · Trazabilidad</span>
+              <h2 class="slide-title">Auditoría y Registro de Actividad</h2>
+              <p class="slide-subtitle">Quién hizo qué y cuándo, siempre a la vista de la administración</p>
+            </div>
+            <div class="speaker-subtle-badge speaker-elenio">
+              <span class="dot"></span>
+              <span>EG · Base de Datos</span>
+            </div>
+          </div>
+          <div class="slide-body">
+            <div class="fe-module">
+              <div class="fe-col">
+                <div class="fe-card gold">
+                  <h4>Qué queda registrado</h4>
+                  <ul>
+                    <li><strong>Quién</strong> hizo la acción y <strong>cuándo</strong>.</li>
+                    <li>Qué se modificó: reservas, datos de socios, pagos y planillas.</li>
+                  </ul>
+                </div>
+                <div class="fe-card green">
+                  <h4>Para qué sirve</h4>
+                  <ul>
+                    <li>Rastrear cualquier cambio ante un reclamo o un error.</li>
+                    <li>Se consulta desde el panel de administración.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="fe-shots">
+                <div class="fe-shot">
+                  <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/auditoria</b></span></div>
+                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_auditoria.png" alt="Registro de auditoría del sistema" onclick="openLightbox(this.src)" onerror="this.parentNode.classList.add('missing');this.remove()" /></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- SLIDE 35: CONCLUSIÓN MATÍAS -->
@@ -2423,11 +2438,11 @@
       </div>
       <div class="be-svcs">
         <div class="be-svc" style="--i:0"><b>MercadoPago</b><small>pagos + webhooks</small></div>
-        <div class="be-svc" style="--i:1"><b>Cloudinary</b><small>imágenes WebP</small></div>
+        <div class="be-svc" style="--i:1"><b>Railway</b><small>guarda las imágenes</small></div>
         <div class="be-svc" style="--i:2"><b>Resend</b><small>correos</small></div>
       </div>
     </div>
-    <div class="be-mods"><div class="be-mod" style="--i:0"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Autenticación</b><small>Doble token JWT + middlewares de rol</small></div></div><div class="be-mod" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div><b>Socios</b><small>Circuito de aprobación + Resend</small></div></div><div class="be-mod" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Alquileres</b><small>Transacciones sin solapamiento</small></div></div><div class="be-mod" style="--i:3"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><b>Pagos</b><small>MercadoPago + rollback de planillas</small></div></div><div class="be-mod" style="--i:4"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><div><b>Prensa</b><small>Cloudinary + sanitización XSS</small></div></div></div>
+    <div class="be-mods"><div class="be-mod" style="--i:0"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Autenticación</b><small>Doble token JWT + middlewares de rol</small></div></div><div class="be-mod" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div><b>Socios</b><small>Circuito de aprobación + Resend</small></div></div><div class="be-mod" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Alquileres</b><small>Transacciones sin solapamiento</small></div></div><div class="be-mod" style="--i:3"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><b>Pagos</b><small>MercadoPago + rollback de planillas</small></div></div><div class="be-mod" style="--i:4"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><div><b>Prensa</b><small>Imágenes en Railway + sanitización XSS</small></div></div></div>
   </div>
 </div>
 </div>
@@ -2497,7 +2512,7 @@
       <div class="be-switch"><button type="button" data-state="antes">Antes</button><button type="button" data-state="ahora">Con el sistema</button><i></i></div>
     </div>
     <div class="be-cmps"><div class="be-cmp" style="--i:0"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="be-cmp-b"><small>Reservas</small>
- <p class="a0">Turnos superpuestos los fines de semana en canchas y quinchos.</p><p class="a1"><b>Cero solapamientos</b> en reservas de canchas y salones.</p></div></div><div class="be-cmp" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div class="be-cmp-b"><small>Cuotas</small>
+ <p class="a0">Las reservas de canchas y quinchos se hacían de forma manual, anotadas en papel.</p><p class="a1"><b>Reservas online</b> de canchas y salones, sin solapamientos.</p></div></div><div class="be-cmp" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div class="be-cmp-b"><small>Cuotas</small>
  <p class="a0">El socio no podía consultar su deuda ni pagar a distancia.</p><p class="a1"><b>Transparencia total:</b> consulta y paga cuotas 24/7.</p></div></div><div class="be-cmp" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div class="be-cmp-b"><small>Administración</small>
  <p class="a0">Planillas Excel dispersas, papel e inconsistencias contables.</p><p class="a1"><b>Menos carga administrativa</b> y datos centralizados.</p></div></div></div>
   </div>
@@ -2685,137 +2700,137 @@
         },
         8: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'La arquitectura adopta el patrón MVC desacoplado: una SPA en React 19 como Vista, la API REST en Node.js/Express como Controlador y orquestador de negocio, y MySQL 8 como Modelo de datos. Comunicación asíncrona vía HTTPS/JSON con autenticación JWT stateless y servicios cloud MercadoPago, Cloudinary y Resend.'",
-          handover: "Pase a Germán: Germán resumirá el stack tecnológico del proyecto."
+          content: "<strong>Qué decir:</strong> 'El sistema sigue una arquitectura de tres capas. Arriba, la capa de presentación: el portal del socio y el panel de administración, que solo muestran datos y envían pedidos, sin reglas de negocio. En el medio, la capa de lógica de negocio, la API, que valida los permisos por rol, aplica las reglas del club y es la única que decide qué se guarda; además corre tareas programadas: cada minuto cancela las reservas con la seña vencida y el día 1 de cada mes suma la cuota a la deuda de los socios. Abajo, la capa de datos, a la que solo accede la lógica. Como cada capa habla únicamente con la de al lado, podemos cambiar una sin tocar las otras.'",
+          handover: "Pase a Elenio: Elenio presentará los actores del sistema y el modelo de roles."
         },
         9: {
-          speaker: "Germán Muñoz [Backend]",
-          content: "<strong>Qué decir:</strong> 'El stack se compone de Node.js 20, Express, JWT y BcryptJS en el backend; MySQL 8 con motor InnoDB en persistencia; React 19, Vite y Material UI v6 en el frontend; y los SDK de MercadoPago, Cloudinary, Resend y Playwright para QA. La elección no fue casual: es un stack que ya habíamos utilizado y consolidado previamente en la cátedra de Programación Web de la UNViM, lo que nos dio una base sólida para arrancar sin fricción, aprovechando el ecosistema de JavaScript de punta a punta, su alta concurrencia asíncrona y la seguridad transaccional de MySQL.'",
-          handover: "Pase a Elenio: Elenio presentará los actores del sistema y el modelo de roles.'"
-        },
-        10: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Modelamos cuatro actores sociales. El particular no tiene cuenta: mira el catálogo, pide una reserva con tarifa de no socio, el club la aprueba y paga la seña por Mercado Pago siguiendo su reserva con un link con token. El socio común es empleado judicial con legajo y su cuota se descuenta del sueldo por planilla. El adherente es de la comunidad, no tiene legajo judicial y paga su cuota mensual online. El vitalicio no genera cuota pero conserva todos los beneficios. En el backoffice aplicamos RBAC con 5 roles, uno por área del club: Secretaría (ADMIN_USUARIOS) aprueba altas y cambios; la Subcomisión de Alquileres (ADMIN_ALQUILER) maneja espacios, reservas y devoluciones; Tesorería (ADMIN_PLANILLAS) importa la planilla de descuentos y controla la deuda; Prensa (ADMIN_NOTICIAS) publica noticias; y el SUPERADMIN tiene todos los permisos, crea al personal y confirma o revierte las importaciones. Cada uno ve solo lo que necesita: principio de mínimo privilegio.'",
           handover: "Pase a Matías: Matías presentará los casos de uso y diagramas UML."
         },
-        11: {
+        10: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Especificamos 31 casos de uso en dos diagramas UML: el portal de autogestión pública y del socio con 14 casos de uso, y el backoffice administrativo con 17 casos de uso. Definimos relaciones de inclusión obligatoria para la pasarela de pagos y de extensión para el cálculo de devolución de señas.'",
           handover: "Sigo yo: antes de entrar en los módulos, muestro cómo está armado el frontend."
         },
-        12: {
+        11: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Antes de entrar en los módulos, les muestro cómo está armado el frontend. Es una SPA en React 19 con Vite y React Router 7: 27 rutas en cuatro zonas según quién entra, públicas, acceso, socio y backoffice. Abajo está lo que pasa cuando alguien entra a una ruta protegida: primero se valida la sesión; si es socio y debe más de 6 meses, lo mando a pagar; si es su primer ingreso, a completar el perfil; y si es personal, se comparan los roles del JWT con los que pide la ruta, y si no alcanzan va a /unauthorized. A la derecha, la sesión sin cortes: si la API responde 401, apiFetch pide un token nuevo, deja en cola las demás peticiones y las reintenta; si el refresh falla, cierra la sesión.'",
           handover: "Sigo yo: cómo definimos el diseño visual del sistema."
         },
-        13: {
+        12: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Para que 33 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. colors.js y theme.js definen cada valor con un nombre semántico: una escala tipográfica que va de H1 de 40px a xs de 12px, espaciado en base 4, radios según el tipo de elemento, sombras, transiciones y breakpoints. index.js los exporta y en App.jsx los paso a createTheme de Material UI, así un botón o una card ya salen con el radio y la tipografía correctos. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
           handover: "Sigo yo: de dónde sale la paleta de colores."
         },
-        14: {
+        13: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'La paleta sale del logo actual del club. El dorado del sol pasó a ser el color primario, el de la acción principal de cada pantalla. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: es el color de títulos, header y texto. El marfil del fondo del escudo es el fondo neutro de la página. Verde, naranja, rojo y azul quedan reservados para comunicar estados. Además verifiqué el contraste: el texto principal sobre blanco da 15,5 a 1, y por eso el texto de los botones dorados es verde oscuro y no blanco, porque blanco sobre dorado da 2,1 a 1 y no se lee bien.'",
           handover: "Sigo yo: las reglas que fijamos para aplicar este sistema."
         },
-        15: {
+        14: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Las reglas de diseño no quedaron solo escritas: cada una la resuelve un componente compartido. Sobre la pantalla de alquileres se ven todas: el encabezado común con AdminPageLayout, una sola acción principal en dorado, las métricas arriba con AdminStatCard, los estados con StatusChip, que usan siempre el mismo color para el mismo estado, tablas con el dato principal arriba y el secundario abajo, y las acciones de fila en íconos grises con un menú. La séptima regla es que cada pantalla se revisa a 375 píxeles: en el celular, esa misma tabla pasa a tarjetas y las acciones extra van al menú Más. Y nada lleva valores sueltos: todo sale de los tokens.'",
           handover: "Pase a Elenio: Comenzamos con los módulos funcionales. Elenio iniciará con la base de datos de Autenticación."
         },
-        16: {
+        15: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Separamos la cuenta para entrar de la ficha del socio. En Usuario solo hay nombre de usuario, la contraseña cifrada con Bcrypt y si la cuenta está activa. Los datos civiles, como DNI, legajo y tipo de socio, están en Socio. Gracias a eso, el personal de tesorería o secretaría puede tener cuenta sin figurar en el padrón. Los roles están en un catálogo cerrado, Rol, y la tabla intermedia Usuario_Rol permite que una persona tenga varios, por ejemplo Alquileres y Prensa. Por último, el motor cuida los datos: Username, DNI y Legajo son únicos y, si se borra una cuenta, ON DELETE CASCADE elimina sus roles y su ficha sin dejar registros huérfanos.'",
           handover: "Pase a Germán: Germán explicará cómo la API gestiona este acceso mediante doble token JWT."
         },
-        17: {
+        16: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'La API de autenticación implementa un esquema de doble token JWT: Access Token de 15 minutos para peticiones seguras y Refresh Token de 7 días para renovación silenciosa. Las contraseñas se guardan como hash bcrypt con 10 rondas de salt. En cada endpoint protegido primero se verifica el JWT: si falta o venció, la API responde 401. Después, los middlewares de rol como isAdmin o canManageAlquileres validan los permisos: si el rol no alcanza, responde 403 Forbidden.'",
           handover: "Pase a Matías: Matías mostrará cómo consume el frontend esta capa de autenticación."
         },
-        18: {
+        17: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que va a Cloudinary, y la cuenta queda pendiente hasta que la aprueba secretaría. Cuando el token vence, apiFetch lo renueva sin que el usuario lo note.'",
+          content: "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría. Cuando el token vence, apiFetch lo renueva sin que el usuario lo note.'",
           handover: "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
         },
-        19: {
+        18: {
           speaker: "Elenio García [Base de Datos]",
-          content: "<strong>Qué decir:</strong> 'El socio titular está en Socio, con DNI y legajo únicos, su tipo y un campo Aprobado que arranca en falso: nadie entra hasta que secretaría lo aprueba. Cada familiar es una fila en Miembro_Familiar, con su foto de DNI en Cloudinary; así no hay columnas fijas como Hijo1 o Hijo2. El parentesco sale de un catálogo, para no tener variantes mal escritas. Los cambios de datos sensibles no se hacen directo: el socio genera una solicitud con los valores nuevos y secretaría la aprueba, quedando registrado quién y cuándo. Lo mismo para altas y bajas de familiares. Y para el buscador del panel usamos índices FULLTEXT sobre nombre, apellido y email.'",
+          content: "<strong>Qué decir:</strong> 'El socio titular está en Socio, con DNI y legajo únicos, su tipo y un campo Aprobado que arranca en falso: nadie entra hasta que secretaría lo aprueba. Cada familiar es una fila en Miembro_Familiar, con su foto de DNI en Railway; así no hay columnas fijas como Hijo1 o Hijo2. El parentesco sale de un catálogo, para no tener variantes mal escritas. Los cambios de datos sensibles no se hacen directo: el socio genera una solicitud con los valores nuevos y secretaría la aprueba, quedando registrado quién y cuándo. Lo mismo para altas y bajas de familiares. Y para el buscador del panel usamos índices FULLTEXT sobre nombre, apellido y email.'",
           handover: "Pase a Germán: Germán detallará las reglas de negocio de la API de socios."
         },
-        20: {
+        19: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'En la API de socios, el registro inicial nace en estado Pendiente. El administrador revisa la documentación y aprueba o rechaza, momento en que el sistema despacha un email automático vía Resend. Ningún socio puede modificar su DNI directamente: debe generar una solicitud auditable.'",
           handover: "Pase a Matías: Matías mostrará el perfil del socio y el panel de socios."
         },
-        21: {
+        20: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'En /perfil el socio ve sus datos organizados en secciones. Lo importante es que los cambios no se guardan directo: generan una solicitud que secretaría revisa. Del otro lado, /admin/socios es una bandeja con altas, cambios de datos y cambios de familiares. Al aprobar un alta, el modal pregunta si es un socio nuevo o uno que ya existía, porque eso define su deuda inicial. Y en /admin/usuarios el superadmin gestiona al personal con una matriz de permisos por rol.'",
           handover: "Pase a Elenio: Entramos al módulo de Alquileres. Elenio explicará la disponibilidad y el Event Scheduler."
         },
-        22: {
+        21: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Espacio guarda las reglas de cada cancha o quincho: precio para socios y no socios, seña mínima, seguro y anticipación máxima. Con Espacio_Precio_Dia se puede cobrar distinto un sábado que un martes. Horario_Espacio define las franjas, con un UNIQUE que impide repetirlas y un CHECK para que inicio y fin sean distintos. Como un espacio ofrece varios accesorios y un accesorio sirve para varios espacios, esa relación N:M se resuelve con la tabla intermedia Espacio_Accesorio; Accesorio lleva el stock. La reserva es Alquiler: guarda total, saldo, estado y, si es un invitado, sus datos y un token de seguimiento. Alquiler_Espacio une la reserva con el turno, y la API valida la disponibilidad en una transacción. Finalmente, FechaExpiracion marca hasta cuándo se puede pagar la seña: un job que corre cada minuto cancela las vencidas y libera el horario.'",
           handover: "Pase a Germán: Germán explicará cómo la API gestiona la concurrencia atómica, el TokenSeguimiento para invitados y las devoluciones de seña."
         },
-        23: {
+        22: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'La API asegura la disponibilidad con una transacción SQL: si dos pedidos llegan al mismo turno, el primero se confirma y el segundo hace rollback, así no hay solapamientos. La seña vence en 1 hora, o 24 horas para un invitado aprobado; si no se paga, el cron expireAlquileres cancela la reserva y libera el horario. Para invitados generamos un TokenSeguimiento único que les permite gestionar su turno sin crear cuenta. Al cancelar, el turno se libera al instante. No hay reembolsos automáticos: con menos de 48 horas la seña queda retenida, y el único reintegro sistematizado es el seguro de depósito, que el administrador devuelve tras revisar las instalaciones.'",
           handover: "Pase a Matías: Matías presentará el flujo interactivo de reserva en la web."
         },
-        24: {
+        23: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Desde el catálogo cualquiera puede reservar. La reserva es un wizard cuyos pasos se arman según el caso: si el espacio no tiene accesorios no aparece Adicionales, y Tus Datos solo aparece para invitados o cuando hace falta un CBU para devolver el seguro. El calendario deshabilita los días sin turnos y las fechas completas, y el total se calcula con la tarifa de socio o de invitado. Un invitado sin cuenta sigue su alquiler con un link con token y paga por MercadoPago; por eso esas páginas de retorno son públicas.'",
           handover: "Sigo yo: qué pasa con la reserva una vez hecha, del lado del socio y del panel."
         },
-        25: {
+        24: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Una vez hecha la reserva, el socio la sigue en Mis reservas: ve una cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y puede cancelar o cambiar la fecha con más de 10 días de anticipación. Del lado del panel, alquileres se filtra por estado y fecha, alterna entre tabla y tarjetas, exporta a Excel y permite cargar reservas manuales o cancelar con devolución de seña. Y en espacios se configuran precios por día, horarios, imágenes y accesorios con stock.'",
           handover: "Pase a Elenio: Pasamos al Módulo de Pagos y Cuotas. Elenio explicará la estructura de cuotas y cajas."
         },
-        26: {
+        25: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Cada socio tiene una cuota por mes, y el UNIQUE entre socio y período impide generarla dos veces. PorcentajePagado va de 0 a 1 con un CHECK, así una cuota puede quedar pendiente, parcial o pagada. Un pago se reparte entre varias cuotas mediante Pago_Cuota. Para no sumar todo el historial cada vez que alguien abre su perfil, guardamos la deuda ya calculada en Deuda_Socio; es una desnormalización a propósito que se actualiza en la misma transacción del pago. Cada pago aprobado genera un movimiento de caja, con un UNIQUE que impide registrarlo dos veces. Y los pagos de la planilla de sueldos quedan atados a su importación, de modo que se puede revertir completa mientras no esté confirmada.'",
           handover: "Pase a Germán: Germán explicará la integración de MercadoPago y el procesador de planillas con Rollback."
         },
-        27: {
+        26: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'Integramos MercadoPago Checkout Pro en dos circuitos: cuotas, en /api/pagos, y alquileres, en /api/pagos-alquileres. La API crea la preferencia y registra el pago en estado PENDIENTE. Cuando MercadoPago notifica por webhook, validamos el paymentId contra su API y, en una transacción atómica, descontamos cuotas en Deuda_Socio, registramos el Pago y el ingreso en Caja_Movimiento; una notificación repetida se ignora. Para las retenciones de haberes procesamos el Excel con la librería xlsx cruzando por CUIL, solo para socios de tipo COMÚN, y desarrollamos un Rollback transaccional que revierte una planilla errónea restaurando las deudas previas.'",
           handover: "Pase a Matías: Matías mostrará cómo el socio paga sus cuotas desde el portal."
         },
-        28: {
+        27: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, y paga con MercadoPago: el front genera la preferencia de pago y lo redirige a la pasarela. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
           handover: "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
         },
-        29: {
+        28: {
           speaker: "Elenio García [Base de Datos]",
-          content: "<strong>Qué decir:</strong> 'La tabla Noticia sigue la estructura de un diario: volanta, título, copete y cuerpo, más imagen destacada y un link de video. Las categorías están en un catálogo, y RESTRICT impide borrar una categoría con noticias. Las fotos de la galería van en Noticia_Imagen con su orden; guardamos la URL y el identificador de Cloudinary para poder borrarlas de la nube. El autor apunta a Usuario con SET NULL: si se da de baja esa cuenta, la noticia sigue publicada. Y con el estado y la fecha de publicación, prensa puede dejar notas en borrador o programadas; el portal solo muestra las publicadas.'",
-          handover: "Pase a Germán: Germán detallará la API editorial, el procesamiento de imágenes con Multer y Cloudinary, y la seguridad con sanitización contra XSS."
+          content: "<strong>Qué decir:</strong> 'La tabla Noticia sigue la estructura de un diario: volanta, título, copete y cuerpo, más imagen destacada y un link de video. Las categorías están en un catálogo, y RESTRICT impide borrar una categoría con noticias. Las fotos de la galería van en Noticia_Imagen con su orden; guardamos la URL de cada foto, alojada en Railway. El autor apunta a Usuario con SET NULL: si se da de baja esa cuenta, la noticia sigue publicada. Y con el estado y la fecha de publicación, prensa puede dejar notas en borrador o programadas; el portal solo muestra las publicadas.'",
+          handover: "Pase a Germán: Germán detallará la API editorial, la subida de imágenes con Multer y su almacenamiento en Railway, y la seguridad con sanitización contra XSS."
         },
-        30: {
+        29: {
           speaker: "Germán Muñoz [Backend]",
-          content: "<strong>Qué decir:</strong> 'Conectamos Multer en memoria con Cloudinary para optimizar imágenes en la nube en formato WebP sin saturar el servidor local. Aplicamos validaciones contra ataques XSS en el cuerpo y, con el middleware canManageNoticias, restringimos la publicación a los roles ADMIN_NOTICIAS y SUPERADMIN: cualquier otro rol recibe 403.'",
+          content: "<strong>Qué decir:</strong> 'Recibimos las imágenes con Multer en memoria y las guardamos en Railway, junto al backend, que las sirve por URL pública. Aplicamos validaciones contra ataques XSS en el cuerpo y, con el middleware canManageNoticias, restringimos la publicación a los roles ADMIN_NOTICIAS y SUPERADMIN: cualquier otro rol recibe 403.'",
           handover: "Pase a Matías: Matías mostrará la portada y la interfaz editorial."
         },
-        31: {
+        30: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'La portada es la cara pública del club: el hero, los cumpleaños del día, la bienvenida a los socios recién aprobados y las últimas noticias publicadas. La nota respeta la estructura periodística, con volanta, copete, galería y video. Y el editor del panel maneja los estados borrador, programado y publicado, con categorías e imágenes en Cloudinary.'",
+          content: "<strong>Qué decir:</strong> 'La portada es la cara pública del club: el hero, los cumpleaños del día, la bienvenida a los socios recién aprobados y las últimas noticias publicadas. La nota respeta la estructura periodística, con volanta, copete, galería y video. Y el editor del panel maneja los estados borrador, programado y publicado, con categorías e imágenes guardadas en Railway.'",
           handover: "Pase a Matías: Entramos al Bloque 8 de Testing y Despliegue. Yo iniciaré con la suite de Playwright."
         },
-        32: {
+        31: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Desarrollamos 18 archivos de pruebas E2E con Playwright simulando usuarios reales en Chromium y Firefox. La Suite Real con 17 archivos corre contra backend y base de datos real cubriendo registros, alquileres, pagos y CRUDs; y la Suite Mock valida estados visuales y manejo de errores aisladamente.'",
           handover: "Pase a Germán: Germán explicará cómo logramos aislar los datos en las pruebas continuas."
         },
-        33: {
+        32: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'Utilizamos una base de datos de testing réplica y generamos sufijos aleatorios en los DNI y usuarios para evitar colisiones de clave única. En GitHub Actions, si un test falla, el runner guarda grabaciones en video y capturas de pantalla durante 7 días para facilitar la depuración inmediata.'",
           handover: "Pase a Elenio: Elenio explicará el despliegue en la nube."
         },
+        33: {
+          speaker: "Elenio García [Base de Datos]",
+          content: "<strong>Qué decir:</strong> 'Todo el sistema está publicado en Railway. Cuando un socio entra desde el celular, la conexión viaja por HTTPS. Railway sirve la pantalla web hecha en React, y desde ahí el navegador le pide datos a la API en Node.js con Express. La API verifica el token, aplica las reglas y se conecta a MySQL por la red interna del proyecto. Las claves, como el token de MercadoPago o los datos de la base, son variables de entorno de Railway y no están en el código. Desde la API se cobra con MercadoPago, se guardan fotos en Railway y se mandan mails con Resend. Además, el sistema trabaja solo: un job cada minuto cancela las señas vencidas y un evento de MySQL arma cada día el resumen de pagos.'",
+          handover: "Sigo yo: muestro cómo queda registrada la actividad del sistema en la auditoría."
+        },
         34: {
           speaker: "Elenio García [Base de Datos]",
-          content: "<strong>Qué decir:</strong> 'Todo el sistema está publicado en Railway. Cuando un socio entra desde el celular, la conexión viaja por HTTPS. Railway sirve la pantalla web hecha en React, y desde ahí el navegador le pide datos a la API en Node.js con Express. La API verifica el token, aplica las reglas y se conecta a MySQL por la red interna del proyecto. Las claves, como el token de MercadoPago o los datos de la base, son variables de entorno de Railway y no están en el código. Desde la API se cobra con MercadoPago, se suben fotos a Cloudinary y se mandan mails con Resend. Además, el sistema trabaja solo: un job cada minuto cancela las señas vencidas y un evento de MySQL arma cada día el resumen de pagos.'",
+          content: "<strong>Qué decir:</strong> 'Además de guardar los datos, el sistema deja registro de la actividad: quién hizo cada acción y cuándo, sobre reservas, datos de socios, pagos y planillas. Esta pantalla del panel de administración nos permite rastrear cualquier cambio ante un reclamo o un error.'",
           handover: "Pase a Matías: Pasamos a las conclusiones finales. Matías iniciará con el balance de Frontend."
         },
         35: {
@@ -2825,7 +2840,7 @@
         },
         36: {
           speaker: "Germán Muñoz [Backend]",
-          content: "<strong>Qué decir:</strong> 'Logramos una API RESTful modular y escalable en Node/Express, implementando autenticación stateless con doble token JWT y orquestando servicios cloud de MercadoPago, Resend y Cloudinary. Destaco la resolución del Rollback en planillas de sueldos para proteger la contabilidad del club.'",
+          content: "<strong>Qué decir:</strong> 'Logramos una API RESTful modular y escalable en Node/Express, implementando autenticación stateless con doble token JWT y orquestando servicios cloud de MercadoPago y Resend. Destaco la resolución del Rollback en planillas de sueldos para proteger la contabilidad del club.'",
           handover: "Pase a Elenio: Elenio brindará sus conclusiones de Base de Datos."
         },
         37: {
@@ -2835,7 +2850,7 @@
         },
         38: {
           speaker: "Equipo Completo (Los Tres)",
-          content: "<strong>Qué decir:</strong> 'El impacto en el Club Judicial es contundente: cero solapamientos en reservas, los socios ganaron autogestión 24/7 para consultar y pagar cuotas, y secretaría redujo el trabajo manual repetitivo. Como líneas futuras proyectamos notificaciones push, analítica para la directiva y control de acceso físico QR.'",
+          content: "<strong>Qué decir:</strong> 'El impacto en el Club Judicial es contundente: las reservas, que antes se hacían de forma manual, ahora son online y sin solapamientos; los socios ganaron autogestión 24/7 para consultar y pagar cuotas, y secretaría redujo el trabajo manual repetitivo. Como líneas futuras proyectamos notificaciones push, analítica para la directiva y control de acceso físico QR.'",
           handover: "Pase a Cierre: Cierre de la presentación y apertura de preguntas del tribunal."
         },
         39: {
@@ -3216,13 +3231,13 @@
       })();
     </script>
     <script>
-      // Diapositiva 11: recorrido animado por los diagramas de casos de uso.
+      // Diapositiva 10: recorrido animado por los diagramas de casos de uso.
       // El diagrama se arma paso a paso; los puntos permiten saltar a un paso para acompañar la explicación.
       (function () {
         const root = document.getElementById("uc-tour");
         if (!root) return;
         const slide = root.closest(".slide");
-        const STEPS = [["portal", "Particular", "Sin cuenta, consulta noticias, mira el catálogo y alquila como invitado."], ["portal", "Registro", "Se registra con fotos de perfil y DNI en Cloudinary; incluye validar el email."], ["portal", "Socio", "Hereda todo lo que puede hacer el particular y suma su propia área."], ["portal", "Mi cuenta y perfil", "Sesión, contraseña, perfil, cambios de datos y grupo familiar."], ["portal", "Reservas", "Reserva espacios, consulta su historial y cancela sus reservas."], ["portal", "Pagos online", "Consulta su deuda y paga cuotas, alquileres y señas con MercadoPago."], ["back", "Secretaría", "Aprueba altas y cambios, consulta el padrón y suspende cuentas."], ["back", "Encargado de alquileres", "Espacios, horarios, accesorios y auditoría de reservas."], ["back", "Tesorería", "Importa y exporta planillas; el rollback extiende la importación."], ["back", "Prensa", "Categorías y publicación de noticias con imágenes."], ["back", "Superadmin", "Hereda los cuatro roles y administra cuentas y métricas."]];
+        const STEPS = [["portal", "Particular", "Sin cuenta, consulta noticias, mira el catálogo y alquila como invitado."], ["portal", "Registro", "Se registra con fotos de perfil y DNI en Railway; incluye validar el email."], ["portal", "Socio", "Hereda todo lo que puede hacer el particular y suma su propia área."], ["portal", "Mi cuenta y perfil", "Sesión, contraseña, perfil, cambios de datos y grupo familiar."], ["portal", "Reservas", "Reserva espacios, consulta su historial y cancela sus reservas."], ["portal", "Pagos online", "Consulta su deuda y paga cuotas, alquileres y señas con MercadoPago."], ["back", "Secretaría", "Aprueba altas y cambios, consulta el padrón y suspende cuentas."], ["back", "Encargado de alquileres", "Espacios, horarios, accesorios y auditoría de reservas."], ["back", "Tesorería", "Importa y exporta planillas; el rollback extiende la importación."], ["back", "Prensa", "Categorías y publicación de noticias con imágenes."], ["back", "Superadmin", "Hereda los cuatro roles y administra cuentas y métricas."]];
         const DUR = 5600;
         const els = [...root.querySelectorAll(".uc-el")];
         const diagrams = [...root.querySelectorAll(".uc-diagram")];
@@ -3235,7 +3250,7 @@
         const playBtn = root.querySelector(".uc-play");
         let cur = 0;
         let timer = null;
-        let playing = true;
+        let playing = false; // arranca en pausa: los pasos se avanzan con los puntos o con ▶
 
         function render() {
           const step = cur + 1;
@@ -3293,8 +3308,8 @@
 
         new MutationObserver(() => {
           if (slide.classList.contains("active")) {
-            playing = true;
-            playBtn.textContent = "❚❚ Pausar";
+            playing = false;
+            playBtn.textContent = "▶ Reanudar";
             go(0);
           } else {
             clearTimeout(timer);

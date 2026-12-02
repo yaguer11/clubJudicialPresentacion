@@ -112,7 +112,7 @@
     <g transform="translate(14, 274)">
       <text class="col-name">ImagenDestacada, Epigrafe</text>
       <text x="200" y="0" class="col-type">VARCHAR(255)</text>
-      <text x="0" y="14" class="col-badge" fill="#0284C7">● Portada WebP alojada en Cloudinary</text>
+      <text x="0" y="14" class="col-badge" fill="#0284C7">● Portada alojada en Railway</text>
     </g>
     <line x1="14" y1="296" x2="296" y2="296" class="divider" />
 
@@ -205,7 +205,7 @@
     <path d="M 0,0 L 245,0 L 245,40 L 0,40 Z" fill="#7C3AED" rx="12" />
     <rect x="0" y="28" width="245" height="12" fill="#7C3AED" />
     <text x="14" y="23" class="table-title">Noticia_Imagen (Galería)</text>
-    <text x="14" y="37" class="table-sub">Imágenes secundarias en Cloudinary</text>
+    <text x="14" y="37" class="table-sub">Imágenes secundarias en Railway</text>
 
     <!-- Campos -->
     <g transform="translate(14, 60)">
@@ -282,8 +282,8 @@
     <text x="12" y="20" class="callout-title" fill="#FFFFFF">Decisión 2: Multimedia Externa y Programación Temporal</text>
     
     <text x="12" y="48" class="callout-desc" font-weight="700" fill="#8C6D07">Desacoplamiento de Archivos y Publicación Desatendida</text>
-    <text x="12" y="66" class="callout-desc">✔ Cloudinary CDN: las portadas y galerías (Noticia_Imagen) residen en la</text>
-    <text x="24" y="80" class="callout-desc">nube en formato WebP; la base de datos solo almacena URLs seguras.</text>
+    <text x="12" y="66" class="callout-desc">✔ Railway: las portadas y galerías (Noticia_Imagen) se almacenan en el</text>
+    <text x="24" y="80" class="callout-desc">servidor; la base de datos solo almacena URLs seguras.</text>
     <text x="12" y="96" class="callout-desc">✔ Publicación diferida: Prensa redacta noticias con días de antelación y la</text>
     <text x="24" y="110" class="callout-desc">web las activa automáticamente al llegar su FechaPublicacion sin cron jobs.</text>
   </g>

@@ -1,34 +1,35 @@
 const slide = {
   "id": 8,
-  "type": "grid-3",
+  "type": "three-layers",
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
   "blockTag": "Bloque 2 · Arquitectura Lógica",
-  "title": "Arquitectura General del Sistema",
-  "subtitle": "Patrón MVC desacoplado para web moderna y API RESTful",
-  "cards": [
+  "title": "Arquitectura de 3 Capas",
+  "subtitle": "Tres capas desacopladas con el patrón MVC",
+  "layers": [
     {
-      "accent": "accent-gold",
-      "heading": "Frontend (Vista)",
-      "text": "React 19 + Vite, enrutamiento cliente, Material UI y fetch centralizado en apiFetch."
+      "name": "Capa de presentación",
+      "role": "Vista · cliente"
     },
     {
-      "accent": "accent-green",
-      "heading": "Backend (Controlador)",
-      "text": "Node.js + Express, API RESTful y orquestación de negocio."
+      "name": "Capa de lógica de negocio",
+      "role": "Controlador · API REST",
+      "cronJobs": [
+        "Cada minuto: cancela señas vencidas",
+        "Día 1 del mes: suma la cuota a la deuda"
+      ]
     },
     {
-      "accent": "accent-blue",
-      "heading": "Persistencia (Modelo)",
-      "text": "MySQL 8.0 con integridad transaccional y Event Scheduler."
+      "name": "Capa de datos",
+      "role": "Modelo · base de datos"
     }
   ]
 };
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'La arquitectura adopta el patrón MVC desacoplado: una SPA en React 19 como Vista, la API REST en Node.js/Express como Controlador y orquestador de negocio, y MySQL 8 como Modelo de datos. Comunicación asíncrona vía HTTPS/JSON con autenticación JWT stateless y servicios cloud MercadoPago, Cloudinary y Resend.'",
-  "handover": "Pase a Germán: Germán resumirá el stack tecnológico del proyecto."
+  "content": "<strong>Qué decir:</strong> 'El sistema sigue una arquitectura de tres capas. Arriba, la capa de presentación: el portal del socio y el panel de administración, que solo muestran datos y envían pedidos, sin reglas de negocio. En el medio, la capa de lógica de negocio, la API, que valida los permisos por rol, aplica las reglas del club y es la única que decide qué se guarda; además corre tareas programadas: cada minuto cancela las reservas con la seña vencida y el día 1 de cada mes suma la cuota a la deuda de los socios. Abajo, la capa de datos, a la que solo accede la lógica. Como cada capa habla únicamente con la de al lado, podemos cambiar una sin tocar las otras.'",
+  "handover": "Pase a Elenio: Elenio presentará los actores del sistema y el modelo de roles."
 };
 export default slide;
