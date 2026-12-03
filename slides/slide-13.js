@@ -4,15 +4,21 @@ const slide = {
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Sistema de Diseño",
-  "title": "Sistema de Diseño Basado en Tokens",
-  "subtitle": "Un único origen para colores, tipografía, espaciado, radios y sombras en src/config/",
+  "blockTag": "Bloque 2 · Identidad Visual",
+  "title": "Paleta Institucional a partir del Logo",
+  "subtitle": "Los colores del escudo, llevados a tokens con contraste accesible para pantalla",
+  "images": [
+    {
+      "src": "assets_presentacion/logo.svg",
+      "alt": "Logo del Club Judicial"
+    }
+  ],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Para que 33 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. colors.js y theme.js definen cada valor con un nombre semántico: una escala tipográfica que va de H1 de 40px a xs de 12px, espaciado en base 4, radios según el tipo de elemento, sombras, transiciones y breakpoints. index.js los exporta y en App.jsx los paso a createTheme de Material UI, así un botón o una card ya salen con el radio y la tipografía correctos. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
-  "handover": "Sigo yo: de dónde sale la paleta de colores."
+  "content": "<strong>Qué decir:</strong> 'La paleta sale del logo actual del club. El dorado del sol pasó a ser el color primario, el de la acción principal de cada pantalla. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: es el color de títulos, header y texto. El marfil del fondo del escudo es el fondo neutro de la página. Verde, naranja, rojo y azul quedan reservados para comunicar estados. Además verifiqué el contraste: el texto principal sobre blanco da 15,5 a 1, y por eso el texto de los botones dorados es verde oscuro y no blanco, porque blanco sobre dorado da 2,1 a 1 y no se lee bien.'",
+  "handover": "Sigo yo: las reglas que fijamos para aplicar este sistema."
 };
 export default slide;

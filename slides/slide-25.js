@@ -1,37 +1,44 @@
 const slide = {
   "id": 25,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
-  "blockTag": "Bloque 5 · Deportes & Alquileres",
-  "title": "Frontend: Mis Reservas y Panel de Alquileres",
-  "subtitle": "Seguimiento del socio y gestión diaria",
-  "routes": [
-    "/mis-alquileres",
-    "/admin/alquileres",
-    "/admin/espacios"
-  ],
-  "images": [
+  "type": "split-visual",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
+  "block": "BLOQUE 6 — PAGOS Y CUOTAS",
+  "blockTag": "Bloque 6 · Finanzas & Cuotas",
+  "title": "Base de Datos: Cuotas, Pagos y Cajas",
+  "subtitle": "Cuotas mensuales, pagos parciales y una caja que no se descuadra",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_admin_alquileres_main.png",
-      "alt": "Gestión de alquileres"
+      "accent": "accent-blue",
+      "heading": "1. Cuotas y Pagos Parciales Nativos",
+      "list": [
+        "Control matemático: Cuota.PorcentajePagado DECIMAL(3,2) con restricción CHECK (0.00 <= valor <= 1.00)",
+        "Flexibilidad contable: Soporta saldar cuotas al 50% o adelantos sin descalces en centavos",
+        "Imputación atómica: Pago_Cuota vincula cada cobro a su cuota con clave única compuesta",
+        "Estados consistentes: Ciclo de vida controlado PENDIENTE, PARCIAL y PAGADO"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_mis_alquileres.png",
-      "alt": "Mis reservas del socio"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_admin_espacios.jpg",
-      "alt": "Gestión de espacios y accesorios"
+      "accent": "accent-gold",
+      "heading": "2. Desnormalización Justificada en Deuda_Socio",
+      "list": [
+        "¿Por qué se desnormaliza?: Evita recálculos continuos O(N) con SUM() y JOIN sobre años de historial contable en cada login, consulta de perfil o reserva",
+        "Lectura instantánea O(1): Deuda_Socio.Cant_Cuotas entrega el saldo al milisegundo sin penalizar el motor",
+        "Sincronización transaccional: La integridad se asegura actualizando la deuda en la misma transacción SQL de cada cobro",
+        "Libro Diario en Caja_Movimiento: UNIQUE (ID_Pago) y CHECK (Monto > 0) para conciliar con pasarelas"
+      ]
     }
   ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  "image": {
+    "src": "assets_presentacion/diagrama_cuotas_pagos.svg",
+    "alt": "Diagrama EER de Cuotas, Pagos, Deudas y Cajas",
+    "caption": "Esquema relacional focalizado — Cuota, Deuda_Socio, Pago, Caja_Movimiento y Conciliación"
+  }
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Una vez hecha la reserva, el socio la sigue en Mis reservas: ve una cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y puede cancelar o cambiar la fecha con más de 10 días de anticipación. Del lado del panel, alquileres se filtra por estado y fecha, alterna entre tabla y tarjetas, exporta a Excel y permite cargar reservas manuales o cancelar con devolución de seña. Y en espacios se configuran precios por día, horarios, imágenes y accesorios con stock.'",
-  "handover": "Pase a Elenio: Pasamos al Módulo de Pagos y Cuotas. Elenio explicará la estructura de cuotas y cajas."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Cada socio tiene una cuota por mes, y el UNIQUE entre socio y período impide generarla dos veces. PorcentajePagado va de 0 a 1 con un CHECK, así una cuota puede quedar pendiente, parcial o pagada. Un pago se reparte entre varias cuotas mediante Pago_Cuota. Para no sumar todo el historial cada vez que alguien abre su perfil, guardamos la deuda ya calculada en Deuda_Socio; es una desnormalización a propósito que se actualiza en la misma transacción del pago. Cada pago aprobado genera un movimiento de caja, con un UNIQUE que impide registrarlo dos veces. Y los pagos de la planilla de sueldos quedan atados a su importación, de modo que se puede revertir completa mientras no esté confirmada.'",
+  "handover": "Pase a Germán: Germán explicará la integración de MercadoPago y el procesador de planillas con Rollback."
 };
 export default slide;

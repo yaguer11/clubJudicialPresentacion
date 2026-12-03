@@ -1,37 +1,36 @@
 const slide = {
   "id": 27,
-  "type": "split",
-  "speaker": "german",
-  "speakerLabel": "GM · Backend",
+  "type": "frontend-custom",
+  "speaker": "matias",
+  "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 6 — PAGOS Y CUOTAS",
   "blockTag": "Bloque 6 · Finanzas & Cuotas",
-  "title": "Backend: MercadoPago y Planillas con Rollback",
-  "subtitle": "Checkout Pro, webhooks y procesamiento XLSX",
-  "cards": [
+  "title": "Frontend: Autogestión de Cuotas",
+  "subtitle": "El socio consulta su deuda y la regulariza",
+  "routes": [
+    "/pagos-cuotas",
+    "/pagos/success · failure · pending"
+  ],
+  "images": [
     {
-      "accent": "accent-green",
-      "heading": "MercadoPago Checkout Pro",
-      "list": [
-        "Preferencias seguras",
-        "Webhooks IPN",
-        "Actualización asíncrona"
-      ]
+      "src": "assets_presentacion/frontend/fe_pagos_cuotas_main.png",
+      "alt": "Pago de cuotas del socio"
     },
     {
-      "accent": "accent-gold",
-      "heading": "Planillas y Rollback",
-      "list": [
-        "Procesamiento xlsx",
-        "Retenciones judiciales",
-        "Rollback transaccional"
-      ]
+      "src": "assets_presentacion/frontend/fe_pago_success.png",
+      "alt": "Retorno de pago exitoso"
+    },
+    {
+      "src": "assets_presentacion/frontend/fe_admin_pagos.jpg",
+      "alt": "Gestión de cobranzas del personal"
     }
-  ]
+  ],
+  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
-  "speaker": "Germán Muñoz [Backend]",
-  "content": "<strong>Qué decir:</strong> 'Integramos MercadoPago Checkout Pro en dos circuitos: cuotas, en /api/pagos, y alquileres, en /api/pagos-alquileres. La API crea la preferencia y registra el pago en estado PENDIENTE. Cuando MercadoPago notifica por webhook, validamos el paymentId contra su API y, en una transacción atómica, descontamos cuotas en Deuda_Socio, registramos el Pago y el ingreso en Caja_Movimiento; una notificación repetida se ignora. Para las retenciones de haberes procesamos el Excel con la librería xlsx cruzando por CUIL, solo para socios de tipo COMÚN, y desarrollamos un Rollback transaccional que revierte una planilla errónea restaurando las deudas previas.'",
-  "handover": "Pase a Matías: Matías mostrará cómo el socio paga sus cuotas desde el portal."
+  "speaker": "Matías Giménez [Frontend]",
+  "content": "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, El pago online con MercadoPago está integrado: el front genera la preferencia y redirige a la pasarela, pero el club decidió mantenerlo desactivado por ahora y se habilita con una variable de configuración, sin tocar código. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
+  "handover": "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
 };
 export default slide;

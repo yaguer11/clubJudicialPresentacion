@@ -72,7 +72,7 @@
     <text x="12" y="20" class="box-title" style="font-size:13px;">☁️ Servicios Externos Cloud</text>
     
     <g transform="translate(12, 50)">
-      <text class="lbl-desc">● <tspan font-weight="700" fill="#3448C5">Cloudinary CDN:</tspan> Multimedia WebP</text>
+      <text class="lbl-desc">● <tspan font-weight="700" fill="#7C3AED">Railway:</tspan> Almacena las imágenes</text>
       <text x="0" y="18" class="lbl-desc">● <tspan font-weight="700" fill="#009EE3">MercadoPago:</tspan> Checkout Pro &amp; IPN</text>
       <text x="0" y="34" class="lbl-desc">● <tspan font-weight="700" fill="#000000">Resend API:</tspan> Emails transaccionales</text>
     </g>
@@ -193,7 +193,7 @@
     
     <text x="12" y="48" class="lbl-desc" font-weight="700" fill="#8C6D07">Secret Management &amp; HTTPS Automático de Extremo a Extremo</text>
     <text x="12" y="66" class="lbl-desc">✔ Zero Hardcoding: secretos críticos (claves privadas JWT, MercadoPago</text>
-    <text x="24" y="80" class="lbl-desc">Access Token, Cloudinary Secrets) residen cifrados en variables PaaS.</text>
+    <text x="24" y="80" class="lbl-desc">Access Token) residen cifrados en variables PaaS.</text>
     <text x="12" y="96" class="lbl-desc">✔ Certificados SSL/TLS gestionados con renovación automática: tráfico seguro</text>
     <text x="24" y="110" class="lbl-desc">en frontend, backend y pasarelas de pago sin costo operativo manual.</text>
   </g>

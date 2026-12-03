@@ -26,7 +26,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Como balance me llevo tres cosas: diseñar antes de maquetar, con tokens, nos ahorró rehacer pantallas; dejar las reglas por escrito hizo que todo el sistema se vea uniforme; y la seguridad también se resuelve en el cliente. Sumamos testing E2E con Playwright, contra la API real y mockeada, incluyendo emulación de celulares, y GitHub Actions bloquea el merge si una prueba falla. Y todo se revisó en celular: estas tres capturas son la app a 375 píxeles.'",
+  "content": "<strong>Qué decir:</strong> 'Como balance me llevo tres cosas: diseñar antes de maquetar, con tokens, nos ahorró rehacer pantallas; dejar las reglas por escrito hizo que todo el sistema se vea uniforme; y el control de acceso también se resuelve en el cliente, con guards por rol, aunque la seguridad real la garantiza la API, que vuelve a validar cada pedido. Sumamos 108 pruebas con Playwright, E2E contra la API real y de interfaz con la API simulada, que GitHub Actions corre en cada Pull Request. Y todo se revisó en celular: estas tres capturas son la app a 375 píxeles.'",
   "handover": "Pase a Germán: Germán compartirá sus conclusiones de Backend."
 };
 export default slide;

@@ -1,44 +1,33 @@
 const slide = {
   "id": 22,
-  "type": "split-visual",
-  "speaker": "elenio",
-  "speakerLabel": "EG · Base de Datos",
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
   "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
   "blockTag": "Bloque 5 · Deportes & Alquileres",
-  "title": "Base de Datos: Espacios y Alquileres",
-  "subtitle": "Tarifas, turnos, accesorios y reservas que se liberan solas",
+  "title": "Backend: API de Alquileres y Turnos",
+  "subtitle": "Concurrencia atómica, token de invitado y reintegros",
   "cards": [
     {
-      "accent": "accent-blue",
-      "heading": "1. Modelado de Espacios, Horarios y Accesorios",
+      "accent": "accent-green",
+      "heading": "Motor de Reservas",
       "list": [
-        "Diferenciación arancelaria: Tarifas para socio vs. particular, seña mínima y seguro en Espacio",
-        "Franjas horarias: Horario_Espacio con UNIQUE (ID_Espacio, DiaSemana, HoraInicio, HoraFin)",
-        "Integridad de rango: Restricción CHECK (HoraInicio <> HoraFin)",
-        "Control de inventario: Relación intermedia Espacio_Accesorio con stock disponible en tiempo real"
+        "Transacciones SQL",
+        "TokenSeguimiento para invitados",
+        "Cancelación con devolución"
       ]
     },
     {
       "accent": "accent-gold",
-      "heading": "2. Control de Turnos y MySQL Event Scheduler",
-      "list": [
-        "Bloqueo atómico: Tabla Alquiler_Espacio con índice único compuesto que erradica solapamientos",
-        "Acceso de invitados: TokenSeguimiento criptográfico (64 chars) para pagar y gestionar sin cuenta",
-        "Liberación automática: Evento en MySQL ejecutado cada 60s (FechaExpiracion < NOW())",
-        "Turnos liberados: Cancela reservas impagas a la hora y habilita el turno a la comunidad"
-      ]
+      "heading": "Endpoints",
+      "code": "<span class=\"method m-get\">GET</span> /api/espacios/:id/horarios-disponibles<br><span class=\"method m-post\">POST</span> /api/alquileres<br><span class=\"method m-patch\">PATCH</span> /api/alquileres/:id/cancelar"
     }
-  ],
-  "image": {
-    "src": "assets_presentacion/diagrama_alquileres_espacios.svg",
-    "alt": "Diagrama EER de Espacios, Horarios y Alquileres",
-    "caption": "Esquema relacional focalizado — Tablas Espacio, Horario_Espacio, Alquiler y Event Scheduler (60 min)"
-  }
+  ]
 };
 
 export const notes = {
-  "speaker": "Elenio García [Base de Datos]",
-  "content": "<strong>Qué decir:</strong> 'Espacio guarda las reglas de cada cancha o quincho: precio para socios y no socios, seña mínima, seguro y anticipación máxima. Con Espacio_Precio_Dia se puede cobrar distinto un sábado que un martes. Horario_Espacio define las franjas, con un UNIQUE que impide repetirlas y un CHECK para que inicio y fin sean distintos. Como un espacio ofrece varios accesorios y un accesorio sirve para varios espacios, esa relación N:M se resuelve con la tabla intermedia Espacio_Accesorio; Accesorio lleva el stock. La reserva es Alquiler: guarda total, saldo, estado y, si es un invitado, sus datos y un token de seguimiento. Alquiler_Espacio une la reserva con el turno, y la API valida la disponibilidad en una transacción. Finalmente, FechaExpiracion marca hasta cuándo se puede pagar la seña: un job que corre cada minuto cancela las vencidas y libera el horario.'",
-  "handover": "Pase a Germán: Germán explicará cómo la API gestiona la concurrencia atómica, el TokenSeguimiento para invitados y las devoluciones de seña."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'La API asegura la disponibilidad con una transacción SQL: si dos pedidos llegan al mismo turno, el primero se confirma y el segundo hace rollback, así no hay solapamientos. La seña vence en 1 hora, o 24 horas para un invitado aprobado; si no se paga, el cron expireAlquileres cancela la reserva y libera el horario. Para invitados generamos un TokenSeguimiento único que les permite gestionar su turno sin crear cuenta. Al cancelar, el turno se libera al instante. No hay reembolsos automáticos: con menos de 48 horas la seña queda retenida, y el único reintegro sistematizado es el seguro de depósito, que el administrador devuelve tras revisar las instalaciones.'",
+  "handover": "Pase a Matías: Matías presentará el flujo interactivo de reserva en la web."
 };
 export default slide;

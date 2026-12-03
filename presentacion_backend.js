@@ -56,7 +56,7 @@
 
     let cur = 0;
     let timer = null;
-    let playing = true;
+    let playing = false; // arranca en pausa: se avanza con los puntos o con ▶
 
     function render() {
       const step = cur + 1;
@@ -110,8 +110,8 @@
     onSlideActive(
       slide,
       () => {
-        playing = true;
-        if (playBtn) playBtn.textContent = "❚❚ Pausar";
+        playing = false;
+        if (playBtn) playBtn.textContent = "▶ Reanudar";
         go(0);
       },
       () => clearTimeout(timer),
@@ -121,7 +121,7 @@
 
   document.querySelectorAll(".be-stepper").forEach(initStepper);
 
-  /* ---------- Diapositiva 33: pipeline de CI (pasa / falla) ---------- */
+  /* ---------- Diapositiva 32: pipeline de CI (pasa / falla) ---------- */
   (function () {
     const root = document.getElementById("be-ci");
     if (!root) return;
@@ -157,7 +157,7 @@
       status.textContent = "Esperando Pull Request…";
     }
     async function play(id) {
-      for (;;) {
+      {
         reset();
         await wait(600, id);
         root.classList.add("is-running");
@@ -187,8 +187,6 @@
         status.textContent = failed
           ? "1 prueba falló → merge bloqueado · artefactos guardados 7 días"
           : "Todas las pruebas pasaron → merge habilitado";
-        await wait(failed ? 6500 : 4500, id);
-        if (auto) mode = mode === "fail" ? "ok" : "fail";
       }
     }
     function start() {
@@ -250,13 +248,6 @@
       root.dataset.state = s;
       btns.forEach((b) => b.classList.toggle("on", b.dataset.state === s));
     }
-    function loop() {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        set(state === "antes" ? "ahora" : "antes");
-        loop();
-      }, state === "antes" ? 3200 : 6000);
-    }
     btns.forEach((b) =>
       b.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -268,7 +259,6 @@
       slide,
       () => {
         set("antes");
-        loop();
       },
       () => clearTimeout(timer),
     );
