@@ -1618,3 +1618,423 @@
 .fe-shot-media.missing::after {
   content: "Captura pendiente: assets_presentacion/frontend/fe_auditoria.png";
 }
+
+/* ====================================================================
+ Capturas como ventana de PC en 16:9 (el celular de la slide de
+ conclusiones conserva su formato vertical con .phones)
+ ==================================================================== */
+.fe-shots:not(.phones) {
+  align-content: center;
+  align-items: start;
+}
+/* Captura principal grande arriba y las secundarias en fila debajo */
+.fe-shots.main-side {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: 12px;
+}
+.fe-shots.main-side > .fe-shot {
+  width: 76%;
+  justify-self: center;
+}
+.fe-shots.main-side:has(.fe-side.three) > .fe-shot {
+  width: 88%;
+}
+.fe-shots.main-side > .fe-side {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-self: start;
+}
+.fe-shots.main-side > .fe-side.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.fe-shots:not(.phones) .fe-shot {
+  align-self: start;
+}
+.fe-shots:not(.phones) .fe-shot-media {
+  flex: none;
+  aspect-ratio: 16 / 9;
+}
+.fe-shots:not(.phones) .fe-shot img {
+  object-fit: cover;
+  object-position: top center;
+}
+/* Capturas casi cuadradas (diálogos y pantallas angostas): se ven completas */
+.fe-shots:not(.phones) .fe-shot img[src*="_main"],
+.fe-shots:not(.phones) .fe-shot img[src*="fe_rules_"] {
+  object-fit: contain;
+}
+.fe-shots:not(.phones) .fe-side,
+.fe-shots:not(.phones) .fe-side.three {
+  grid-template-rows: none;
+  align-content: center;
+  align-self: center;
+}
+
+/* ====================================================================
+ PULIDO — diapositivas de Matías (MG)
+ ==================================================================== */
+
+/* 4 · Equipo: responsabilidades como filas de ficha, sin huecos */
+.in-person .in-list-fill {
+  justify-content: stretch;
+  gap: 0;
+  margin: 6px 0 14px;
+}
+.in-person .in-list-fill li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(71, 105, 70, 0.1);
+}
+.in-person .in-list-fill li::before {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.in-person .in-list-fill li:last-child {
+  border-bottom: 1px solid rgba(71, 105, 70, 0.1);
+}
+
+/* 11 · Mapa de rutas: 5 zonas con filas legibles y bloque centrado */
+.fe-routemap {
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 18px;
+}
+.fe-routemap .fe-zones {
+  flex: none;
+}
+.fe-routemap .fe-zone-head {
+  padding: 12px 14px 10px;
+}
+.fe-routemap .fe-zone-head h4 {
+  font-size: 1.02rem;
+}
+.fe-routemap .fe-zone-head p {
+  font-size: 0.72rem;
+}
+.fe-routemap .fe-zone ul {
+  gap: 0;
+  padding: 2px 0 6px;
+}
+.fe-routemap .fe-zone li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(71, 105, 70, 0.07);
+}
+.fe-routemap .fe-zone li:last-child {
+  border-bottom: 0;
+}
+.fe-routemap .fe-zone li code {
+  display: inline;
+  font-size: 0.84rem;
+}
+.fe-routemap .fe-zone li .fe-role {
+  margin-top: 0;
+}
+
+/* 12 · Tokens: el ejemplo de código centrado y más grande */
+.fe-token .fe-code {
+  margin: auto 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  padding: 14px 16px;
+}
+.fe-token .fe-shadow-grid {
+  margin-top: 6px;
+}
+
+/* 31 · Testing E2E */
+.qa-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.qa-kpis {
+  grid-template-columns: repeat(4, 1fr);
+}
+.qa-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 16px;
+}
+.qa-suite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--qa, var(--brand-gold));
+  border-radius: var(--radius-md);
+  min-height: 0;
+}
+.qa-suite.green {
+  --qa: var(--brand-green-light, #476946);
+}
+.qa-suite-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qa-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--brand-gold-dark);
+}
+.qa-suite.green .qa-tag {
+  color: var(--brand-green);
+}
+.qa-suite-head b {
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  color: var(--primary-dark);
+}
+.qa-suite p {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.qa-suite code,
+.qa-code pre {
+  font-family: var(--font-code);
+}
+.qa-suite p code {
+  font-size: 0.86rem;
+  color: var(--primary-dark);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.qa-chips {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.qa-chips li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-height: 64px;
+  padding: 0;
+  font-size: 0.98rem;
+  color: var(--primary-dark);
+  border-top: 1px solid rgba(71, 105, 70, 0.09);
+}
+.qa-chips li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--qa, var(--brand-gold)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.qa-code {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #1f2b1f;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.qa-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #273b27;
+}
+.qa-code-bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+}
+.qa-code-bar span {
+  margin-left: 8px;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  color: #d9c47a;
+}
+.qa-code pre {
+  margin: auto 0;
+  padding: 18px 20px;
+  display: block;
+  font-size: 0.8rem;
+  line-height: 2;
+  color: #e9ede6;
+  white-space: pre;
+  overflow: hidden;
+}
+.qa-code .k {
+  color: #e2c25a;
+}
+.qa-code .s {
+  color: #9fd39a;
+}
+.qa-code .c {
+  color: #8fa08d;
+  font-style: italic;
+}
+
+/* 35 · Conclusiones: celulares en su proporción real, sin gris de relleno */
+.fe-module:has(.fe-shots.phones) {
+  align-items: start;
+}
+.fe-shots.phones {
+  align-items: start;
+}
+.fe-shots.phones .fe-shot {
+  align-self: start;
+}
+.fe-shots.phones .fe-shot-media {
+  flex: none;
+  aspect-ratio: 780 / 1688;
+  max-height: 520px;
+}
+.fe-shots.phones .fe-shot img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+@media (max-width: 900px) {
+  .qa-kpis,
+  .qa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====================================================================
+ Capturas en una ventana con pestañas (presentacion_frontend.js)
+ ==================================================================== */
+.fe-module.has-tabs {
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
+  align-items: center;
+}
+.fe-module.has-tabs > .fe-col {
+  align-self: center;
+}
+.fe-shots.is-tabbed {
+  display: block;
+  align-self: center;
+}
+.fe-tabwin {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(30, 42, 30, 0.16), 0 2px 6px rgba(30, 42, 30, 0.06);
+}
+.fe-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 10px 0;
+  background: #e7e3d8;
+}
+.fe-tabwin.single .fe-tabs {
+  display: none;
+}
+.fe-tab {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  max-width: 34%;
+  min-width: 0;
+  padding: 8px 16px 9px;
+  border: 0;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  font-family: var(--font-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #6b7468;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.fe-tab em {
+  font-style: normal;
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--brand-gold-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.75;
+}
+.fe-tab:hover {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--primary-dark);
+}
+.fe-tab.on {
+  background: #f4f1ea;
+  color: var(--primary-dark);
+  box-shadow: 0 -1px 0 var(--border-subtle);
+}
+.fe-tab.on em {
+  opacity: 1;
+}
+.fe-tabwin .fe-shot-bar {
+  padding: 8px 12px;
+}
+.fe-tabwin .fe-shot-url {
+  font-size: 0.78rem;
+}
+.fe-tabstage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #eeedea;
+}
+.fe-tabstage .fe-tabpane {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s 0.35s;
+}
+.fe-tabstage .fe-tabpane.on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+.fe-tabstage .fe-tabpane img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+  object-fit: cover;
+  object-position: top center;
+}
+.fe-tabstage .fe-tabpane img[src*="_main"] {
+  object-fit: contain;
+}
+.fe-tabstage .fe-tabpane img:hover {
+  transform: none;
+}
+@media (max-width: 900px) {
+  .fe-module.has-tabs {
+    grid-template-columns: 1fr !important;
+  }
+  .fe-tab em {
+    display: none;
+  }
+}

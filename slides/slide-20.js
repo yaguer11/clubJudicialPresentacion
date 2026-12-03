@@ -15,15 +15,15 @@ const slide = {
   ],
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_dlg_aprobar.png",
-      "alt": "Modal de aprobación de socio"
+      "src": "assets_presentacion/frontend/fe_admin_socios.jpg",
+      "alt": "Gestión de socios con solicitudes pendientes"
     },
     {
       "src": "assets_presentacion/frontend/fe_perfil.png",
       "alt": "Perfil del socio"
     },
     {
-      "src": "assets_presentacion/frontend/fe_admin_usuarios.png",
+      "src": "assets_presentacion/frontend/fe_admin_usuarios.jpg",
       "alt": "Matriz de permisos del personal"
     }
   ],

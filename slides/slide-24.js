@@ -14,7 +14,7 @@ const slide = {
   ],
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_admin_alquileres_main.png",
+      "src": "assets_presentacion/frontend/fe_admin_alquileres.jpg",
       "alt": "Gestión de alquileres"
     },
     {

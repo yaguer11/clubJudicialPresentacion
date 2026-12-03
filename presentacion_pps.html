@@ -568,7 +568,7 @@
               >
               <h2 class="slide-title">Arquitectura de 3 Capas</h2>
               <p class="slide-subtitle">
-                Tres capas desacopladas con el patrón MVC
+                Cliente, API y base de datos: cada capa con una sola responsabilidad
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-matias">
@@ -578,11 +578,11 @@
           </div>
           <div class="slide-body in-body">
             <div class="tl-stack">
-              <div class="tl-layer tl-1"><div class="tl-id"><span class="tl-num">1</span><div><b>Capa de presentación</b><span>Vista · cliente</span></div></div><div class="tl-desc"><p>Portal del socio y panel de administración en el navegador, en cualquier dispositivo.</p><p>Muestra datos y envía pedidos: <strong>no contiene reglas de negocio</strong>.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" /></svg></div></div>
+              <div class="tl-layer tl-1"><div class="tl-id"><span class="tl-num">1</span><div><b>Capa de presentación</b><span>Cliente · React</span></div></div><div class="tl-desc"><p>Portal del socio y panel de administración en el navegador, en cualquier dispositivo.</p><p>Muestra datos y envía pedidos: <strong>no contiene reglas de negocio</strong>.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z" /></svg></div></div>
               <div class="tl-link"><span class="tl-arrow">⇅</span><span>Peticiones y respuestas HTTPS en formato JSON</span></div>
-              <div class="tl-layer tl-2"><div class="tl-id"><span class="tl-num">2</span><div><b>Capa de lógica de negocio</b><span>Controlador · API REST</span></div></div><div class="tl-desc"><p>Recibe cada pedido, <strong>valida permisos por rol</strong> y aplica las reglas del club.</p><p>Es la única que decide qué se guarda y qué se devuelve.</p></div><div class="tl-cron"><div class="tl-cron-head"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" /></svg><b>Tareas programadas (cron jobs)</b></div><ul><li><strong>Cada minuto:</strong> cancela señas vencidas</li><li><strong>Día 1 del mes:</strong> suma la cuota a la deuda</li></ul></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" /></svg></div></div>
+              <div class="tl-layer tl-2"><div class="tl-id"><span class="tl-num">2</span><div><b>Capa de lógica de negocio</b><span>Servidor · API REST</span></div></div><div class="tl-desc"><p>Recibe cada pedido, <strong>valida permisos por rol</strong> y aplica las reglas del club.</p><p>Es la única que decide qué se guarda y qué se devuelve.</p></div><div class="tl-cron"><div class="tl-cron-head"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" /></svg><b>Tareas programadas (cron jobs)</b></div><ul><li><strong>Cada minuto:</strong> cancela señas vencidas</li><li><strong>Día 1 del mes:</strong> suma la cuota a la deuda</li></ul></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" /></svg></div></div>
               <div class="tl-link"><span class="tl-arrow">⇅</span><span>Consultas SQL</span></div>
-              <div class="tl-layer tl-3"><div class="tl-id"><span class="tl-num">3</span><div><b>Capa de datos</b><span>Modelo · base de datos</span></div></div><div class="tl-desc"><p>Socios, reservas, cuotas y noticias con <strong>integridad transaccional</strong>.</p><p>Solo la capa de lógica accede a la base.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36v2.81z" /></svg></div></div>
+              <div class="tl-layer tl-3"><div class="tl-id"><span class="tl-num">3</span><div><b>Capa de datos</b><span>Persistencia · MySQL</span></div></div><div class="tl-desc"><p>Socios, reservas, cuotas y noticias con <strong>integridad transaccional</strong>.</p><p>Solo la capa de lógica accede a la base.</p></div><div class="tl-icon"><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.59 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm0 2c3.87 0 6 1.5 6 2s-2.13 2-6 2-6-1.5-6-2 2.13-2 6-2zm6 12c0 .5-2.13 2-6 2s-6-1.5-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-4.55c-1.3.95-3.58 1.55-6 1.55s-4.7-.6-6-1.55V9.64c1.47.83 3.61 1.36 6 1.36s4.53-.53 6-1.36v2.81z" /></svg></div></div>
             </div>
             <div class="tl-foot">Cada capa habla solo con la de al lado: se puede cambiar una sin tocar las otras.</div>
           </div>
@@ -693,7 +693,7 @@
               <span class="slide-block-tag">Bloque 2 · Arquitectura Frontend</span>
               <h2 class="slide-title">Frontend: SPA y Mapa de Rutas</h2>
               <p class="slide-subtitle">
-                27 rutas en React Router 7, protegidas por dos guards
+                35 rutas en React Router 7, protegidas por dos guards
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-matias">
@@ -703,7 +703,7 @@
           </div>
           <div class="slide-body">
             <div class="fe-routemap">
-              <div class="fe-zones" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+              <div class="fe-zones">
                 <div class="fe-zone" style="--zone: #c29a1d">
                   <div class="fe-zone-head">
                     <h4>Públicas <span class="fe-zone-count">9</span></h4>
@@ -746,7 +746,7 @@
                 </div>
                 <div class="fe-zone" style="--zone: #273b27">
                   <div class="fe-zone-head">
-                    <h4>Backoffice <span class="fe-zone-count">7</span></h4>
+                    <h4>Backoffice <span class="fe-zone-count">8</span></h4>
                     <p>ProtectedRouteAdmin</p>
                   </div>
                   <ul>
@@ -756,6 +756,20 @@
                     <li><code>/admin/alquileres</code><span class="fe-role">Alquiler</span></li>
                     <li><code>/admin/espacios/…</code><span class="fe-role">Alquiler</span></li>
                     <li><code>/admin/noticias</code><span class="fe-role">Noticias</span></li>
+                    <li><code>/admin/pagos</code><span class="fe-role">Planillas</span></li>
+                  </ul>
+                </div>
+                <div class="fe-zone" style="--zone: #9a7b16">
+                  <div class="fe-zone-head">
+                    <h4>Caja chica <span class="fe-zone-count">7</span></h4>
+                    <p>ProtectedRouteAdmin</p>
+                  </div>
+                  <ul>
+                    <li><code>/cajas</code><span class="fe-role">Tesorero</span></li>
+                    <li><code>/mi-caja</code><span class="fe-role">Encargado</span></li>
+                    <li><code>/cajas/:id/movement-list</code></li>
+                    <li><code>…/gasto</code> · <code>…/gastos/:id</code></li>
+                    <li><code>…/reposicion</code> · <code>…/reposiciones/:id</code></li>
                   </ul>
                 </div>
               </div>
@@ -1202,24 +1216,24 @@
                 <div class="fe-card green">
                   <h4>Sesión</h4>
                   <ul>
-                    <li>Tokens separados para socio y personal.</li>
-                    <li><code>apiFetch</code> renueva el token sin cortar la navegación.</li>
+                    <li>Cada ingreso guarda <strong>su propio token</strong>.</li>
+                    <li>Una sesión de socio no pisa la del personal.</li>
                   </ul>
                 </div>
               </div>
               <div class="fe-shots main-side">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/login</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_login.png" alt="Pantalla de inicio de sesión de socios" onclick="openLightbox(this.src)" /></div>
+                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_login.jpg" alt="Pantalla de inicio de sesión de socios" onclick="openLightbox(this.src)" /></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/register</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_register.png" alt="Registro de socios" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_register.jpg" alt="Registro de socios" onclick="openLightbox(this.src)" /></div>
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/admin/login</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_login.png" alt="Ingreso del personal" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_login.jpg" alt="Ingreso del personal" onclick="openLightbox(this.src)" /></div>
                   </div>
                 </div>
               </div>
@@ -1414,7 +1428,7 @@
               <div class="fe-shots main-side">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/socios</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_dlg_aprobar.png" alt="Modal de aprobación de socio" onclick="openLightbox(this.src)" /></div>
+                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_socios.jpg" alt="Gestión de socios con solicitudes pendientes" onclick="openLightbox(this.src)" /></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
@@ -1423,7 +1437,7 @@
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/admin/usuarios</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_usuarios.png" alt="Matriz de permisos del personal" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_usuarios.jpg" alt="Matriz de permisos del personal" onclick="openLightbox(this.src)" /></div>
                   </div>
                 </div>
               </div>
@@ -1603,7 +1617,6 @@
                     <div class="fe-route"><code>/espacios</code>Catálogo</div>
                     <div class="fe-route"><code>/espacios/:id/reservar</code>Wizard</div>
                     <div class="fe-route"><code>/alquiler-guest/:token</code>Invitado</div>
-                    <div class="fe-route"><code>/mis-alquileres</code>Mis reservas</div>
                     <div class="fe-route"><code>/pagos-alquileres/…</code>Retornos</div>
                   </div>
                 </div>
@@ -1627,14 +1640,10 @@
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/espacios/1/reservar</b></span></div>
                   <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_reservar.jpg" alt="Wizard de reserva con turnos" onclick="openLightbox(this.src)" /></div>
                 </div>
-                <div class="fe-side three">
+                <div class="fe-side">
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/espacios</b></span></div>
                     <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_espacios.jpg" alt="Catálogo de espacios" onclick="openLightbox(this.src)" /></div>
-                  </div>
-                  <div class="fe-shot">
-                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/mis-alquileres</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_mis_alquileres.png" alt="Mis reservas del socio" onclick="openLightbox(this.src)" /></div>
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/pagos-alquileres/pending</b></span></div>
@@ -1693,7 +1702,7 @@
               <div class="fe-shots main-side">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/alquileres</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_alquileres_main.png" alt="Gestión de alquileres" onclick="openLightbox(this.src)" /></div>
+                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_alquileres.jpg" alt="Gestión de alquileres" onclick="openLightbox(this.src)" /></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
@@ -1862,8 +1871,8 @@
           <div class="slide-header">
             <div class="slide-meta">
               <span class="slide-block-tag">Bloque 6 · Finanzas &amp; Cuotas</span>
-              <h2 class="slide-title">Frontend: Pago de Cuotas con MercadoPago</h2>
-              <p class="slide-subtitle">El socio consulta y paga su deuda online</p>
+              <h2 class="slide-title">Frontend: Autogestión de Cuotas</h2>
+              <p class="slide-subtitle">El socio consulta su deuda y la regulariza</p>
             </div>
             <div class="speaker-subtle-badge speaker-matias">
               <span class="dot"></span>
@@ -1884,7 +1893,7 @@
                   <h4>Autogestión</h4>
                   <ul>
                     <li>Cuotas adeudadas, valor vigente y total.</li>
-                    <li>Pago con <strong>MercadoPago</strong>, también parcial.</li>
+                    <li>Pago online con <strong>MercadoPago</strong> integrado, activable por configuración.</li>
                   </ul>
                 </div>
                 <div class="fe-card green">
@@ -1906,8 +1915,8 @@
                     <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_pago_success.png" alt="Retorno de pago exitoso" onclick="openLightbox(this.src)" /></div>
                   </div>
                   <div class="fe-shot">
-                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/pagos/pending</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_pago_pending.png" alt="Retorno de pago pendiente" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/admin/pagos</b></span></div>
+                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_pagos.jpg" alt="Gestión de cobranzas del personal" onclick="openLightbox(this.src)" /></div>
                   </div>
                 </div>
               </div>
@@ -2091,7 +2100,7 @@
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
-                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/noticias/5</b></span></div>
+                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/noticias/3</b></span></div>
                     <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_noticia.jpg" alt="Detalle de noticia" onclick="openLightbox(this.src)" /></div>
                   </div>
                   <div class="fe-shot">
@@ -2116,9 +2125,9 @@
               <span class="slide-block-tag"
                 >Bloque 8 · Calidad de Software</span
               >
-              <h2 class="slide-title">Testing E2E Automatizado (Playwright)</h2>
+              <h2 class="slide-title">Testing Automatizado con Playwright</h2>
               <p class="slide-subtitle">
-                18 Archivos de especificación: Suite Real y Suite Mock
+                Pruebas que usan la app como lo haría una persona: E2E reales y de interfaz
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-matias">
@@ -2126,37 +2135,55 @@
               <span>MG · Frontend</span>
             </div>
           </div>
-          <div class="slide-body">
-            <div class="grid-2col">
-              <div class="card-clean accent-gold">
-                <div class="card-heading">Suite Real (17 Archivos)</div>
-                <ul class="clean-list">
-                  <li>
-                    Ejecución contra backend y base de datos real de pruebas.
-                  </li>
-                  <li>
-                    Ciclo completo de registro, aprobación y login de socio.
-                  </li>
-                  <li>
-                    Reserva completa de turnos deportivos y pagos simulados.
-                  </li>
-                  <li>
-                    CRUD de espacios, noticias y usuarios administrativos.
-                  </li>
+          <div class="slide-body qa-body">
+            <div class="fe-kpis qa-kpis">
+              <div class="fe-kpi"><b>25</b><span>archivos de especificación</span></div>
+              <div class="fe-kpi"><b>108</b><span>pruebas automatizadas</span></div>
+              <div class="fe-kpi"><b>29 + 79</b><span>E2E reales + interfaz con API simulada</span></div>
+              <div class="fe-kpi"><b>CI</b><span>se ejecutan en cada Pull Request</span></div>
+            </div>
+            <div class="qa-grid">
+              <div class="qa-suite gold">
+                <div class="qa-suite-head">
+                  <span class="qa-tag">Suite real</span>
+                  <b>17 specs · 29 tests</b>
+                </div>
+                <p>Corre contra la <strong>API y una base de datos de prueba</strong> reales: cada test arma sus datos y recorre la pantalla como un usuario.</p>
+                <ul class="qa-chips">
+                  <li>Registro → aprobación → login</li>
+                  <li>Reserva, cambio de fecha y cancelación</li>
+                  <li>Pago de cuotas y alquileres</li>
+                  <li>Perfil y grupo familiar</li>
+                  <li>CRUD de espacios y noticias</li>
+                  <li>Deuda y planilla Excel</li>
+                  <li>Caja chica</li>
                 </ul>
               </div>
-              <div class="card-clean accent-green">
-                <div class="card-heading">Suite Mock (1 Archivo)</div>
-                <ul class="clean-list">
-                  <li>
-                    Interceptación HTTP vía <code>page.route()</code> sin
-                    backend.
-                  </li>
-                  <li>
-                    Validación ultrarrápida de estados visuales y manejo de
-                    errores 401/403/500.
-                  </li>
+              <div class="qa-suite green">
+                <div class="qa-suite-head">
+                  <span class="qa-tag">Suite mock</span>
+                  <b>8 specs · 79 tests</b>
+                </div>
+                <p>Sin backend: <code>page.route()</code> intercepta <code>/api/**</code> y devuelve respuestas fijas. Valida estados de la interfaz en segundos.</p>
+                <ul class="qa-chips">
+                  <li>Roles y permisos del personal</li>
+                  <li>Login y alquiler</li>
+                  <li>Cajas y movimientos</li>
+                  <li>Gastos y reposiciones</li>
+                  <li>Reglas de cálculo de caja</li>
                 </ul>
+              </div>
+              <div class="qa-code">
+                <div class="qa-code-bar"><i></i><i></i><i></i><span>register-approve-login.spec.js</span></div>
+<pre><span class="k">test</span>(<span class="s">"registro → admin aprueba → login"</span>, <span class="k">async</span> ({ page }) =&gt; {
+  <span class="k">await</span> page.goto(<span class="s">"/register"</span>);
+  <span class="k">await</span> page.getByRole(<span class="s">"option"</span>, { name: <span class="s">/Adherente/i</span> }).click();
+  <span class="k">await</span> page.getByRole(<span class="s">"checkbox"</span>).check();
+  <span class="k">await</span> page.getByRole(<span class="s">"button"</span>, { name: <span class="s">"Continuar"</span> }).click();
+  <span class="c">// completa el formulario como un socio…</span>
+  <span class="k">await</span> page.getByRole(<span class="s">"button"</span>, { name: <span class="s">"Crear cuenta"</span> }).click();
+  <span class="c">// …el admin aprueba y el socio inicia sesión</span>
+});</pre>
               </div>
             </div>
           </div>
@@ -2348,10 +2375,10 @@
           </div>
           <div class="slide-body" style="gap: 14px">
             <div class="fe-kpis">
-              <div class="fe-kpi"><b>27</b><span>rutas en 4 zonas de acceso</span></div>
-              <div class="fe-kpi"><b>27</b><span>páginas en React 19</span></div>
+              <div class="fe-kpi"><b>35</b><span>rutas en 5 zonas de acceso</span></div>
+              <div class="fe-kpi"><b>34</b><span>páginas en React 19</span></div>
               <div class="fe-kpi"><b>5</b><span>roles admin resueltos en el cliente</span></div>
-              <div class="fe-kpi"><b>1</b><span>sistema de tokens para toda la app</span></div>
+              <div class="fe-kpi"><b>108</b><span>pruebas automatizadas en CI</span></div>
               <div class="fe-kpi"><b>375px</b><span>ancho mínimo revisado</span></div>
             </div>
             <div class="fe-module" style="grid-template-columns: minmax(0, 58fr) minmax(0, 42fr)">
@@ -2361,18 +2388,18 @@
                   <ul>
                     <li><strong>Diseñar antes de maquetar:</strong> los tokens evitaron rehacer pantallas.</li>
                     <li><strong>Reglas escritas:</strong> todos los módulos se ven iguales.</li>
-                    <li><strong>Seguridad en el cliente:</strong> guards por rol y sesión sin cortes.</li>
+                    <li><strong>Control de acceso en el cliente:</strong> guards por rol y sesión sin cortes; la API vuelve a validar.</li>
                   </ul>
                 </div>
                 <div class="fe-card green">
                   <h4>Calidad</h4>
                   <ul>
-                    <li>E2E con Playwright: API real, mock y celulares.</li>
-                    <li>GitHub Actions bloquea el merge si falla una prueba.</li>
+                    <li>Playwright: E2E contra la API real e interfaz con API simulada.</li>
+                    <li>GitHub Actions corre todas las pruebas en cada Pull Request.</li>
                                       </ul>
                 </div>
               </div>
-              <div class="fe-shots" style="grid-template-columns: repeat(3, 1fr)">
+              <div class="fe-shots phones" style="grid-template-columns: repeat(3, 1fr)">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><span class="fe-shot-url"><b>/home</b></span></div>
                   <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_m_home.jpg" alt="Portada en celular" onclick="openLightbox(this.src)" /></div>
@@ -2680,7 +2707,7 @@
         },
         4: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'Nos organizamos con responsabilidades claras: Elenio en el diseño y optimización de base de datos en MySQL; Germán en la API RESTful y seguridad en Node/Express; y yo en la interfaz React 19, Material UI y testing E2E automatizado con Playwright. Todas las tareas de relevamiento y pruebas fueron compartidas.'",
+          content: "<strong>Qué decir:</strong> 'Nos organizamos con responsabilidades claras: Elenio en el diseño y optimización de base de datos en MySQL; Germán en la API RESTful y seguridad en Node/Express; y yo en la interfaz React 19, Material UI y testing E2E automatizado con Playwright. El relevamiento con la directiva y la validación de cada módulo fueron compartidos.'",
           handover: "Pase a Germán: Germán presentará la institución receptora."
         },
         5: {
@@ -2715,12 +2742,12 @@
         },
         11: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'Antes de entrar en los módulos, les muestro cómo está armado el frontend. Es una SPA en React 19 con Vite y React Router 7: 27 rutas en cuatro zonas según quién entra, públicas, acceso, socio y backoffice. Abajo está lo que pasa cuando alguien entra a una ruta protegida: primero se valida la sesión; si es socio y debe más de 6 meses, lo mando a pagar; si es su primer ingreso, a completar el perfil; y si es personal, se comparan los roles del JWT con los que pide la ruta, y si no alcanzan va a /unauthorized. A la derecha, la sesión sin cortes: si la API responde 401, apiFetch pide un token nuevo, deja en cola las demás peticiones y las reintenta; si el refresh falla, cierra la sesión.'",
+          content: "<strong>Qué decir:</strong> 'Antes de entrar en los módulos, les muestro cómo está armado el frontend. Es una SPA en React 19 con Vite y React Router 7: 35 rutas en cinco zonas según quién entra: públicas, acceso, socio, backoffice y caja chica. Abajo está lo que pasa cuando alguien entra a una ruta protegida: primero se valida la sesión; si es socio y debe más de 6 meses, lo mando a pagar; si es su primer ingreso, a completar el perfil; y si es personal, se comparan los roles del JWT con los que pide la ruta, y si no alcanzan va a /unauthorized. A la derecha, la sesión sin cortes: si la API responde 401, apiFetch pide un token nuevo, deja en cola las demás peticiones y las reintenta; si el refresh falla, cierra la sesión.'",
           handover: "Sigo yo: cómo definimos el diseño visual del sistema."
         },
         12: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'Para que 33 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. colors.js y theme.js definen cada valor con un nombre semántico: una escala tipográfica que va de H1 de 40px a xs de 12px, espaciado en base 4, radios según el tipo de elemento, sombras, transiciones y breakpoints. index.js los exporta y en App.jsx los paso a createTheme de Material UI, así un botón o una card ya salen con el radio y la tipografía correctos. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
+          content: "<strong>Qué decir:</strong> 'Para que 34 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. colors.js y theme.js definen cada valor con un nombre semántico: una escala tipográfica que va de H1 de 40px a xs de 12px, espaciado en base 4, radios según el tipo de elemento, sombras, transiciones y breakpoints. index.js los exporta y en App.jsx los paso a createTheme de Material UI, así un botón o una card ya salen con el radio y la tipografía correctos. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
           handover: "Sigo yo: de dónde sale la paleta de colores."
         },
         13: {
@@ -2745,7 +2772,7 @@
         },
         17: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría. Cuando el token vence, apiFetch lo renueva sin que el usuario lo note.'",
+          content: "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría.'",
           handover: "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
         },
         18: {
@@ -2795,7 +2822,7 @@
         },
         27: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, y paga con MercadoPago: el front genera la preferencia de pago y lo redirige a la pasarela. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
+          content: "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, El pago online con MercadoPago está integrado: el front genera la preferencia y redirige a la pasarela, pero el club decidió mantenerlo desactivado por ahora y se habilita con una variable de configuración, sin tocar código. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
           handover: "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
         },
         28: {
@@ -2815,7 +2842,7 @@
         },
         31: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'Desarrollamos 18 archivos de pruebas E2E con Playwright simulando usuarios reales en Chromium y Firefox. La Suite Real con 17 archivos corre contra backend y base de datos real cubriendo registros, alquileres, pagos y CRUDs; y la Suite Mock valida estados visuales y manejo de errores aisladamente.'",
+          content: "<strong>Qué decir:</strong> 'Para asegurar la calidad escribimos 25 archivos de pruebas con Playwright, 108 pruebas en total, que usan la aplicación como lo haría una persona. Son dos suites distintas. La real tiene 29 pruebas de punta a punta: corre contra la API y una base de datos de prueba, registra un socio, lo aprueba el admin, reserva, paga y cambia datos del perfil. La mock tiene 79 pruebas de interfaz: intercepta las llamadas a la API con respuestas fijas y valida en segundos los estados de pantalla, como los permisos por rol y la caja chica. No las llamo E2E porque no pasan por el backend. Todo se ejecuta automáticamente en cada Pull Request.'",
           handover: "Pase a Germán: Germán explicará cómo logramos aislar los datos en las pruebas continuas."
         },
         32: {
@@ -2835,7 +2862,7 @@
         },
         35: {
           speaker: "Matías Giménez [Frontend]",
-          content: "<strong>Qué decir:</strong> 'Como balance me llevo tres cosas: diseñar antes de maquetar, con tokens, nos ahorró rehacer pantallas; dejar las reglas por escrito hizo que todo el sistema se vea uniforme; y la seguridad también se resuelve en el cliente. Sumamos testing E2E con Playwright, contra la API real y mockeada, incluyendo emulación de celulares, y GitHub Actions bloquea el merge si una prueba falla. Y todo se revisó en celular: estas tres capturas son la app a 375 píxeles.'",
+          content: "<strong>Qué decir:</strong> 'Como balance me llevo tres cosas: diseñar antes de maquetar, con tokens, nos ahorró rehacer pantallas; dejar las reglas por escrito hizo que todo el sistema se vea uniforme; y el control de acceso también se resuelve en el cliente, con guards por rol, aunque la seguridad real la garantiza la API, que vuelve a validar cada pedido. Sumamos 108 pruebas con Playwright, E2E contra la API real y de interfaz con la API simulada, que GitHub Actions corre en cada Pull Request. Y todo se revisó en celular: estas tres capturas son la app a 375 píxeles.'",
           handover: "Pase a Germán: Germán compartirá sus conclusiones de Backend."
         },
         36: {
@@ -3330,6 +3357,7 @@
       });
     </script>
     <script src="presentacion_backend.js"></script>
+    <script src="presentacion_frontend.js"></script>
     <script src="presentacion_db.js"></script>
   </body>
 </html>

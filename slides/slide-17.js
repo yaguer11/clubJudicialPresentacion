@@ -16,15 +16,15 @@ const slide = {
   ],
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_login.png",
+      "src": "assets_presentacion/frontend/fe_login.jpg",
       "alt": "Pantalla de inicio de sesión de socios"
     },
     {
-      "src": "assets_presentacion/frontend/fe_register.png",
+      "src": "assets_presentacion/frontend/fe_register.jpg",
       "alt": "Registro de socios"
     },
     {
-      "src": "assets_presentacion/frontend/fe_admin_login.png",
+      "src": "assets_presentacion/frontend/fe_admin_login.jpg",
       "alt": "Ingreso del personal"
     }
   ],
@@ -33,7 +33,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría. Cuando el token vence, apiFetch lo renueva sin que el usuario lo note.'",
+  "content": "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría.'",
   "handover": "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
 };
 export default slide;

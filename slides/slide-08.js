@@ -6,7 +6,7 @@ const slide = {
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
   "blockTag": "Bloque 2 · Arquitectura Lógica",
   "title": "Arquitectura de 3 Capas",
-  "subtitle": "Tres capas desacopladas con el patrón MVC",
+  "subtitle": "Cliente, API y base de datos: cada capa con una sola responsabilidad",
   "layers": [
     {
       "name": "Capa de presentación",

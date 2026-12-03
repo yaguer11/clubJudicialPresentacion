@@ -5,8 +5,8 @@ const slide = {
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE",
   "blockTag": "Bloque 8 · Calidad de Software",
-  "title": "Testing E2E Automatizado (Playwright)",
-  "subtitle": "18 archivos de especificación en suite real y mock",
+  "title": "Testing Automatizado con Playwright",
+  "subtitle": "Pruebas que usan la app como lo haría una persona: E2E reales y de interfaz",
   "cards": [
     {
       "accent": "accent-gold",
@@ -33,7 +33,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Desarrollamos 18 archivos de pruebas E2E con Playwright simulando usuarios reales en Chromium y Firefox. La Suite Real con 17 archivos corre contra backend y base de datos real cubriendo registros, alquileres, pagos y CRUDs; y la Suite Mock valida estados visuales y manejo de errores aisladamente.'",
+  "content": "<strong>Qué decir:</strong> 'Para asegurar la calidad escribimos 25 archivos de pruebas con Playwright, 108 pruebas en total, que usan la aplicación como lo haría una persona. Son dos suites distintas. La real tiene 29 pruebas de punta a punta: corre contra la API y una base de datos de prueba, registra un socio, lo aprueba el admin, reserva, paga y cambia datos del perfil. La mock tiene 79 pruebas de interfaz: intercepta las llamadas a la API con respuestas fijas y valida en segundos los estados de pantalla, como los permisos por rol y la caja chica. No las llamo E2E porque no pasan por el backend. Todo se ejecuta automáticamente en cada Pull Request.'",
   "handover": "Pase a Germán: Germán explicará cómo logramos aislar los datos en las pruebas continuas."
 };
 export default slide;
