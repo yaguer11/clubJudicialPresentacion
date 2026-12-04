@@ -2392,3 +2392,117 @@
     display: none;
   }
 }
+
+/* ====================================================================
+ Diapositiva 29 · Testing con Playwright — esquema simplificado
+ ==================================================================== */
+.qs-body { display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.qs-intro {
+  display: flex; align-items: center; gap: 18px;
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md); padding: 14px 22px;
+}
+.qs-intro p { margin: 0; flex: 1; font-size: 1.15rem; color: var(--text-secondary); }
+.qs-intro p b { color: var(--primary-dark); }
+.qs-bot { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-green); display: grid; place-items: center; flex: none; }
+.qs-bot svg { width: 30px; height: 30px; fill: none; stroke: var(--brand-gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.slide.active .qs-bot { animation: qsBob 2.4s ease-in-out infinite; }
+.qs-total { display: flex; align-items: baseline; gap: 8px; }
+.qs-total b { font-size: 2.6rem; font-weight: 800; color: var(--brand-gold-dark); line-height: 1; }
+.qs-total span { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+
+.qs-lane {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) 250px; align-items: center; gap: 22px;
+  background: #fff; border: 1px solid var(--border-subtle); border-left: 5px solid var(--brand-gold);
+  border-radius: var(--radius-md); padding: 20px 24px; box-shadow: var(--shadow-soft);
+}
+.qs-lane.green { border-left-color: var(--brand-green-light); }
+.slide.active .qs-lane { animation: qsUp 0.55s calc(0.15s + var(--i) * 0.25s) both; }
+.qs-lane-h { display: flex; flex-direction: column; gap: 2px; }
+.qs-lane-h b { font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--brand-gold-dark); }
+.qs-lane.green .qs-lane-h b { color: var(--brand-green-light); }
+.qs-lane-h small { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+.qs-tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--brand-gold-dark); }
+.qs-lane.green .qs-tag { color: var(--brand-green-light); }
+
+.qs-flow { display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr; align-items: center; }
+.qs-node {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  background: var(--bg-card); border: 1.5px solid var(--border-subtle); border-radius: 12px; padding: 12px 6px;
+  font-weight: 700; font-size: 0.95rem; color: var(--primary-dark);
+}
+.qs-node svg { width: 28px; height: 28px; fill: none; stroke: var(--brand-green-light); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.qs-node.bot { background: var(--brand-green); border-color: var(--brand-green); color: #fff; }
+.qs-node.bot svg { stroke: var(--brand-gold); }
+.qs-node.fake { border-style: dashed; border-color: var(--brand-green-light); background: var(--brand-green-pale); }
+.qs-node code { font-family: var(--font-code); font-size: 0.72rem; color: var(--brand-green-light); font-weight: 500; }
+.qs-node.ghost { background: transparent; border: 1.5px dashed var(--border-subtle); color: var(--text-muted); font-weight: 500; font-size: 0.85rem; padding: 18px 6px; text-decoration: line-through; }
+
+.qs-arrow { position: relative; height: 2px; background: var(--border-gold); margin: 0 4px; }
+.qs-arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--brand-gold); border-right: 0; }
+.qs-arrow.ghost { background: none; border-top: 2px dashed var(--border-subtle); height: 0; }
+.qs-arrow.ghost::after { display: none; }
+.qs-lane.green .qs-arrow:not(.ghost) { background: rgba(71, 105, 70, 0.3); }
+.qs-lane.green .qs-arrow:not(.ghost)::after { border-left-color: var(--brand-green-light); }
+.qs-arrow i { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--brand-gold); opacity: 0; }
+.qs-lane.green .qs-arrow i { background: var(--brand-green-light); }
+.slide.active .qs-arrow i { animation: qsDot 2.4s linear infinite; }
+.slide.active .qs-flow .qs-arrow:nth-child(4) i { animation-delay: 0.8s; }
+.slide.active .qs-flow .qs-arrow:nth-child(6) i { animation-delay: 1.6s; }
+
+.qs-what { display: flex; flex-wrap: wrap; gap: 6px; align-content: center; }
+.qs-what b { width: 100%; font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 2px; }
+.qs-what span { font-size: 0.82rem; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-full); background: var(--brand-gold-pale); color: var(--brand-gold-dark); }
+.qs-lane.green .qs-what span { background: var(--brand-green-pale); color: var(--brand-green-light); }
+
+.qs-ci { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.05rem; color: var(--text-secondary); }
+.qs-ci b { color: var(--primary-dark); }
+.qs-ci svg { width: 24px; height: 24px; fill: none; stroke: var(--brand-gold-dark); stroke-width: 1.8; stroke-linecap: round; }
+.slide.active .qs-ci { animation: qsUp 0.5s 0.8s both; }
+
+@keyframes qsUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes qsBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes qsDot { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 33% { left: calc(100% - 10px); opacity: 1; } 40%, 100% { left: calc(100% - 10px); opacity: 0; } }
+
+@media (max-width: 900px) {
+  .qs-lane { grid-template-columns: 1fr; gap: 14px; }
+  .qs-flow { grid-template-columns: 1fr; gap: 6px; }
+  .qs-arrow { width: 2px; height: 18px; justify-self: center; }
+  .qs-arrow::after, .qs-arrow i { display: none; }
+  .qs-arrow.ghost { border-top: none; border-left: 2px dashed var(--border-subtle); }
+  .qs-intro { flex-wrap: wrap; }
+}
+/* Slide 29: escala más grande para llenar la diapositiva */
+.qs-body { gap: 22px; }
+.qs-intro { padding: 18px 26px; }
+.qs-intro p { font-size: 1.35rem; }
+.qs-bot { width: 62px; height: 62px; }
+.qs-bot svg { width: 40px; height: 40px; }
+.qs-total b { font-size: 3.2rem; }
+.qs-lane { padding: 30px 28px; grid-template-columns: 170px minmax(0, 1fr) 280px; }
+.qs-lane-h b { font-size: 3.2rem; }
+.qs-tag { font-size: 0.85rem; }
+.qs-flow { grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr; }
+.qs-node { padding: 22px 8px; font-size: 1.12rem; gap: 10px; }
+.qs-node svg { width: 40px; height: 40px; }
+.qs-node code { font-size: 0.8rem; }
+.qs-node.ghost { padding: 30px 8px; font-size: 0.95rem; }
+.qs-what b { font-size: 1.1rem; }
+.qs-what span { font-size: 0.92rem; padding: 4px 12px; }
+.qs-ci { font-size: 1.2rem; }
+
+/* ====================================================================
+ Diapositiva 31 · Auditoría — recreación del "Historial General de Movimientos"
+ ==================================================================== */
+.au-col { justify-content: center; gap: 12px; }
+.au-q {
+  display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid var(--border-subtle); border-left: 4px solid var(--brand-gold);
+  border-radius: var(--radius-md); padding: 14px 18px; box-shadow: var(--shadow-soft);
+}
+.au-q span { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--brand-gold-dark); }
+.au-q b { font-size: 1.15rem; color: var(--primary-dark); }
+.slide.active .au-q { animation: qsUp 0.45s calc(0.1s + var(--i) * 0.12s) both; }
+.au-note { font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 4px; }
+.au-note code { font-family: var(--font-code); font-size: 0.8rem; background: var(--brand-green-pale); color: var(--brand-green-light); padding: 1px 6px; border-radius: 4px; }
+

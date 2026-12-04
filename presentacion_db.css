@@ -47,7 +47,7 @@
   display: grid;
   grid-template-columns: repeat(var(--c, 3), minmax(0, 1fr));
   grid-auto-rows: auto;
-  align-content: center;
+  align-content: safe center;
   align-items: center;
   justify-items: center;
   gap: var(--gy, 44px) var(--gx, 56px);
@@ -483,3 +483,6 @@
 .be-m.db-tic { padding: 2px 5px; display: inline-flex; align-items: center; }
 .be-m.db-tic .be-ic { width: 12px; height: 12px; }
 .db-k.ft { background: #e6f4f6; color: #0f6e7c; }
+
+/* --- Palabras clave en lugar de descripciones largas --- */
+.db-ex p.db-kw { font-size: 0.86rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.01em; }

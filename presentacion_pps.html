@@ -55,7 +55,7 @@
                 d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"
               />
             </svg>
-            <span class="btn-text">Índice <span class="btn-count">(35)</span></span>
+            <span class="btn-text">Índice <span class="btn-count">(34)</span></span>
           </button>
           <button
             id="btn-notes"
@@ -498,10 +498,10 @@
           </div>
           <div class="slide-body in-body"><div class="in-grid" style="grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr)">
             <div class="in-steps">
-              <div class="in-step"><span class="in-step-num">1</span><div class="in-card" style="height: 100%"><h3>Relevamiento y diseño inicial</h3><p>Entrevistas con Fernando Rigoni, análisis de planillas históricas y modelado relacional antes de codificar.</p></div></div>
-              <div class="in-step"><span class="in-step-num">2</span><div class="in-card" style="height: 100%"><h3>Sprints modulares</h3><p>Desarrollo por módulo y requerimientos adicionales específicos: Auth → Socios → Espacios → Pagos → Noticias, validando cada módulo de punta a punta.</p></div></div>
-              <div class="in-step"><span class="in-step-num">3</span><div class="in-card" style="height: 100%"><h3>Tablero Kanban en Notion</h3><p>Más de <strong>190 tareas</strong> con asignaciones, prioridades y seguimiento de bloqueos.</p></div></div>
-              <div class="in-step"><span class="in-step-num">4</span><div class="in-card" style="height: 100%"><h3>Feedback y correcciones</h3><p>Correcciones del tutor por WhatsApp y reuniones con Fernando Rigoni: pedían módulos, los revisaban y sumábamos lo que surgía.</p></div></div>
+              <div class="in-step"><span class="in-step-num">1</span><div class="in-card" style="height: 100%"><h3>Relevamiento y diseño inicial</h3></div></div>
+              <div class="in-step"><span class="in-step-num">2</span><div class="in-card" style="height: 100%"><h3>Sprints modulares</h3></div></div>
+              <div class="in-step"><span class="in-step-num">3</span><div class="in-card" style="height: 100%"><h3>Tablero Kanban en Notion</h3></div></div>
+              <div class="in-step"><span class="in-step-num">4</span><div class="in-card" style="height: 100%"><h3>Feedback y correcciones</h3></div></div>
             </div>
             <div class="in-col">
               <div class="kb" id="kb-board" aria-label="Tablero de tareas del proyecto en Notion (recreado)">
@@ -719,6 +719,8 @@
               <div class="in-flow-arrow">→</div>
               <div class="in-flow-node hl"><span class="in-icon "><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span><b>GitHub Actions</b><span>Entorno limpio en Ubuntu</span></div>
               <div class="in-flow-arrow">→</div>
+              <div class="in-flow-node hl"><span class="in-icon "><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.34 4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6c0-1.66-3.58-3-8-3zm0 2c3.87 0 6 1.07 6 1.5S15.87 8 12 8 6 6.93 6 6.5 8.13 5 12 5zm6 13c0 .43-2.13 1.5-6 1.5S6 18.43 6 18v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23zm0-5c0 .43-2.13 1.5-6 1.5S6 13.43 6 13v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23z" /></svg></span><b>BD de testing</b><span>Réplica aislada, nunca producción</span></div>
+              <div class="in-flow-arrow">→</div>
               <div class="in-flow-node"><span class="in-icon "><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" /></svg></span><b>Playwright E2E</b><span><code>npx playwright test</code></span></div>
               <div class="in-flow-arrow">→</div>
               <div class="in-flow-split">
@@ -727,7 +729,7 @@
               </div>
             </div>
           </div>
-          <div class="in-grid" style="grid-template-columns: 1fr 1fr; flex: 0 0 auto">
+          <div class="in-grid" style="grid-template-columns: 1fr 1fr 1fr; flex: 0 0 auto">
             <div class="in-card green">
               <h3><span class="in-icon green"><svg viewBox="0 0 24 24"><path d="M14 4l2.29 2.29-2.88 2.88 1.42 1.42 2.88-2.88L20 10V4zm-4 0H4v6l2.29-2.29 4.71 4.7V20h2v-8.41l-5.29-5.3z" /></svg></span>Flujo GitFlow protegido</h3>
               <ul><li>Rama <code>main</code> protegida contra pushes directos.</li><li>Ramas <code>feature/*</code> y <code>fix/*</code> independientes.</li><li>Pull Requests obligatorios con revisión de pares.</li><li>La rama se elimina después del merge.</li></ul>
@@ -736,6 +738,10 @@
               <h3><span class="in-icon "><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>Integración continua</h3>
               <ul><li>Pipeline automatizado en <strong>GitHub Actions</strong>.</li><li>Corre la suite E2E de Playwright en cada PR.</li><li>El merge queda bloqueado si un test falla.</li></ul>
               <div class="code-snippet" style="margin-top: auto; font-size: 0.9rem">.github/workflows/e2e.yml · on: [pull_request, push] → jobs: test-e2e</div>
+            </div>
+            <div class="in-card gold">
+              <h3><span class="in-icon "><svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.34 4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6c0-1.66-3.58-3-8-3zm0 2c3.87 0 6 1.07 6 1.5S15.87 8 12 8 6 6.93 6 6.5 8.13 5 12 5z" /></svg></span>Datos de prueba aislados</h3>
+              <ul><li>BD <strong>réplica</strong>, separada de producción.</li><li>Sufijos aleatorios: <code>socio_e2e_k3x9q</code>.</li><li>Si falla: <strong>video y capturas</strong> por 7 días.</li></ul>
             </div>
           </div></div>
         </section>
@@ -924,16 +930,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
 <ol class="be-src"><li><b>La cuenta para entrar</b> Cada persona que usa el sistema tiene una fila en Usuario: nombre de usuario, contraseña cifrada y si la cuenta está activa. Acá no hay datos personales.</li><li><b>La ficha del socio</b> DNI, legajo, tipo de socio y datos de contacto viven en Socio, enlazada a su Usuario. Así el personal administrativo puede tener cuenta sin figurar en el padrón.</li><li><b>El catálogo de roles</b> Rol es una lista cerrada de permisos del backoffice (SUPERADMIN, ADMIN_ALQUILER…). Nadie puede inventar un rol escribiéndolo a mano.</li><li><b>Varios roles por persona</b> Usuario_Rol es la tabla intermedia N:M: una misma persona puede ser de Alquileres y de Prensa. Su clave doble (ID_Usuario, ID_Rol) evita repetir un rol.</li><li><b>Reglas que cuida el motor</b> Contraseñas solo con hash Bcrypt; Username, DNI y Legajo UNIQUE para que no haya duplicados; y ON DELETE CASCADE: si se borra una cuenta, se van sus roles y su ficha sin dejar datos huérfanos.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Modelo de datos</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario</code></div><div class="be-ep" data-on="2 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Socio</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Rol</code></div><div class="be-ep" data-on="4 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario_Rol</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
@@ -948,9 +944,9 @@
     </div>
   </div>
   <div class="db-ex" style="--n:3">
-<div class="be-card " data-on="1 5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Contraseña cifrada</div><div class="db-row"><code class="db-strike">club2026</code><span class="to">→</span><code>$2a$10$uOtftMXSvhk…</code></div><p>Se guarda solo el <b>hash Bcrypt</b> (60 caracteres). Al iniciar sesión se compara el hash, nunca el texto.</p></div>
+<div class="be-card " data-on="1 5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Contraseña cifrada</div><div class="db-row"><code class="db-strike">club2026</code><span class="to">→</span><code>$2a$10$uOtftMXSvhk…</code></div><p class="db-kw">Hash <b>Bcrypt</b> · 60 caracteres · nunca texto plano</p></div>
 <div class="be-card " data-on="2"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Personal que no es socio</div><div class="db-seq"><div class="db-row"><code>tesoreria</code><span class="to">→</span>tiene cuenta, <b>sin ficha</b> en Socio</div><div class="db-row"><code>DNI 27.345.678</code><span class="to">→</span>cuenta <b>+ ficha</b> de socio</div></div></div>
-<div class="be-card " data-on="3 4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3.2-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.8.3 5 2 5 5"/></svg></span>Una cuenta, varios roles</div><div class="db-row"><code>mgomez</code><span class="to">→</span><span class="be-pill sm act">ADMIN_ALQUILER</span><span class="be-pill sm pend">ADMIN_NOTICIAS</span></div><p>Son <b>2 filas</b> en Usuario_Rol. La clave doble impide cargar el mismo rol dos veces.</p></div>
+<div class="be-card " data-on="3 4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3.2-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.8.3 5 2 5 5"/></svg></span>Una cuenta, varios roles</div><div class="db-row"><code>mgomez</code><span class="to">→</span><span class="be-pill sm act">ADMIN_ALQUILER</span><span class="be-pill sm pend">ADMIN_NOTICIAS</span></div><p class="db-kw"><b>2 filas</b> · PK compuesta · sin roles repetidos</p></div>
   </div>
 </div>
 </div>
@@ -980,16 +976,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="5600">
 <ol class="be-src"><li><b>Login</b> El socio ingresa con DNI y contraseña; el personal usa su propio endpoint /login-admin.</li><li><b>Verificación con Bcrypt</b> La API busca el hash del usuario y lo compara con bcrypt.compare(): nunca se guarda ni se compara texto plano.</li><li><b>Doble token JWT</b> Si coincide, emite un access token de 15 minutos y un refresh token de 7 días.</li><li><b>Request protegido</b> Cada pedido viaja con Authorization: Bearer. Se verifica el JWT y los middlewares de rol (isAdmin, canManageAlquileres…) responden 403 si el rol no alcanza.</li><li><b>Renovación silenciosa</b> Cuando el access token vence, la API responde 401 (falla de autenticación, no de rol) y el cliente usa el refresh token para obtener uno nuevo, sin volver a loguearse.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Autenticación</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1 2 3"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>login-socio</code></div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>login-admin</code></div><div class="be-ep" data-on="5"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>refresh-token</code></div><div class="be-ep"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>validate-email</code></div><div class="be-ep"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>auth/<wbr>reset-password</code></div></div>
-</aside>
 <div class="be-stage be-grid-17">
   <div class="be-seq">
     <div class="be-lifelines"><i></i><i></i><i></i></div>
@@ -1118,20 +1104,10 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
 <ol class="be-src"><li><b>La ficha del titular</b> Socio guarda los datos civiles. DNI y Legajo son únicos, Tipo indica si es común, adherente o vitalicio, y Aprobado arranca en falso: el socio nace pendiente hasta que secretaría lo aprueba.</li><li><b>El grupo familiar</b> Cada familiar es una fila en Miembro_Familiar con su DNI, fecha de nacimiento y foto del DNI en Railway. No hay columnas fijas tipo Hijo1, Hijo2: un socio puede tener 0 o 10 familiares.</li><li><b>Parentesco como catálogo</b> CONYUGE, HIJO, HIJA, PADRE, MADRE… se cargan una sola vez y se referencian por ID, así no aparecen variantes mal escritas. RESTRICT impide borrar un parentesco que está en uso.</li><li><b>Cambios de datos auditados</b> El socio no edita sus datos sensibles directamente: crea una Solicitud_Cambio_Datos con los valores nuevos. Cuando secretaría la aprueba, se aplica y queda registrado quién y cuándo.</li><li><b>Altas y bajas de familiares</b> Lo mismo para la familia: Solicitud_Cambio_Familiar indica si es ALTA, BAJA o MODIFICACION y espera la aprobación de secretaría.</li><li><b>Búsqueda rápida</b> Índices FULLTEXT sobre nombre, apellido y email del socio, y nombre y apellido de los familiares: el buscador del panel encuentra resultados sin recorrer la tabla entera.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Modelo de datos</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Socio</code></div><div class="be-ep" data-on="2 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Miembro_Familiar</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Parentesco</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Solicitud_Cambio_Datos</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Solicitud_Cambio_Familiar</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
-    <div class="db-er" style="--c:3; --gx:60px; --gy:64px">
+    <div class="db-er" style="--c:3; --gx:60px; --gy:34px">
 <div class="db-tbl " id="t19-mf" style="grid-area:1 / 1" data-from="2" data-on="2 6"><div class="db-tbl-h"><b>Miembro_Familiar</b><small>Cada familiar, una fila</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Miembro</div><div class="db-col" data-on="2"><span class="db-k fk">FK</span>ID_Socio<em>titular</em></div><div class="db-col" data-on="3"><span class="db-k fk">FK</span>ID_Parentesco</div><div class="db-col"><span class="db-k"></span>DNI</div><div class="db-col"><span class="db-k"></span>DNI_Foto_URL<em>Railway</em></div><div class="db-col" data-on="6"><span class="db-k ft">FT</span>Name, Surname</div></div></div>
 <div class="db-tbl " id="t19-socio" style="grid-area:1 / 2" data-from="1" data-on="1 6"><div class="db-tbl-h"><b>Socio</b><small>El titular del padrón</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Socio</div><div class="db-col"><span class="db-k uq">UQ</span>DNI</div><div class="db-col"><span class="db-k uq">UQ</span>Legajo</div><div class="db-col" data-on="1"><span class="db-k"></span>Tipo<em>3 tipos</em></div><div class="db-col" data-on="1"><span class="db-k"></span>Aprobado<em>pendiente</em></div><div class="db-col" data-on="6"><span class="db-k ft">FT</span>Name, Surname, Email</div></div></div>
 <div class="db-tbl " id="t19-scd" style="grid-area:1 / 3" data-from="4" data-on="4"><div class="db-tbl-h"><b>Solicitud_Cambio_Datos</b><small>Pedido de cambio del socio</small></div><div class="db-cols"><div class="db-col"><span class="db-k pk">PK</span>ID_Solicitud</div><div class="db-col"><span class="db-k fk">FK</span>ID_Socio</div><div class="db-col" data-on="4"><span class="db-k"></span>New_Email, New_DNI…</div><div class="db-col" data-on="4"><span class="db-k"></span>Estado<em>pendiente</em></div><div class="db-col" data-on="4"><span class="db-k fk">FK</span>ID_Admin<em>quién aprobó</em></div></div></div>
@@ -1145,7 +1121,7 @@
   </div>
   <div class="db-ex" style="--n:3">
 <div class="be-card " data-on="2 3"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3.2-5.5 7-5.5s7 2 7 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.8.3 5 2 5 5"/></svg></span>Sin columnas repetidas</div><div class="db-row"><code class="db-strike">Hijo1 · Hijo2 · Hijo3</code><span class="to">→</span><b>una fila por familiar</b></div><div class="db-row"><code>Lucía · HIJA</code><code>Tomás · HIJO</code><code>Ana · CONYUGE</code></div></div>
-<div class="be-card " data-on="4 5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span>Cambios con aprobación</div><div class="db-row">Email: <code class="db-strike">juan@viejo.com</code><span class="to">→</span><code>juan@nuevo.com</code></div><div class="db-states"><span class="be-pill sm pend">PENDIENTE</span><span class="to">→</span><span class="be-pill sm act">APROBADO</span></div><p>Queda guardado <b>quién</b> lo aprobó y <b>cuándo</b>.</p></div>
+<div class="be-card " data-on="4 5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m14 6 4 4"/></svg></span>Cambios con aprobación</div><div class="db-row">Email: <code class="db-strike">juan@viejo.com</code><span class="to">→</span><code>juan@nuevo.com</code></div><div class="db-states"><span class="be-pill sm pend">PENDIENTE</span><span class="to">→</span><span class="be-pill sm act">APROBADO</span></div><p class="db-kw">Auditoría · <b>quién</b> · <b>cuándo</b></p></div>
 <div class="be-card " data-on="6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Buscador del panel</div><div class="db-search">garc<span class="caret"></span></div><div class="db-seq"><div class="db-hit"><span><mark>Garc</mark>ía, Juan</span><small>socio</small></div><div class="db-hit"><span><mark>Garc</mark>ía, Lucía</span><small>familiar</small></div></div></div>
   </div>
 </div>
@@ -1177,16 +1153,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="5400">
 <ol class="be-src"><li><b>Alta pendiente</b> El socio se registra desde la web y nace en estado Pendiente: todavía no tiene acceso operativo.</li><li><b>Revisión de secretaría</b> Secretaría consulta el padrón paginado y con filtros, y revisa la documentación de cada alta.</li><li><b>Aprobación</b> Al aprobar, el socio pasa a Activo y Resend le despacha automáticamente un correo transaccional.</li><li><b>Rechazo con motivo</b> Rechazar exige registrar un motivo; el socio también recibe el aviso por correo.</li><li><b>Cambio de datos sensibles</b> El socio no puede modificar su DNI directo: genera una solicitud auditable que secretaría aprueba antes de impactar en el padrón.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Padrón social</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="2"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>socios <i>paginado + filtros</i></code></div><div class="be-ep" data-on="3"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>socios/<wbr>:id/<wbr>aprobar</code></div><div class="be-ep" data-on="4"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>socios/<wbr>:id/<wbr>rechazar</code></div><div class="be-ep" data-on="5"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>socios/<wbr>solicitud-cambio</code></div></div>
-</aside>
 <div class="be-stage be-grid-20">
   <div class="be-lane">
     <div class="be-lane-h">Circuito de alta</div>
@@ -1322,16 +1288,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6000">
 <ol class="be-src"><li><b>El espacio y sus reglas</b> Espacio guarda el precio para socios y no socios, la seña mínima, el seguro (porcentaje o monto fijo) y con cuántos meses de anticipación se puede reservar.</li><li><b>Precio según el día</b> Espacio_Precio_Dia permite cobrar distinto un sábado que un martes. Su clave es el espacio más el día de la semana, así cada día tiene una sola tarifa.</li><li><b>Las franjas horarias</b> Horario_Espacio define los turnos (día, hora de inicio y fin). Un UNIQUE impide cargar dos veces la misma franja y un CHECK exige que inicio y fin sean distintos.</li><li><b>Accesorios con stock</b> Como un espacio ofrece varios accesorios y un accesorio sirve para varios espacios, la relación N:M se resuelve con la tabla intermedia Espacio_Accesorio, cuya clave es (ID_Espacio, ID_Accesorio). Accesorio lleva el stock total y el disponible.</li><li><b>La reserva</b> Alquiler guarda fecha, total, saldo, seguro y estado. Si reserva un invitado, se guardan sus datos de contacto y un TokenSeguimiento de 64 caracteres para que siga su reserva sin crear cuenta.</li><li><b>Reserva y turno, unidos</b> Alquiler_Espacio conecta cada reserva con la franja que ocupa. La API valida la disponibilidad dentro de una transacción para que dos personas no se queden con el mismo turno.</li><li><b>Liberación automática</b> FechaExpiracion marca hasta cuándo se puede pagar la seña (1 hora para socios, 24 hs para un invitado aprobado). Un job que corre cada minuto cancela las vencidas y libera el horario.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Modelo de datos</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio</code></div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio_Precio_Dia</code></div><div class="be-ep" data-on="3 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Horario_Espacio</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Espacio_Accesorio</code></div><div class="be-ep" data-on="5 7"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Alquiler</code></div><div class="be-ep" data-on="6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Alquiler_Espacio</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
@@ -1352,9 +1308,9 @@
     </div>
   </div>
   <div class="db-ex" style="--n:3">
-<div class="be-card " data-on="1 2"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>Precio según el día</div><div class="db-seq"><div class="db-row"><code>MARTES</code>tarifa de día hábil</div><div class="db-row"><code>SÁBADO</code>tarifa de fin de semana</div></div><p>Si el espacio usa precio por día, se toma de <b>Espacio_Precio_Dia</b>; si no, el de Espacio.</p></div>
-<div class="be-card " data-on="5 6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Pádel · sábado 20:00</div><div class="db-states"><span class="be-pill sm pend">PENDIENTE</span><span class="to">→</span><span class="be-pill sm pend">SEÑADO</span><span class="to">→</span><span class="be-pill sm act">PAGADO</span></div><p>Un invitado sin cuenta sigue su reserva con un link que lleva su <b>TokenSeguimiento</b>.</p></div>
-<div class="be-card " data-on="7"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Seña vencida</div><div class="db-row"><span class="db-clock expire">00:59</span><span class="to">→</span><span class="be-pill sm rech">CANCELADO</span></div><p>Un job revisa <b>cada minuto</b>: si <code>FechaExpiracion</code> ya pasó, cancela la reserva y el horario queda libre.</p></div>
+<div class="be-card " data-on="1 2"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span>Precio según el día</div><div class="db-seq"><div class="db-row"><code>MARTES</code>tarifa de día hábil</div><div class="db-row"><code>SÁBADO</code>tarifa de fin de semana</div></div><p class="db-kw"><b>Espacio_Precio_Dia</b> · si no, precio base</p></div>
+<div class="be-card " data-on="5 6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Pádel · sábado 20:00</div><div class="db-states"><span class="be-pill sm pend">PENDIENTE</span><span class="to">→</span><span class="be-pill sm pend">SEÑADO</span><span class="to">→</span><span class="be-pill sm act">PAGADO</span></div><p class="db-kw">Invitado sin cuenta · <b>TokenSeguimiento</b> · link</p></div>
+<div class="be-card " data-on="7"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Seña vencida</div><div class="db-row"><span class="db-clock expire">00:59</span><span class="to">→</span><span class="be-pill sm rech">CANCELADO</span></div><p class="db-kw">Job <b>cada minuto</b> · <code>FechaExpiracion</code> · libera horario</p></div>
   </div>
 </div>
 </div>
@@ -1440,18 +1396,8 @@
             </div>
           </div>
           <div class="slide-body be-body">
-<div class="be-wrap be-stepper" data-dur="5400">
+<div class="be-wrap be-stepper" data-dur="5400" data-final="4">
 <ol class="be-src"><li><b>Disponibilidad</b> El cliente consulta los horarios libres de un espacio antes de reservar.</li><li><b>Dos pedidos al mismo turno</b> Un socio y un invitado confirman la cancha de pádel del sábado 20:00 casi en el mismo instante.</li><li><b>Transacción atómica</b> La verificación del solapamiento y el alta de la reserva ocurren dentro de una misma transacción (connection.beginTransaction()): nadie puede colarse en el medio.</li><li><b>Cero solapamientos</b> El primero queda confirmado; el segundo recibe «horario ocupado» y su transacción se revierte.</li><li><b>Seña con vencimiento</b> El socio tiene 1 hora para pagar la seña (24 hs un invitado aprobado). Si no paga, el cron expireAlquileres cancela la reserva y libera el horario.</li><li><b>Reserva como invitado</b> Un no socio reserva sin crear cuenta: recibe por email un TokenSeguimiento único para consultar y pagar su turno en /alquiler-guest/:token.</li><li><b>Cancelación</b> La reserva pasa a CANCELADO y el horario se libera al instante. No hay reembolsos automáticos: con menos de 48 hs la seña queda retenida; el seguro de depósito sí se devuelve tras el evento.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Motor de reservas</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>espacios/<wbr>:id/<wbr>horarios-disponibles</code></div><div class="be-ep" data-on="2 3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>alquileres</code></div><div class="be-ep" data-on="6"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>alquileres/<wbr>guest/<wbr>:token</code></div><div class="be-ep" data-on="7"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>alquileres/<wbr>:id/<wbr>cancelar</code></div></div>
-</aside>
 <div class="be-stage be-grid-23">
   <div class="be-race">
     <div class="be-clients">
@@ -1575,16 +1521,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
 <ol class="be-src"><li><b>Una cuota por mes</b> Cuota tiene un registro por socio y período (ej. 2026-05). El UNIQUE (ID_Socio, Periodo) impide generar dos veces la cuota del mismo mes.</li><li><b>Pagos parciales</b> PorcentajePagado va de 0 a 1, controlado con un CHECK. Así una cuota puede quedar PENDIENTE, PARCIAL o PAGADO sin errores de redondeo.</li><li><b>Un pago, varias cuotas</b> Pago registra el monto, la fecha y el método (MercadoPago, transferencia, efectivo o planilla). Pago_Cuota reparte ese pago entre las cuotas que salda.</li><li><b>La deuda en una sola fila</b> Deuda_Socio guarda la cantidad de cuotas adeudadas ya calculada: es una desnormalización a propósito. Se actualiza en la misma transacción de cada pago, así la lectura es instantánea y siempre coincide.</li><li><b>El libro de caja</b> Cada pago aprobado genera un Caja_Movimiento. El UNIQUE sobre ID_Pago impide registrarlo dos veces y el CHECK exige montos mayores a cero.</li><li><b>Planillas reversibles</b> Los pagos que llegan en la planilla de sueldos quedan atados a su Importacion_Planilla. Mientras no esté confirmada, el rollback deshace en una transacción esos pagos, las cuotas que saldaron y la deuda de cada socio.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Modelo de datos</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Cuota</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Pago</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Pago_Cuota</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Deuda_Socio</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Caja_Movimiento</code></div><div class="be-ep" data-on="6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Importacion_Planilla</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
@@ -1603,9 +1539,9 @@
     </div>
   </div>
   <div class="db-ex" style="--n:3">
-<div class="be-card " data-on="2 3"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span>Cuota pagada en partes</div><div class="db-meter"><i></i></div><div class="db-meter-l"><span>0 · PENDIENTE</span><span>0.5 · PARCIAL</span><span>1 · PAGADO</span></div><p>Un mismo pago puede saldar <b>varias cuotas</b>, o solo una parte de una.</p></div>
-<div class="be-card " data-on="4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Deuda al instante</div><div class="db-count"><b>3</b><span class="to">→</span><b>2</b><span>cuotas adeudadas</span></div><p>Perfil y reservas leen <b>una sola fila</b> en vez de sumar todo el historial.</p></div>
-<div class="be-card " data-on="5 6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/></svg></span>Cada peso, una sola vez</div><div class="db-seq"><div class="db-row"><code>Pago #1024</code><span class="to">→</span>Caja: INGRESO <span class="db-ok">✓</span></div><div class="db-row"><code>Pago #1024</code><span class="to">→</span>otra vez <span class="db-ko">✗ UNIQUE</span></div></div><p>Una planilla sin confirmar se puede <b>revertir</b> completa.</p></div>
+<div class="be-card " data-on="2 3"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></span>Cuota pagada en partes</div><div class="db-meter"><i></i></div><div class="db-meter-l"><span>0 · PENDIENTE</span><span>0.5 · PARCIAL</span><span>1 · PAGADO</span></div><p class="db-kw">1 pago → <b>N cuotas</b> · pagos parciales</p></div>
+<div class="be-card " data-on="4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Deuda al instante</div><div class="db-count"><b>3</b><span class="to">→</span><b>2</b><span>cuotas adeudadas</span></div><p class="db-kw">Saldo precalculado · <b>1 fila</b></p></div>
+<div class="be-card " data-on="5 6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/></svg></span>Cada peso, una sola vez</div><div class="db-seq"><div class="db-row"><code>Pago #1024</code><span class="to">→</span>Caja: INGRESO <span class="db-ok">✓</span></div><div class="db-row"><code>Pago #1024</code><span class="to">→</span>otra vez <span class="db-ko">✗ UNIQUE</span></div></div><p class="db-kw">Planilla sin confirmar · <b>revertible</b></p></div>
   </div>
 </div>
 </div>
@@ -1635,18 +1571,8 @@
             </div>
           </div>
           <div class="slide-body be-body">
-<div class="be-wrap be-stepper" data-dur="5400">
+<div class="be-wrap be-stepper" data-dur="5400" data-final="8">
 <ol class="be-src"><li data-tab="mp"><b>Crear preferencia</b> La API calcula cuántas cuotas cubre el monto según el valor vigente, crea la preferencia con el SDK de MercadoPago y registra el Pago en PENDIENTE con su preferenceId.</li><li data-tab="mp"><b>Checkout Pro</b> El socio paga dentro de MercadoPago, sin ingresar datos de tarjeta en nuestro sistema, y vuelve por las back_urls: /pagos/success, /failure o /pending.</li><li data-tab="mp"><b>Webhook IPN</b> MercadoPago notifica a la API; se valida el paymentId contra MP y, en una transacción con rollback, se descuentan cuotas en Deuda_Socio, se registra el Pago y el ingreso en Caja_Movimiento.</li><li data-tab="mp"><b>Idempotencia</b> Si la misma notificación llega dos veces, el PaymentID ya registrado hace que se ignore: nunca se cobra ni imputa dos veces.</li><li data-tab="xl"><b>Importar planilla</b> Tesorería sube el Excel de retenciones de haberes; la librería xlsx lee las columnas obligatorias CUIT/CUIL e IMPORTE.</li><li data-tab="xl"><b>Imputar por CUIL</b> Cada fila se cruza por CUIL, el identificador con el que liquida el Poder Judicial, y descuenta cuotas solo a socios de tipo COMUN dentro de una transacción.</li><li data-tab="xl"><b>Se detecta un error</b> Un importe cargado mal en la planilla deja deudas incorrectas.</li><li data-tab="xl"><b>Rollback en un clic</b> La importación se deshace de forma transaccional y se restauran las deudas anteriores.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Finanzas</div><div class="be-tabs"><span data-tab="mp">MercadoPago Checkout Pro</span><span data-tab="xl">Planillas Excel + Rollback</span></div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos/<wbr>preference</code></div><div class="be-ep" data-on="3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos/<wbr>webhook</code></div><div class="be-ep" data-on="1"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos-alquileres/<wbr>crear-preferencia</code></div><div class="be-ep" data-on="3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>pagos-alquileres/<wbr>webhook</code></div></div>
-</aside>
 <div class="be-stage be-scenes">
   <div class="be-scene" data-tab="mp">
     <div class="be-mpflow">
@@ -1780,16 +1706,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
 <ol class="be-src"><li><b>La anatomía de una noticia</b> Noticia sigue la estructura de un diario: Volanta (la sección), Título, Copete (la bajada) y Cuerpo en LONGTEXT, más imagen destacada con epígrafe y un link de video opcional.</li><li><b>Categorías como catálogo</b> Institucional, Deportes, Innovación y Beneficios viven en Categoria y se referencian por ID. RESTRICT impide borrar una categoría que todavía tiene noticias.</li><li><b>La galería de fotos</b> Noticia_Imagen guarda varias fotos por nota con su orden. Se guarda la Url de cada foto, alojada en Railway; si se elimina la noticia, CASCADE borra su galería.</li><li><b>El autor no rompe nada</b> ID_Autor apunta al Usuario que la escribió con ON DELETE SET NULL: si esa cuenta se da de baja, la noticia sigue publicada y el historial del club no se pierde.</li><li><b>Borrador, programada o publicada</b> Estado y FechaPublicacion permiten escribir con tiempo y dejar la nota en borrador o programada. El portal solo pide las publicadas.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Modelo de datos</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Tablas del módulo</div><div class="be-ep" data-on="1 5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Noticia</code></div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Categoria</code></div><div class="be-ep" data-on="3"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Noticia_Imagen</code></div><div class="be-ep" data-on="4"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Usuario</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Modelo de datos simplificado</span><div class="db-legend"><span><span class="db-k pk">PK</span>clave</span><span><span class="db-k fk">FK</span>vínculo</span><span><span class="db-k uq">UQ</span>único</span><span><span class="db-k ck">CK</span>regla</span><span><span class="db-k ft">FT</span>búsqueda</span></div></div>
@@ -1806,7 +1722,7 @@
   <div class="db-ex" style="--n:3">
 <div class="be-card " data-on="1 2 3"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span>Cómo se ve en el portal</div><div class="db-news"><span class="v" data-on="1">Deportes · Pádel</span><span class="t" data-on="1">Se juega el torneo de primavera</span><span class="c" data-on="1">Inscripciones abiertas hasta el viernes para socios e invitados.</span></div><div class="db-row"><span class="be-pill sm act" data-on="2">Categoría: Deportes</span><span class="be-pill sm pend" data-on="3">3 fotos en la galería</span></div></div>
 <div class="be-card " data-on="4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>Si se da de baja al redactor</div><div class="db-seq"><div class="db-row"><code>ID_Autor = 12</code><span class="to">→</span>cuenta eliminada</div><div class="db-row"><code>ID_Autor = NULL</code><span class="to">→</span>la noticia <span class="db-ok">sigue publicada ✓</span></div></div></div>
-<div class="be-card " data-on="5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Borrador, programada o publicada</div><div class="db-states"><span class="be-pill sm">BORRADOR</span><span class="to">→</span><span class="be-pill sm pend">PROGRAMADO</span><span class="to">→</span><span class="be-pill sm act">PUBLICADO</span></div><p>Prensa la escribe con tiempo y la deja con <b>fecha de publicación</b>; el portal muestra solo las publicadas.</p></div>
+<div class="be-card " data-on="5"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Borrador, programada o publicada</div><div class="db-states"><span class="be-pill sm">BORRADOR</span><span class="to">→</span><span class="be-pill sm pend">PROGRAMADO</span><span class="to">→</span><span class="be-pill sm act">PUBLICADO</span></div><p class="db-kw"><b>Fecha de publicación</b> · solo publicadas</p></div>
   </div>
 </div>
 </div>
@@ -1900,16 +1816,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="5200">
 <ol class="be-src"><li><b>Control de rol</b> El middleware canManageNoticias solo deja pasar a ADMIN_NOTICIAS y SUPERADMIN; cualquier otro rol recibe 403 Forbidden.</li><li><b>Multer en memoria</b> La imagen llega como buffer en memoria, antes de guardarse en su destino final.</li><li><b>Almacenamiento en Railway</b> La imagen se guarda en Railway, junto al backend, y la API la sirve por una URL pública.</li><li><b>Sanitización XSS</b> El HTML enriquecido del cuerpo se limpia: se eliminan scripts y atributos peligrosos antes de guardar.</li><li><b>Publicación</b> Se guarda la noticia con la URL de la imagen y la portada solo lista las publicadas.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Prensa institucional</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Endpoints</div><div class="be-ep" data-on="1 2 3 4"><span class="be-m post">POST</span><code>/<wbr>api/<wbr>noticias</code></div><div class="be-ep"><span class="be-m patch">PATCH</span><code>/<wbr>api/<wbr>noticias/<wbr>:id</code></div><div class="be-ep" data-on="5"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>noticias <i>publicadas</i></code></div><div class="be-ep"><span class="be-m get">GET</span><code>/<wbr>api/<wbr>categorias</code></div></div>
-</aside>
 <div class="be-stage be-grid-30">
   <div class="be-pipe" data-step-track>
     <div class="be-pst" data-from="1" data-on="1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><b>Editor de prensa</b><small>título · cuerpo · foto.jpg</small></div>
@@ -1970,121 +1876,52 @@
               <span>MG · Frontend</span>
             </div>
           </div>
-          <div class="slide-body qa-body">
-            <div class="fe-kpis qa-kpis">
-              <div class="fe-kpi"><b>25</b><span>archivos de especificación</span></div>
-              <div class="fe-kpi"><b>108</b><span>pruebas automatizadas</span></div>
-              <div class="fe-kpi"><b>29 + 79</b><span>E2E reales + interfaz con API simulada</span></div>
-              <div class="fe-kpi"><b>CI</b><span>se ejecutan en cada Pull Request</span></div>
+          <div class="slide-body qs-body">
+            <div class="qs-intro">
+              <div class="qs-bot"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></svg></div>
+              <p>Un <b>robot</b> usa la app <b>como una persona</b>: hace clic, escribe y verifica lo que ve.</p>
+              <div class="qs-total"><b data-count="108">108</b><span>pruebas</span></div>
             </div>
-            <div class="qa-grid">
-              <div class="qa-suite gold">
-                <div class="qa-suite-head">
-                  <span class="qa-tag">Suite real</span>
-                  <b>17 specs · 29 tests</b>
-                </div>
-                <p>Corre contra la <strong>API y una base de datos de prueba</strong> reales: cada test arma sus datos y recorre la pantalla como un usuario.</p>
-                <ul class="qa-chips">
-                  <li>Registro → aprobación → login</li>
-                  <li>Reserva, cambio de fecha y cancelación</li>
-                  <li>Pago de cuotas y alquileres</li>
-                  <li>Perfil y grupo familiar</li>
-                  <li>CRUD de espacios y noticias</li>
-                  <li>Deuda y planilla Excel</li>
-                  <li>Caja chica</li>
-                </ul>
+
+            <div class="qs-lane gold" style="--i:0">
+              <div class="qs-lane-h"><span class="qs-tag">Suite real</span><b>29</b><small>tests</small></div>
+              <div class="qs-flow">
+                <div class="qs-node bot"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><span>Playwright</span></div>
+                <div class="qs-arrow"><i></i></div>
+                <div class="qs-node"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Pantalla</span></div>
+                <div class="qs-arrow"><i></i></div>
+                <div class="qs-node"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/></svg><span>API real</span></div>
+                <div class="qs-arrow"><i></i></div>
+                <div class="qs-node"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>BD de prueba</span></div>
               </div>
-              <div class="qa-suite green">
-                <div class="qa-suite-head">
-                  <span class="qa-tag">Suite mock</span>
-                  <b>8 specs · 79 tests</b>
-                </div>
-                <p>Sin backend: <code>page.route()</code> intercepta <code>/api/**</code> y devuelve respuestas fijas. Valida estados de la interfaz en segundos.</p>
-                <ul class="qa-chips">
-                  <li>Roles y permisos del personal</li>
-                  <li>Login y alquiler</li>
-                  <li>Cajas y movimientos</li>
-                  <li>Gastos y reposiciones</li>
-                  <li>Reglas de cálculo de caja</li>
-                </ul>
+              <div class="qs-what"><b>De punta a punta</b><span>Registro</span><span>Reservas</span><span>Pagos</span></div>
+            </div>
+
+            <div class="qs-lane green" style="--i:1">
+              <div class="qs-lane-h"><span class="qs-tag">Suite mock</span><b>79</b><small>tests</small></div>
+              <div class="qs-flow">
+                <div class="qs-node bot"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><span>Playwright</span></div>
+                <div class="qs-arrow"><i></i></div>
+                <div class="qs-node"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Pantalla</span></div>
+                <div class="qs-arrow"><i></i></div>
+                <div class="qs-node fake"><svg viewBox="0 0 24 24"><path d="M4 7c0-2 2-3 8-3s8 1 8 3v4c0 5-4 9-8 9s-8-4-8-9z"/><path d="M8.5 10h2M13.5 10h2M9 15c1.8 1.2 4.2 1.2 6 0"/></svg><span>API simulada</span><code>page.route()</code></div>
+                <div class="qs-arrow ghost"></div>
+                <div class="qs-node ghost"><span>sin backend</span></div>
               </div>
-              <div class="qa-code">
-                <div class="qa-code-bar"><i></i><i></i><i></i><span>register-approve-login.spec.js</span></div>
-<pre><span class="k">test</span>(<span class="s">"registro → admin aprueba → login"</span>, <span class="k">async</span> ({ page }) =&gt; {
-  <span class="k">await</span> page.goto(<span class="s">"/register"</span>);
-  <span class="k">await</span> page.getByRole(<span class="s">"option"</span>, { name: <span class="s">/Adherente/i</span> }).click();
-  <span class="k">await</span> page.getByRole(<span class="s">"checkbox"</span>).check();
-  <span class="k">await</span> page.getByRole(<span class="s">"button"</span>, { name: <span class="s">"Continuar"</span> }).click();
-  <span class="c">// completa el formulario como un socio…</span>
-  <span class="k">await</span> page.getByRole(<span class="s">"button"</span>, { name: <span class="s">"Crear cuenta"</span> }).click();
-  <span class="c">// …el admin aprueba y el socio inicia sesión</span>
-});</pre>
-              </div>
+              <div class="qs-what"><b>Solo la interfaz · en segundos</b><span>Roles</span><span>Permisos</span><span>Caja</span></div>
+            </div>
+
+            <div class="qs-ci">
+              <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8.5v7M8.5 6c5 0 7 2 7 4"/></svg>
+              Se ejecutan solas en cada <b>Pull Request</b>
             </div>
           </div>
         </section>
 
-        <!-- SLIDE 30: INTEGRACIÓN CONTINUA Y AISLAMIENTO -->
+        <!-- SLIDE 30: DESPLIEGUE EN PRODUCCIÓN -->
         <section
           class="slide"
           data-slide="30"
-          data-speaker="german"
-          data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
-        >
-          <div class="slide-header">
-            <div class="slide-meta">
-              <span class="slide-block-tag">Bloque 8 · DevOps & Calidad</span>
-              <h2 class="slide-title">CI y Aislamiento de Datos de Prueba</h2>
-              <p class="slide-subtitle">
-                Idempotencia de pruebas y retención de artefactos de debugging
-              </p>
-            </div>
-            <div class="speaker-subtle-badge speaker-german">
-              <span class="dot"></span>
-              <span>GM · Backend</span>
-            </div>
-          </div>
-          <div class="slide-body be-body">
-<div class="be-ci" id="be-ci">
-  <div class="be-ci-top">
-    <div class="be-ci-pipe"><div class="be-ci-st"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 5.5"/></svg></span><b>Pull Request</b><small>hacia main</small></div><div class="be-ci-link"><i></i></div><div class="be-ci-st"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>GitHub Actions</b><small>runner de CI</small></div><div class="be-ci-link"><i></i></div><div class="be-ci-st"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>BD de testing</b><small>réplica aislada</small></div><div class="be-ci-link"><i></i></div><div class="be-ci-st"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><b>Playwright E2E</b><small>pruebas</small></div><div class="be-ci-link"><i></i></div><div class="be-ci-st"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 7.5v9M6 8c0 4 5 4 9.5 4"/></svg></span><b>Merge</b><small>a main</small></div></div>
-    <div class="be-ci-mode"><span>Simular:</span><button type="button" data-mode="ok">✓ Todo pasa</button><button type="button" data-mode="fail">✗ Falla un test</button></div>
-  </div>
-  <div class="be-ci-status">Esperando Pull Request…</div>
-  <div class="be-ci-grid">
-    <div class="be-card be-iso">
-      <div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Aislamiento de datos de prueba</div>
-      <ul class="be-ul">
-        <li>Base de datos <b>efímera y réplica</b>, independiente de producción.</li>
-        <li><b>Sufijos aleatorios únicos</b> en DNI y usuarios: ninguna corrida choca con otra.</li>
-        <li><b>Helpers compartidos</b> para login y para preparar estados por API.</li>
-      </ul>
-      <div class="be-gen">
-        <div><span>usuario</span><code>socio_e2e_<b data-rand="txt">k3x9q</b></code></div>
-        <div><span>dni</span><code>99<b data-rand="num">482615</b></code></div>
-      </div>
-    </div>
-    <div class="be-card be-runner">
-      <div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>Corrida de Playwright <small class="be-path">tests/e2e/real/</small></div>
-      <div class="be-tests"><div class="be-test"><span class="be-tst"></span><code>reserva-espacio.spec.js</code></div><div class="be-test"><span class="be-tst"></span><code>pagos-deuda-y-planilla.spec.js</code></div><div class="be-test"><span class="be-tst"></span><code>alquileres-cancelar.spec.js</code></div><div class="be-test"><span class="be-tst"></span><code>caja-chica-happy-path.spec.js</code></div><div class="be-test"><span class="be-tst"></span><code>admin-espacios-accesorios-crud.spec.js</code></div></div>
-      <div class="be-verdict"><span class="v-ok"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>Merge habilitado</span><span class="v-ko"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Merge bloqueado</span></div>
-    </div>
-    <div class="be-card be-arts">
-      <div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg></span>Artefactos de GitHub Actions</div>
-      <div class="be-art"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg></span><div><b>Video</b><small>grabación de la prueba fallida</small></div></div>
-      <div class="be-art"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></span><div><b>Capturas</b><small>pantalla al momento del error</small></div></div>
-      <div class="be-art"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><div><b>Trazas</b><small>paso a paso para depurar</small></div></div>
-      <div class="be-keep"><span class="be-ic "><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Retención: <b>7 días</b></div>
-    </div>
-  </div>
-</div>
-</div>
-        </section>
-
-        <!-- SLIDE 31: DESPLIEGUE EN PRODUCCIÓN -->
-        <section
-          class="slide"
-          data-slide="31"
           data-speaker="elenio"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -2102,16 +1939,6 @@
           <div class="slide-body be-body">
 <div class="be-wrap be-stepper" data-dur="6200">
 <ol class="be-src"><li><b>Entra el socio</b> Abre el sitio desde el celular o la computadora, sin instalar nada. Toda la comunicación viaja por HTTPS, cifrada.</li><li><b>La pantalla web</b> Railway publica la aplicación React ya compilada. El navegador la descarga y desde ahí solo le pide datos a la API.</li><li><b>La API</b> El servidor Node.js con Express recibe cada pedido, verifica el token y aplica las reglas del club. Las claves (MercadoPago, base de datos) son variables de entorno de Railway, no están en el código.</li><li><b>La base de datos</b> MySQL vive en el mismo proyecto de Railway y la API se conecta por la red interna. Solo el servidor habla con la base.</li><li><b>Servicios externos</b> Desde la API se cobra con MercadoPago, se guardan las fotos en Railway y se envían los emails con Resend.</li><li><b>Trabaja sola</b> Un job de la API corre cada minuto y cancela las reservas con la seña vencida. En MySQL, un evento programado arma cada día el resumen de pagos.</li></ol>
-<aside class="be-panel">
-  <div class="be-kicker">Recorrido · Un pedido en producción</div>
-  <div class="be-stepnum">Paso <b class="be-n">1</b> de <span class="be-total"></span></div>
-  <h3 class="be-title"></h3>
-  <p class="be-text"></p>
-  <div class="be-progress"><i></i></div>
-  <div class="be-dots"></div>
-  <button class="be-play" type="button">▶ Reanudar</button>
-  <div class="be-eps"><div class="be-eps-h">Piezas del sistema</div><div class="be-ep" data-on="2"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>React · pantalla web</code></div><div class="be-ep" data-on="3 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>Node + Express · API</code></div><div class="be-ep" data-on="4 6"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MySQL · base de datos</code></div><div class="be-ep" data-on="5"><span class="be-m tag db-tic"><span class="be-ic "><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span></span><code>MercadoPago · Resend</code></div></div>
-</aside>
 <div class="be-stage db-stage">
   <div class="db-board">
     <div class="db-board-h"><span>Arquitectura en producción</span></div>
@@ -2133,8 +1960,8 @@
     </div>
   </div>
   <div class="db-ex" style="--n:3">
-<div class="be-card " data-on="1 2"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Conexión segura</div><div class="db-row"><code>https://clubjudicialvm.com.ar</code></div><p>Todo viaja <b>cifrado</b>: contraseñas, datos del socio y pagos.</p></div>
-<div class="be-card " data-on="3 4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Claves fuera del código</div><div class="db-seq"><div class="db-row"><code>MP_ACCESS_TOKEN = ••••••</code></div><div class="db-row"><code>MYSQLHOST = ••••••</code></div></div><p>Son <b>variables de entorno</b> de Railway: no están en GitHub.</p></div>
+<div class="be-card " data-on="1 2"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Conexión segura</div><div class="db-row"><code>https://clubjudicialvm.com.ar</code></div><p class="db-kw">Todo <b>cifrado</b> · contraseñas · socios · pagos</p></div>
+<div class="be-card " data-on="3 4"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Claves fuera del código</div><div class="db-seq"><div class="db-row"><code>MP_ACCESS_TOKEN = ••••••</code></div><div class="db-row"><code>MYSQLHOST = ••••••</code></div></div><p class="db-kw"><b>Variables de entorno</b> · Railway · fuera de GitHub</p></div>
 <div class="be-card " data-on="6"><div class="be-card-h"><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/></svg></span>Trabaja sola</div><div class="db-seq"><div class="db-row"><b>cada 1 min</b><span class="to">→</span>cancela señas vencidas</div><div class="db-row"><b>cada día</b><span class="to">→</span>arma el resumen de pagos</div></div></div>
   </div>
 </div>
@@ -2142,10 +1969,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 32: AUDITORÍA Y REGISTRO DE ACTIVIDAD -->
+        <!-- SLIDE 31: AUDITORÍA Y REGISTRO DE ACTIVIDAD -->
         <section
           class="slide"
-          data-slide="32"
+          data-slide="31"
           data-speaker="elenio"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -2161,34 +1988,81 @@
             </div>
           </div>
           <div class="slide-body">
-            <div class="fe-module">
-              <div class="fe-col">
-                <div class="fe-card gold">
-                  <h4>Qué queda registrado</h4>
-                  <ul>
-                    <li><strong>Quién</strong> hizo la acción y <strong>cuándo</strong>.</li>
-                    <li>Qué se modificó: reservas, datos de socios, pagos y planillas.</li>
-                  </ul>
-                </div>
-                <div class="fe-card green">
-                  <h4>Para qué sirve</h4>
-                  <ul>
-                    <li>Rastrear cualquier cambio ante un reclamo o un error.</li>
-                    <li>Se consulta desde el panel de administración.</li>
-                  </ul>
-                </div>
+            <div class="fe-module" style="grid-template-columns: minmax(0, 26fr) minmax(0, 74fr)">
+              <div class="fe-col au-col">
+                <div class="au-q" style="--i:0"><span>¿Quién?</span><b>Admin que lo hizo</b></div>
+                <div class="au-q" style="--i:1"><span>¿Cuándo?</span><b>Fecha y hora</b></div>
+                <div class="au-q" style="--i:2"><span>¿Qué?</span><b>Acción · antes → después</b></div>
+                <div class="au-q" style="--i:3"><span>¿Por qué?</span><b>Motivo</b></div>
+                <div class="au-note">Cobranzas → <b>Historial Global</b> · tabla <code>Historial_Movimientos</code></div>
               </div>
               <div class="fe-shots">
                 <div class="fe-shot">
-                  <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/auditoria</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_auditoria.png" alt="Registro de auditoría del sistema" onclick="openLightbox(this.src)" onerror="this.parentNode.classList.add('missing');this.remove()" /></div>
+                  <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/pagos</b></span></div>
+                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_auditoria.png" alt="Historial General de Movimientos en el panel de Cobranzas" onclick="openLightbox(this.src)" /></div>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SLIDE 33: CONCLUSIONES DEL EQUIPO -->
+        <!-- SLIDE 32: CONCLUSIONES DEL EQUIPO -->
+        <section
+          class="slide"
+          data-slide="32"
+          data-speaker="equipo"
+          data-block="BLOQUE 9 — CONCLUSIONES"
+        >
+          <div class="slide-header">
+            <div class="slide-meta">
+              <span class="slide-block-tag">Bloque 9 · Balance del equipo</span>
+              <h2 class="slide-title">Conclusiones</h2>
+              <p class="slide-subtitle">La integración de los conocimientos de la carrera en un sistema real</p>
+            </div>
+            <div class="speaker-subtle-badge speaker-equipo">
+              <span class="dot"></span>
+              <span>Equipo PPS</span>
+            </div>
+          </div>
+          <div class="slide-body cg">
+            <div class="cg-top">
+              <div class="cg-team">
+                <div class="cg-m" style="--c: #1976d2"><img src="assets_presentacion/equipo/elenio.jpg" alt="Elenio García" /><b>Elenio García</b><span>Base de Datos</span></div>
+                <div class="cg-m" style="--c: #388e3c"><img src="assets_presentacion/equipo/german.jpg" alt="Germán Muñoz" /><b>Germán Muñoz</b><span>Backend</span></div>
+                <div class="cg-m" style="--c: #c29a1d"><img src="assets_presentacion/equipo/matias.jpg" alt="Matías Giménez" /><b>Matías Giménez</b><span>Frontend & QA</span></div>
+              </div>
+              <blockquote class="cg-quote">La Práctica Profesional Supervisada nos permitió integrar los conocimientos de la carrera en un <b>sistema real, hoy en producción</b>, que moderniza la gestión del Club Judicial y queda preparado para crecer con la institución.</blockquote>
+            </div>
+            <div class="cg-areas">
+              <div class="cg-area" style="--i:0">
+                <span class="cg-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><h4>Datos e información</h4>
+                <div class="cg-subs"><span>Bases de Datos</span><span>Bases de Datos Avanzadas</span><span>Sistemas de Información I y II</span></div>
+                <p>Un modelo normalizado e íntegro, construido a partir de los procesos reales del club.</p>
+              </div>
+              <div class="cg-area" style="--i:1">
+                <span class="cg-ic"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span><h4>Ingeniería de software</h4>
+                <div class="cg-subs"><span>Ingeniería de Software I y II</span><span>Paradigmas de Programación</span></div>
+                <p>Arquitectura en capas, patrones de diseño, control de versiones y pruebas automatizadas.</p>
+              </div>
+              <div class="cg-area" style="--i:2">
+                <span class="cg-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3"/></svg></span><h4>Web e infraestructura</h4>
+                <div class="cg-subs"><span>Programación Web</span><span>Redes</span><span>Sistemas Distribuidos y Paralelo</span></div>
+                <p>Una aplicación cliente-servidor segura, accesible desde cualquier dispositivo y con concurrencia controlada.</p>
+              </div>
+              <div class="cg-area" style="--i:3">
+                <span class="cg-ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Organización y profesión</h4>
+                <div class="cg-subs"><span>Organización Empresarial</span><span>Ética y Habilitación Profesional</span><span>Auditoría y Peritaje de Sistemas</span></div>
+                <p>Roles alineados a la institución, resguardo de datos personales y trazabilidad de cada operación.</p>
+              </div>
+            </div>
+            <div class="cc-band">
+              <div class="cc-band-h">Patrones de diseño aplicados</div>
+              <div class="cc-pats"><span>MVC</span><span>Middleware</span><span>Capa de servicios</span><span>Singleton · pool de conexiones</span><span>Guardas de ruta</span><span>Tareas programadas</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 33: IMPACTO ORGANIZACIONAL Y FUTURO -->
         <section
           class="slide"
           data-slide="33"
@@ -2197,49 +2071,12 @@
         >
           <div class="slide-header">
             <div class="slide-meta">
-              <span class="slide-block-tag">Bloque 9 · Balance del equipo</span>
-              <h2 class="slide-title">Conclusiones</h2>
-              <p class="slide-subtitle">Lo que nos llevamos de cada capa del sistema</p>
-            </div>
-            <div class="speaker-subtle-badge speaker-equipo">
-              <span class="dot"></span>
-              <span>Equipo PPS</span>
-            </div>
-          </div>
-          <div class="slide-body cc">
-              <div class="cc-col" style="--c: #1976d2; --i: 0">
-                <div class="cc-head"><img src="assets_presentacion/equipo/elenio.jpg" alt="Elenio García" /><div><b>Elenio García</b><span>Base de Datos</span></div></div>
-                <div class="cc-kpis"><div><b>40</b><span>tablas</span></div><div><b>55</b><span>claves foráneas</span></div><div><b>9</b><span>migraciones</span></div></div>
-                <ul class="cc-les"><li><b>Modelar con las reglas reales</b><span>Normalizamos para no duplicar datos y desnormalizamos solo donde hacía falta velocidad, como en Deuda_Socio.</span></li><li><b>Evolucionar sin romper</b><span>Los cambios con el sistema en uso se aplicaron con migraciones SQL: primero en test, después en producción.</span></li></ul>
-              </div>
-              <div class="cc-col" style="--c: #388e3c; --i: 1">
-                <div class="cc-head"><img src="assets_presentacion/equipo/german.jpg" alt="Germán Muñoz" /><div><b>Germán Muñoz</b><span>Backend & API REST</span></div></div>
-                <div class="cc-kpis"><div><b>5</b><span>módulos de API</span></div><div><b>2</b><span>tokens JWT</span></div><div><b>3</b><span>servicios cloud</span></div></div>
-                <ul class="cc-les"><li><b>Arquitectura y seguridad</b><span>API desacoplada y modular, autenticación stateless con doble token y control granular de roles.</span></li><li><b>Procesos críticos</b><span>Planillas Excel con rollback contable y reservas con transacciones atómicas, sin solapamientos.</span></li></ul>
-              </div>
-              <div class="cc-col" style="--c: #c29a1d; --i: 2">
-                <div class="cc-head"><img src="assets_presentacion/equipo/matias.jpg" alt="Matías Giménez" /><div><b>Matías Giménez</b><span>Frontend & QA</span></div></div>
-                <div class="cc-kpis"><div><b>34</b><span>páginas en React</span></div><div><b>108</b><span>pruebas en CI</span></div><div><b>375px</b><span>ancho mínimo</span></div></div>
-                <ul class="cc-les"><li><b>Diseñar antes de maquetar</b><span>La paleta y las reglas escritas evitaron rehacer pantallas: todos los módulos se ven iguales.</span></li><li><b>Calidad automatizada</b><span>Playwright contra la API real y simulada; GitHub Actions corre todo en cada Pull Request.</span></li></ul>
-              </div>
-          </div>
-        </section>
-
-        <!-- SLIDE 34: IMPACTO ORGANIZACIONAL Y FUTURO -->
-        <section
-          class="slide"
-          data-slide="34"
-          data-speaker="equipo"
-          data-block="BLOQUE 9 — CONCLUSIONES"
-        >
-          <div class="slide-header">
-            <div class="slide-meta">
               <span class="slide-block-tag">Bloque 9 · Impacto</span>
               <h2 class="slide-title">
-                Impacto Organizacional y Trabajo Futuro
+                Impacto Organizacional
               </h2>
               <p class="slide-subtitle">
-                Transformación del Club Judicial y líneas evolutivas
+                Cómo cambió la gestión del Club Judicial con el sistema
               </p>
             </div>
             <div class="speaker-subtle-badge speaker-equipo">
@@ -2258,18 +2095,14 @@
  <p class="a0">El socio no podía consultar su deuda ni pagar a distancia.</p><p class="a1"><b>Transparencia total:</b> consulta y paga cuotas 24/7.</p></div></div><div class="be-cmp" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div class="be-cmp-b"><small>Administración</small>
  <p class="a0">Planillas Excel dispersas, papel e inconsistencias contables.</p><p class="a1"><b>Menos carga administrativa</b> y datos centralizados.</p></div></div></div>
   </div>
-  <div class="be-imp-right">
-    <h3>Líneas de trabajo futuro</h3>
-    <div class="be-road"><div class="be-fut" style="--i:0"><span class="be-fut-dot"></span><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><div><b>Notificaciones push</b><small>Avisos de reservas en tiempo real.</small></div></div><div class="be-fut" style="--i:1"><span class="be-fut-dot"></span><span class="be-ic "><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Business Intelligence</b><small>Métricas para la Comisión Directiva.</small></div></div><div class="be-fut" style="--i:2"><span class="be-fut-dot"></span><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3"/></svg></span><div><b>App nativa + QR</b><small>React Native y control de acceso QR en molinete.</small></div></div></div>
-  </div>
 </div>
 </div>
         </section>
 
-        <!-- SLIDE 35: CIERRE Y PREGUNTAS -->
+        <!-- SLIDE 34: CIERRE Y PREGUNTAS -->
         <section
           class="slide be-endslide"
-          data-slide="35"
+          data-slide="34"
           data-speaker="equipo"
           data-block="BLOQUE 9 — CONCLUSIONES"
         >
@@ -2336,7 +2169,7 @@
       <footer class="bottom-bar">
         <div class="slide-counter">
           <span class="current" id="current-slide-num">1</span>
-          <span>/ <span id="total-slide-num">35</span></span>
+          <span>/ <span id="total-slide-num">34</span></span>
           <select id="quick-jump" class="quick-jump-select">
             <!-- Opciones generadas dinámicamente -->
           </select>
@@ -2403,7 +2236,7 @@
     </div>
 
     <script>
-      // Guión detallado para cada una de las 35 diapositivas
+      // Guión detallado para cada una de las 34 diapositivas
       const speakerNotesData = {
         1: {
           speaker: "Matías Giménez (Apertura)",
@@ -2452,7 +2285,7 @@
         },
         10: {
           speaker: "Germán Muñoz [Backend]",
-          content: "<strong>Qué decir:</strong> 'Implementamos GitFlow con la rama main protegida. Todo cambio requirió Pull Request con revisión cruzada. En GitHub Actions configuramos un pipeline de CI que corre las pruebas E2E de Playwright ante cada PR. Si un test falla, el merge queda bloqueado para asegurar que no haya regresiones en producción.'",
+          content: "<strong>Qué decir:</strong> 'Implementamos GitFlow con la rama main protegida. Todo cambio requirió Pull Request con revisión cruzada. En GitHub Actions configuramos un pipeline de CI que corre las pruebas E2E de Playwright ante cada PR, contra una base de datos de testing réplica, aislada de producción, y con sufijos aleatorios en DNI y usuarios para que ninguna corrida choque con otra. Si un test falla, el merge queda bloqueado para asegurar que no haya regresiones en producción.'",
           handover: "Pase a Matías: Matías mostrará de dónde sale la identidad visual del sistema."
         },
         11: {
@@ -2548,34 +2381,29 @@
         29: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Para asegurar la calidad escribimos 25 archivos de pruebas con Playwright, 108 pruebas en total, que usan la aplicación como lo haría una persona. Son dos suites distintas. La real tiene 29 pruebas de punta a punta: corre contra la API y una base de datos de prueba, registra un socio, lo aprueba el admin, reserva, paga y cambia datos del perfil. La mock tiene 79 pruebas de interfaz: intercepta las llamadas a la API con respuestas fijas y valida en segundos los estados de pantalla, como los permisos por rol y la caja chica. No las llamo E2E porque no pasan por el backend. Todo se ejecuta automáticamente en cada Pull Request.'",
-          handover: "Pase a Germán: Germán explicará cómo logramos aislar los datos en las pruebas continuas."
-        },
-        30: {
-          speaker: "Germán Muñoz [Backend]",
-          content: "<strong>Qué decir:</strong> 'Utilizamos una base de datos de testing réplica y generamos sufijos aleatorios en los DNI y usuarios para evitar colisiones de clave única. En GitHub Actions, si un test falla, el runner guarda grabaciones en video y capturas de pantalla durante 7 días para facilitar la depuración inmediata.'",
           handover: "Pase a Elenio: Elenio explicará el despliegue en la nube."
         },
-        31: {
+        30: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Todo el sistema está publicado en Railway. Cuando un socio entra desde el celular, la conexión viaja por HTTPS. Railway sirve la pantalla web hecha en React, y desde ahí el navegador le pide datos a la API en Node.js con Express. La API verifica el token, aplica las reglas y se conecta a MySQL por la red interna del proyecto. Las claves, como el token de MercadoPago o los datos de la base, son variables de entorno de Railway y no están en el código. Desde la API se cobra con MercadoPago, se guardan fotos en Railway y se mandan mails con Resend. Además, el sistema trabaja solo: un job cada minuto cancela las señas vencidas y un evento de MySQL arma cada día el resumen de pagos.'",
           handover: "Sigo yo: muestro cómo queda registrada la actividad del sistema en la auditoría."
         },
-        32: {
+        31: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Además de guardar los datos, el sistema deja registro de la actividad: quién hizo cada acción y cuándo, sobre reservas, datos de socios, pagos y planillas. Esta pantalla del panel de administración nos permite rastrear cualquier cambio ante un reclamo o un error.'",
           handover: "Pase a Equipo: Pasamos a las conclusiones; cada uno comparte el balance de su capa."
         },
+        32: {
+          speaker: "Equipo Completo (Los Tres)",
+          content: "<strong>Qué decir (conclusión del equipo, se reparte entre los tres):</strong> <br><b>Elenio:</b> 'Como conclusión general, la Práctica Profesional Supervisada nos permitió integrar los conocimientos de la carrera en un sistema real, que hoy está en producción y moderniza la gestión del Club Judicial. Desde Bases de Datos y Sistemas de Información construimos un modelo íntegro a partir de los procesos reales del club.' <br><b>Germán:</b> 'Ingeniería de Software y Paradigmas de Programación nos dieron la base para una arquitectura en capas, con patrones de diseño como MVC, middleware y capa de servicios. Programación Web, Redes y Sistemas Distribuidos y Paralelo se reflejan en una aplicación cliente-servidor segura y con la concurrencia controlada.' <br><b>Matías:</b> 'Y no fue solo técnica: Organización Empresarial, Ética y Habilitación Profesional y Auditoría de Sistemas nos guiaron para alinear los roles con la institución, resguardar los datos personales y dejar trazabilidad de cada operación. Es un sistema preparado para crecer con el club.'",
+          handover: "Sigue el equipo: cerramos con el impacto institucional."
+        },
         33: {
           speaker: "Equipo Completo (Los Tres)",
-          content: "<strong>Qué decir (cada uno su parte, en el orden de las capas):</strong> <br><b>Elenio:</b> 'Llegamos a 40 tablas con 55 claves foráneas. Cada tabla salió de una necesidad real del club; normalizamos para no duplicar datos y desnormalizamos solo donde hacía falta velocidad, como en Deuda_Socio. Y el modelo creció con el sistema en uso: 9 migraciones SQL, primero en test y después en producción, sin perder datos.' <br><b>Germán:</b> 'Logramos una API RESTful modular en Node/Express, con autenticación stateless de doble token JWT y control de roles. Destaco el rollback de las planillas, que protege la contabilidad del club, y las reservas con transacciones atómicas.' <br><b>Matías:</b> 'Diseñar antes de maquetar nos ahorró rehacer pantallas y dejar las reglas por escrito hizo que todo se vea uniforme. Sumamos 108 pruebas con Playwright que GitHub Actions corre en cada Pull Request, y revisamos todo en celular desde 375 píxeles.'",
-          handover: "Sigue el equipo: cerramos con el impacto institucional y las líneas a futuro."
-        },
-        34: {
-          speaker: "Equipo Completo (Los Tres)",
-          content: "<strong>Qué decir:</strong> 'El impacto en el Club Judicial es contundente: las reservas, que antes se hacían de forma manual, ahora son online y sin solapamientos; los socios ganaron autogestión 24/7 para consultar y pagar cuotas, y secretaría redujo el trabajo manual repetitivo. Como líneas futuras proyectamos notificaciones push, analítica para la directiva y control de acceso físico QR.'",
+          content: "<strong>Qué decir:</strong> 'El impacto en el Club Judicial es contundente: las reservas, que antes se hacían de forma manual, ahora son online y sin solapamientos; los socios ganaron autogestión 24/7 para consultar y pagar cuotas, y secretaría redujo el trabajo manual repetitivo.'",
           handover: "Pase a Cierre: Cierre de la presentación y apertura de preguntas del tribunal."
         },
-        35: {
+        34: {
           speaker: "Equipo Completo (Cierre)",
           content: "<strong>Qué decir:</strong> 'Agradecemos profundamente a la Universidad Nacional de Villa Mercedes, a la Escuela de Ingeniería, a nuestro tutor Ing. Alejandro Marcelo Altaba y al supervisor Fernando Rigoni por su acompañamiento. Quedamos a total disposición del tribunal evaluador para responder sus preguntas. ¡Muchas gracias!'",
           handover: "Fin de la exposición oral."
@@ -2584,7 +2412,7 @@
 
       let currentSlide = 1;
       const slides = [...document.querySelectorAll(".slide")];
-      const totalSlides = slides.length || 35;
+      const totalSlides = slides.length || 34;
 
       const stage = document.getElementById("slide-stage");
       const progressBar = document.getElementById("progress-bar");

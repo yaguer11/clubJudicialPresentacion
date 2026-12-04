@@ -2414,3 +2414,66 @@
   .kb-cols { grid-template-columns: 1fr; }
   .kb-list { max-height: none; }
 }
+
+/* Slide 10: con 5 pasos, el bloque de resultado (merge) necesita más ancho */
+.in-flow-split { flex: 1.35; }
+
+/* --- Slide 32: conclusión general del equipo --- */
+.cc-band {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: var(--brand-green); color: #fff; border-radius: 16px; padding: 14px 22px;
+}
+.slide.active .cc-band { animation: rbIn 0.6s ease 1s both; }
+.cc-band-h { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-gold); }
+.cc-pats { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-pats span { font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); }
+.cc-pps { margin-left: auto; font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); }
+.cc-pps b { color: #fff; }
+@media (max-width: 900px) { .cc-pps { margin-left: 0; } }
+/* Franja de patrones en tono claro */
+.cc-band { background: #fff; color: var(--primary-dark); border: 1px solid var(--border-gold); border-left: 5px solid var(--brand-gold); box-shadow: var(--shadow-soft); }
+.cc-band-h { color: var(--brand-gold-dark); }
+.cc-pats span { background: var(--brand-gold-pale); border-color: var(--border-gold); color: var(--brand-gold-dark); }
+.cc-pps { color: var(--text-secondary); }
+.cc-pps b { color: var(--primary-dark); }
+
+.slide-body.cg { display: flex; flex-direction: column; gap: 18px; }
+.cg-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+.cg-team { display: flex; gap: 22px; }
+.cg-m { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.cg-m img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 0 0 3px var(--c); margin-bottom: 8px; }
+.cg-m b { font-size: 1rem; color: var(--brand-green); }
+.cg-m span { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
+.slide.active .cg-m { animation: rbIn 0.5s ease both; }
+.slide.active .cg-m:nth-child(2) { animation-delay: 0.12s; }
+.slide.active .cg-m:nth-child(3) { animation-delay: 0.24s; }
+.cg-quote {
+  margin: 0; padding: 6px 0 6px 26px; border-left: 4px solid var(--brand-gold);
+  font-family: var(--font-display); font-size: 1.6rem; line-height: 1.4; color: var(--primary-dark);
+}
+.cg-quote b { color: var(--brand-gold-dark); }
+.slide.active .cg-quote { animation: rbIn 0.6s ease 0.35s both; }
+.cg-areas { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cg-area {
+  display: flex; flex-direction: column; gap: 12px; background: #f8f6f0; border-radius: 16px;
+  border-top: 4px solid var(--brand-green-light); padding: 20px 20px;
+}
+.slide.active .cg-area { animation: rbIn 0.5s ease both; animation-delay: calc(0.6s + var(--i) * 0.15s); }
+.cg-area h4 { margin: 0; font-size: 1.15rem; color: var(--brand-green); }
+.cg-subs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cg-subs span { font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #fff; color: var(--brand-green-light); border: 1px solid var(--border-subtle); }
+.cg-area p { margin: auto 0 0; font-size: 0.98rem; line-height: 1.45; color: var(--text-secondary); }
+@media (max-width: 900px) {
+  .cg-top { grid-template-columns: 1fr; gap: 16px; }
+  .cg-team { justify-content: center; }
+  .cg-quote { font-size: 1.2rem; }
+  .cg-areas { grid-template-columns: 1fr; }
+}
+/* Slide 32: áreas centradas y más grandes */
+.cg-area { justify-content: center; gap: 16px; padding: 24px; }
+.cg-area h4 { font-size: 1.4rem; }
+.cg-subs span { font-size: 0.95rem; padding: 5px 12px; }
+.cg-area p { margin: 0; font-size: 1.12rem; }
+.cg-ic { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-green-pale); display: grid; place-items: center; }
+.cg-ic svg { width: 30px; height: 30px; fill: none; stroke: var(--brand-green-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cg-area { justify-content: flex-start; padding: 44px 26px 26px; gap: 18px; }

@@ -34,6 +34,6 @@ const slide = {
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
   "content": "<strong>Qué decir:</strong> 'Para asegurar la calidad escribimos 25 archivos de pruebas con Playwright, 108 pruebas en total, que usan la aplicación como lo haría una persona. Son dos suites distintas. La real tiene 29 pruebas de punta a punta: corre contra la API y una base de datos de prueba, registra un socio, lo aprueba el admin, reserva, paga y cambia datos del perfil. La mock tiene 79 pruebas de interfaz: intercepta las llamadas a la API con respuestas fijas y valida en segundos los estados de pantalla, como los permisos por rol y la caja chica. No las llamo E2E porque no pasan por el backend. Todo se ejecuta automáticamente en cada Pull Request.'",
-  "handover": "Pase a Germán: Germán explicará cómo logramos aislar los datos en las pruebas continuas."
+  "handover": "Pase a Elenio: Elenio explicará el despliegue en la nube."
 };
 export default slide;

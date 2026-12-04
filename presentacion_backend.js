@@ -107,11 +107,43 @@
         schedule();
       });
     }
+    // Sin panel de recorrido (sin botón ▶): se muestra todo junto de una vez.
+    // Al entrar a la diapositiva se limpian las clases y se vuelven a poner,
+    // así las animaciones de entrada se reproducen cada vez.
+    if (!playBtn) {
+      root.classList.add("be-all");
+      const clear = () => {
+        delete root.dataset.step;
+        onEls.concat(tabEls).forEach((el) => el.classList.remove("on"));
+        fromEls.forEach((el) => el.classList.remove("in"));
+      };
+      const showAll = () => {
+        root.dataset.step = root.dataset.final || String(steps.length);
+        onEls.concat(tabEls).forEach((el) => el.classList.add("on"));
+        fromEls.forEach((el) => el.classList.add("in"));
+      };
+      let raf = 0;
+      onSlideActive(
+        slide,
+        () => {
+          clear();
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => (raf = requestAnimationFrame(showAll)));
+        },
+        () => {
+          cancelAnimationFrame(raf);
+          clear();
+        },
+      );
+      showAll();
+      return;
+    }
+
     onSlideActive(
       slide,
       () => {
         playing = false;
-        if (playBtn) playBtn.textContent = "▶ Reanudar";
+        playBtn.textContent = "▶ Reanudar";
         go(0);
       },
       () => clearTimeout(timer),
