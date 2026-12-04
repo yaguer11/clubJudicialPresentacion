@@ -2014,7 +2014,7 @@
   visibility: visible;
   transition: opacity 0.35s ease;
 }
-.fe-tabstage .fe-tabpane img {
+.fe-tabstage .fe-tabpane > img {
   position: absolute;
   inset: 0;
   display: block;
@@ -2024,10 +2024,10 @@
   object-fit: cover;
   object-position: top center;
 }
-.fe-tabstage .fe-tabpane img[src*="_main"] {
+.fe-tabstage .fe-tabpane > img[src*="_main"] {
   object-fit: contain;
 }
-.fe-tabstage .fe-tabpane img:hover {
+.fe-tabstage .fe-tabpane > img:hover {
   transform: none;
 }
 @media (max-width: 900px) {

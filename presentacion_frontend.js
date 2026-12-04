@@ -56,7 +56,8 @@
       const b = document.createElement("button");
       b.type = "button";
       b.className = "fe-tab";
-      b.innerHTML = `<span>${it.label}</span><em>${it.route}</em>`;
+      const live = it.media.querySelector(".fe-demo:not([data-static])") ? '<i class="fe-live">interactiva</i>' : "";
+      b.innerHTML = `<span>${it.label}</span><em>${it.route}</em>${live}`;
       b.addEventListener("click", (e) => {
         e.stopPropagation();
         select(i);

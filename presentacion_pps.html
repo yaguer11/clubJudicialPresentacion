@@ -18,6 +18,7 @@
 
     <link rel="stylesheet" href="presentacion_pps.css" />
     <link rel="stylesheet" href="presentacion_frontend.css" />
+    <link rel="stylesheet" href="presentacion_demos.css" />
     <link rel="stylesheet" href="presentacion_intro.css" />
     <link rel="stylesheet" href="presentacion_backend.css" />
     <link rel="stylesheet" href="presentacion_db.css" />
@@ -99,27 +100,32 @@
           data-speaker="equipo"
           data-block="BLOQUE 1 — INTRODUCCIÓN"
         >
-          <div class="in-cover-bg"></div>
+          <div class="in-cover-bg"><i class="glow"></i><i class="glow2"></i><i class="dots"></i></div>
+          <div class="in-cover-stage" aria-hidden="true">
+            <div class="in-cover-win"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar</span></div><div class="img"></div></div>
+            <div class="in-cover-phone"><div></div></div>
+          </div>
           <div class="in-cover-content">
             <div class="in-cover-top">
-              <img class="unvim" src="assets_presentacion/matias_image1.png" alt="Universidad Nacional de Villa Mercedes" />
               <img class="club" src="assets_presentacion/logo.svg" alt="Logo del Club Judicial" />
+              <i></i>
+              <img class="unvim" src="assets_presentacion/matias_image1.png" alt="Universidad Nacional de Villa Mercedes" />
             </div>
             <div class="in-cover-main">
-              <div class="in-cover-kicker">Práctica Profesional Supervisada · Ingeniería en Sistemas de Información · 2026</div>
-              <h1 class="in-cover-title">Sistema de Gestión Integral para el <span>Club Judicial Villa Mercedes</span></h1>
-              <p class="in-cover-sub">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p>
+              <span class="in-cover-kicker">Práctica Profesional Supervisada · Ingeniería en Sistemas · 2026</span>
+              <h1 class="in-cover-title">Sistema de Gestión Integral para el <span>Club Judicial</span></h1>
+              <p class="in-cover-sub">Socios, reservas, cuotas y noticias en una sola plataforma web.</p>
             </div>
             <div>
               <div class="in-cover-team">
-                <div class="in-cover-person"><b>Elenio García</b><span>Base de Datos &amp; Persistencia</span><small>DNI 45.474.097 · Mat. 35-7886-22</small></div>
-                <div class="in-cover-person"><b>Germán Muñoz</b><span>Backend &amp; API REST</span><small>DNI 34.833.221 · Mat. 35-7889-22</small></div>
-                <div class="in-cover-person"><b>Matías Giménez</b><span>Frontend &amp; QA / UX</span><small>DNI 44.994.312 · Mat. 35-7889-22</small></div>
+                <div class="in-cover-person" data-ini="EG"><b>Elenio García</b><span>Base de Datos &amp; Persistencia</span></div>
+                <div class="in-cover-person" data-ini="GM"><b>Germán Muñoz</b><span>Backend &amp; API REST</span></div>
+                <div class="in-cover-person" data-ini="MG"><b>Matías Giménez</b><span>Frontend &amp; QA / UX</span></div>
               </div>
               <div class="in-cover-foot">
-                <span><strong>Tutor académico:</strong> Ing. Alejandro Marcelo Altaba</span>
+                <span><strong>Tutor académico:</strong> Ing. Alejandro M. Altaba</span>
                 <span><strong>Supervisor institucional:</strong> Fernando Rigoni</span>
-                <span><strong>Carga:</strong> 210 hs individuales (630 hs totales)</span>
+                <span><strong>Carga:</strong> 210 hs c/u (630 hs)</span>
               </div>
             </div>
           </div>
@@ -1428,16 +1434,16 @@
               <div class="fe-shots main-side">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/admin/socios</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_socios.jpg" alt="Gestión de socios con solicitudes pendientes" onclick="openLightbox(this.src)" /></div>
+                  <div class="fe-shot-media"><div class="fe-demo" data-demo="socios" role="application" aria-label="Demo interactiva: gestión de socios y aprobación"></div></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/perfil</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_perfil.png" alt="Perfil del socio" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><div class="fe-demo" data-demo="perfil" role="application" aria-label="Demo interactiva: perfil del socio"></div></div>
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/admin/usuarios</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_usuarios.jpg" alt="Matriz de permisos del personal" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><div class="fe-demo" data-demo="permisos" role="application" aria-label="Demo interactiva: matriz de permisos del personal"></div></div>
                   </div>
                 </div>
               </div>
@@ -1636,18 +1642,14 @@
                 </div>
               </div>
               <div class="fe-shots main-side">
-                <div class="fe-shot">
-                  <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/espacios/1/reservar</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_reservar.jpg" alt="Wizard de reserva con turnos" onclick="openLightbox(this.src)" /></div>
+                <div class="fe-shot" data-tab="Reserva completa">
+                  <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/espacios</b></span></div>
+                  <div class="fe-shot-media"><div class="fe-demo" data-demo="flujo" role="application" aria-label="Demo interactiva: catálogo, reserva y pago de la seña"></div></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
-                    <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/espacios</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_espacios.jpg" alt="Catálogo de espacios" onclick="openLightbox(this.src)" /></div>
-                  </div>
-                  <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/pagos-alquileres/pending</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_pago_alq_pending.png" alt="Retorno de pago pendiente de alquiler" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><div class="fe-demo" data-demo="pendiente" data-static role="img" aria-label="Retorno de pago pendiente de alquiler"></div></div>
                   </div>
                 </div>
               </div>
@@ -3357,6 +3359,7 @@
       });
     </script>
     <script src="presentacion_backend.js"></script>
+    <script src="presentacion_demos.js"></script>
     <script src="presentacion_frontend.js"></script>
     <script src="presentacion_db.js"></script>
   </body>
