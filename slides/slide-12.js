@@ -4,15 +4,25 @@ const slide = {
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Sistema de Diseño",
-  "title": "Sistema de Diseño Basado en Tokens",
-  "subtitle": "Un único origen para colores, tipografía, espaciado, radios y sombras en src/config/",
+  "blockTag": "Bloque 2 · Reglas de Diseño",
+  "title": "Reglas de Diseño Aplicadas a una Pantalla Real",
+  "subtitle": "Las convenciones de config/README.md, cada una resuelta por un componente compartido",
+  "images": [
+    {
+      "src": "assets_presentacion/frontend/fe_rules_admin.png",
+      "alt": "Gestión de alquileres con las reglas de diseño señaladas"
+    },
+    {
+      "src": "assets_presentacion/frontend/fe_m_admin_alquileres.png",
+      "alt": "Gestión de alquileres en celular"
+    }
+  ],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Para que 34 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. colors.js y theme.js definen cada valor con un nombre semántico: una escala tipográfica que va de H1 de 40px a xs de 12px, espaciado en base 4, radios según el tipo de elemento, sombras, transiciones y breakpoints. index.js los exporta y en App.jsx los paso a createTheme de Material UI, así un botón o una card ya salen con el radio y la tipografía correctos. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
-  "handover": "Sigo yo: de dónde sale la paleta de colores."
+  "content": "<strong>Qué decir:</strong> 'Las reglas de diseño no quedaron solo escritas: cada una la resuelve un componente compartido. Sobre la pantalla de alquileres se ven todas: el encabezado común con AdminPageLayout, una sola acción principal en dorado, las métricas arriba con AdminStatCard, los estados con StatusChip, que usan siempre el mismo color para el mismo estado, tablas con el dato principal arriba y el secundario abajo, y las acciones de fila en íconos grises con un menú. La séptima regla es que cada pantalla se revisa a 375 píxeles: en el celular, esa misma tabla pasa a tarjetas y las acciones extra van al menú Más. Y nada lleva valores sueltos: todo sale de los tokens.'",
+  "handover": "Pase a Elenio: Comenzamos con los módulos funcionales. Elenio iniciará con la base de datos de Autenticación."
 };
 export default slide;

@@ -18,7 +18,7 @@ const slide = {
       [
         "<strong>Elenio García</strong>",
         "<span class=\"chip blue\">Base de Datos</span>",
-        "Modelo relacional 3FN y migraciones.",
+        "Modelo relacional y migraciones.",
         "MySQL 8.0, InnoDB"
       ],
       [

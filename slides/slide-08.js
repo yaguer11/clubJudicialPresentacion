@@ -1,35 +1,40 @@
 const slide = {
   "id": 8,
-  "type": "three-layers",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
+  "type": "split",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Arquitectura Lógica",
-  "title": "Arquitectura de 3 Capas",
-  "subtitle": "Cliente, API y base de datos: cada capa con una sola responsabilidad",
-  "layers": [
+  "blockTag": "Bloque 2 · Control de Acceso",
+  "title": "Actores y Modelo de Permisos (RBAC)",
+  "subtitle": "Separación de perfiles sociales y 5 roles de backoffice",
+  "cards": [
     {
-      "name": "Capa de presentación",
-      "role": "Vista · cliente"
-    },
-    {
-      "name": "Capa de lógica de negocio",
-      "role": "Controlador · API REST",
-      "cronJobs": [
-        "Cada minuto: cancela señas vencidas",
-        "Día 1 del mes: suma la cuota a la deuda"
+      "accent": "accent-green",
+      "heading": "Actores Públicos y Socios",
+      "list": [
+        "Particular / invitado",
+        "Socio común",
+        "Socio adherente",
+        "Socio vitalicio"
       ]
     },
     {
-      "name": "Capa de datos",
-      "role": "Modelo · base de datos"
+      "accent": "accent-gold",
+      "heading": "Backoffice (5 Roles RBAC)",
+      "list": [
+        "SUPERADMIN",
+        "ADMIN_USUARIOS",
+        "ADMIN_ALQUILER",
+        "ADMIN_PLANILLAS",
+        "ADMIN_NOTICIAS"
+      ]
     }
   ]
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'El sistema sigue una arquitectura de tres capas. Arriba, la capa de presentación: el portal del socio y el panel de administración, que solo muestran datos y envían pedidos, sin reglas de negocio. En el medio, la capa de lógica de negocio, la API, que valida los permisos por rol, aplica las reglas del club y es la única que decide qué se guarda; además corre tareas programadas: cada minuto cancela las reservas con la seña vencida y el día 1 de cada mes suma la cuota a la deuda de los socios. Abajo, la capa de datos, a la que solo accede la lógica. Como cada capa habla únicamente con la de al lado, podemos cambiar una sin tocar las otras.'",
-  "handover": "Pase a Elenio: Elenio presentará los actores del sistema y el modelo de roles."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Modelamos cuatro tipos de actores sociales: el particular sin registro, el socio común, el socio adherente y el vitalicio. Para el backoffice administrativo, diseñamos un esquema RBAC con 5 roles: SUPERADMIN, ADMIN_USUARIOS, ADMIN_ALQUILER, ADMIN_PLANILLAS y ADMIN_NOTICIAS para garantizar el principio de mínimo privilegio.'",
+  "handover": "Pase a Matías: Matías presentará los casos de uso y diagramas UML."
 };
 export default slide;

@@ -1,32 +1,22 @@
 const slide = {
   "id": 35,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
+  "type": "hero",
+  "speaker": "equipo",
+  "speakerLabel": "Equipo PPS",
   "block": "BLOQUE 9 — CONCLUSIONES",
-  "blockTag": "Bloque 9 · Balance de Rol",
-  "title": "Conclusiones: Frontend & QA",
-  "subtitle": "Balance individual del desarrollo de la interfaz",
-  "images": [
-    {
-      "src": "assets_presentacion/frontend/fe_m_home.jpg",
-      "alt": "Portada en celular"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_m_mis_alquileres.png",
-      "alt": "Mis reservas en celular"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_m_admin_alquileres.png",
-      "alt": "Gestión de alquileres en celular"
-    }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  "blockTag": "Universidad Nacional de Villa Mercedes",
+  "title": "¡Muchas Gracias!",
+  "subtitle": "Quedamos a disposición del Tribunal Evaluador para la ronda de preguntas.",
+  "hero": {
+    "titleHighlight": "¡Muchas Gracias!",
+    "subtitle": "Quedamos a disposición del Tribunal Evaluador para la ronda de preguntas.",
+    "meta": "<p style=\"font-size: 0.95rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 6px;\">Sistema de Gestión Integral — Club Social, Cultural y Deportivo Judicial</p><p style=\"font-size: 0.85rem; color: var(--text-secondary);\">Elenio García · Germán Muñoz · Matías Giménez<br>Tutor: Ing. Alejandro Marcelo Altaba · Supervisor: Fernando Rigoni · 2026</p>"
+  }
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Como balance me llevo tres cosas: diseñar antes de maquetar, con tokens, nos ahorró rehacer pantallas; dejar las reglas por escrito hizo que todo el sistema se vea uniforme; y el control de acceso también se resuelve en el cliente, con guards por rol, aunque la seguridad real la garantiza la API, que vuelve a validar cada pedido. Sumamos 108 pruebas con Playwright, E2E contra la API real y de interfaz con la API simulada, que GitHub Actions corre en cada Pull Request. Y todo se revisó en celular: estas tres capturas son la app a 375 píxeles.'",
-  "handover": "Pase a Germán: Germán compartirá sus conclusiones de Backend."
+  "speaker": "Equipo Completo (Cierre)",
+  "content": "<strong>Qué decir:</strong> 'Agradecemos profundamente a la Universidad Nacional de Villa Mercedes, a la Escuela de Ingeniería, a nuestro tutor Ing. Alejandro Marcelo Altaba y al supervisor Fernando Rigoni por su acompañamiento. Quedamos a total disposición del tribunal evaluador para responder sus preguntas. ¡Muchas gracias!'",
+  "handover": "Fin de la exposición oral."
 };
 export default slide;

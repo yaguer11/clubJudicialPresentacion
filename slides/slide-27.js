@@ -3,26 +3,27 @@ const slide = {
   "type": "frontend-custom",
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 6 — PAGOS Y CUOTAS",
-  "blockTag": "Bloque 6 · Finanzas & Cuotas",
-  "title": "Frontend: Autogestión de Cuotas",
-  "subtitle": "El socio consulta su deuda y la regulariza",
+  "block": "BLOQUE 7 — NOTICIAS Y PRENSA",
+  "blockTag": "Bloque 7 · Prensa & Noticias",
+  "title": "Frontend: Portada y Portal de Noticias",
+  "subtitle": "La cara pública del club y el editor de prensa",
   "routes": [
-    "/pagos-cuotas",
-    "/pagos/success · failure · pending"
+    "/home",
+    "/noticias/:id",
+    "/admin/noticias"
   ],
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_pagos_cuotas_main.png",
-      "alt": "Pago de cuotas del socio"
+      "src": "assets_presentacion/frontend/fe_home.jpg",
+      "alt": "Portada del sitio"
     },
     {
-      "src": "assets_presentacion/frontend/fe_pago_success.png",
-      "alt": "Retorno de pago exitoso"
+      "src": "assets_presentacion/frontend/fe_noticia.jpg",
+      "alt": "Detalle de noticia"
     },
     {
-      "src": "assets_presentacion/frontend/fe_admin_pagos.jpg",
-      "alt": "Gestión de cobranzas del personal"
+      "src": "assets_presentacion/frontend/fe_admin_noticias.jpg",
+      "alt": "Gestión de noticias"
     }
   ],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
@@ -30,7 +31,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, El pago online con MercadoPago está integrado: el front genera la preferencia y redirige a la pasarela, pero el club decidió mantenerlo desactivado por ahora y se habilita con una variable de configuración, sin tocar código. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
-  "handover": "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
+  "content": "<strong>Qué decir:</strong> 'La portada es la cara pública del club: el hero, los cumpleaños del día, la bienvenida a los socios recién aprobados y las últimas noticias publicadas. La nota respeta la estructura periodística, con volanta, copete, galería y video. Y el editor del panel maneja los estados borrador, programado y publicado, con categorías e imágenes guardadas en Railway.'",
+  "handover": "Pase a Germán: Germán detallará la API editorial, la subida de imágenes con Multer a Railway y la seguridad por rol."
 };
 export default slide;

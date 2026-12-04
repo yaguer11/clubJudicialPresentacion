@@ -1,24 +1,43 @@
 const slide = {
   "id": 13,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Identidad Visual",
-  "title": "Paleta Institucional a partir del Logo",
-  "subtitle": "Los colores del escudo, llevados a tokens con contraste accesible para pantalla",
-  "images": [
+  "type": "split-visual",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
+  "block": "BLOQUE 3 — AUTENTICACIÓN Y REGISTRO",
+  "blockTag": "Bloque 3 · Autenticación",
+  "title": "Base de Datos: Autenticación y Roles",
+  "subtitle": "La cuenta para entrar, separada de la ficha del socio",
+  "cards": [
     {
-      "src": "assets_presentacion/logo.svg",
-      "alt": "Logo del Club Judicial"
+      "accent": "accent-blue",
+      "heading": "1. Desacoplamiento Usuario vs Socio",
+      "list": [
+        "Usuario almacena solo credenciales (Username y PasswordHash)",
+        "Socio es una entidad satélite vinculada por clave foránea opcional",
+        "Permite administradores del sistema que no son socios del club",
+        "Protección de datos: el login no expone información sensible"
+      ]
+    },
+    {
+      "accent": "accent-gold",
+      "heading": "2. Modelo RBAC y Reglas de Integridad",
+      "list": [
+        "Tabla intermedia Usuario_Rol para asignación N:M de roles con CASCADE",
+        "0 contraseñas en texto plano: Hash Bcrypt de 60 caracteres (10 salts)",
+        "Restricciones UNIQUE en Username, DNI y Email contra duplicidades"
+      ]
     }
   ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  "image": {
+    "src": "assets_presentacion/diagrama_auth_roles.svg",
+    "alt": "Diagrama EER de Autenticación y Roles RBAC",
+    "caption": "Esquema relacional focalizado — Tablas Usuario, Rol, Usuario_Rol y Socio"
+  }
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'La paleta sale del logo actual del club. El dorado del sol pasó a ser el color primario, el de la acción principal de cada pantalla. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: es el color de títulos, header y texto. El marfil del fondo del escudo es el fondo neutro de la página. Verde, naranja, rojo y azul quedan reservados para comunicar estados. Además verifiqué el contraste: el texto principal sobre blanco da 15,5 a 1, y por eso el texto de los botones dorados es verde oscuro y no blanco, porque blanco sobre dorado da 2,1 a 1 y no se lee bien.'",
-  "handover": "Sigo yo: las reglas que fijamos para aplicar este sistema."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Separamos la cuenta para entrar de la ficha del socio. En Usuario solo hay nombre de usuario, la contraseña cifrada con Bcrypt y si la cuenta está activa. Los datos civiles, como DNI, legajo y tipo de socio, están en Socio. Gracias a eso, el personal de tesorería o secretaría puede tener cuenta sin figurar en el padrón. Los roles están en un catálogo cerrado, Rol, y la tabla intermedia Usuario_Rol permite que una persona tenga varios, por ejemplo Alquileres y Prensa. Por último, el motor cuida los datos: Username, DNI y Legajo son únicos y, si se borra una cuenta, ON DELETE CASCADE elimina sus roles y su ficha sin dejar registros huérfanos.'",
+  "handover": "Pase a Germán: Germán explicará cómo la API gestiona este acceso mediante doble token JWT."
 };
 export default slide;

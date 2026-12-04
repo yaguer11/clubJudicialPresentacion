@@ -1,44 +1,38 @@
 const slide = {
   "id": 18,
-  "type": "split-visual",
-  "speaker": "elenio",
-  "speakerLabel": "EG · Base de Datos",
+  "type": "frontend-custom",
+  "speaker": "matias",
+  "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 4 — GESTIÓN DE SOCIOS",
   "blockTag": "Bloque 4 · Padrón Social",
-  "title": "Base de Datos: Socios y Membresía",
-  "subtitle": "Titular, grupo familiar y cambios que siempre pasan por secretaría",
-  "cards": [
+  "title": "Frontend: Perfil del Socio y Panel de Socios",
+  "subtitle": "El socio pide cambios; secretaría los aprueba",
+  "routes": [
+    "/perfil",
+    "/admin",
+    "/admin/socios",
+    "/admin/usuarios"
+  ],
+  "images": [
     {
-      "accent": "accent-blue",
-      "heading": "1. Normalización 3FN del Grupo Familiar",
-      "list": [
-        "Desacoplamos cargas familiares en Miembro_Familiar y Parentesco",
-        "Sin redundancia: elimina columnas fijas (Hijo1, Hijo2) en Socio",
-        "Cargas auditadas con DNI, fecha de nacimiento y foto en Railway",
-        "Integridad referencial con eliminación en CASCADA desde el titular"
-      ]
+      "src": "assets_presentacion/frontend/fe_admin_socios.jpg",
+      "alt": "Gestión de socios con solicitudes pendientes"
     },
     {
-      "accent": "accent-gold",
-      "heading": "2. Auditoría de Cambios y FULLTEXT",
-      "list": [
-        "Trazabilidad en Solicitud_Cambio_Datos: 0 cambios directos en DB",
-        "Modificaciones sensibles (DNI, CUIL, Email) requieren aprobación",
-        "Índice FULLTEXT (Name, Surname, Email) para búsqueda en milisegundos",
-        "Estados controlados: PENDIENTE, APROBADO, RECHAZADO"
-      ]
+      "src": "assets_presentacion/frontend/fe_perfil.png",
+      "alt": "Perfil del socio"
+    },
+    {
+      "src": "assets_presentacion/frontend/fe_admin_usuarios.jpg",
+      "alt": "Matriz de permisos del personal"
     }
   ],
-  "image": {
-    "src": "assets_presentacion/diagrama_socios_familiares.svg",
-    "alt": "Diagrama EER de Padrón Social, Familiares y Auditoría",
-    "caption": "Esquema relacional focalizado — Tablas Socio, Miembro_Familiar, Parentesco y Solicitud_Cambio_Datos"
-  }
+  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
-  "speaker": "Elenio García [Base de Datos]",
-  "content": "<strong>Qué decir:</strong> 'El socio titular está en Socio, con DNI y legajo únicos, su tipo y un campo Aprobado que arranca en falso: nadie entra hasta que secretaría lo aprueba. Cada familiar es una fila en Miembro_Familiar, con su foto de DNI en Railway; así no hay columnas fijas como Hijo1 o Hijo2. El parentesco sale de un catálogo, para no tener variantes mal escritas. Los cambios de datos sensibles no se hacen directo: el socio genera una solicitud con los valores nuevos y secretaría la aprueba, quedando registrado quién y cuándo. Lo mismo para altas y bajas de familiares. Y para el buscador del panel usamos índices FULLTEXT sobre nombre, apellido y email.'",
-  "handover": "Pase a Germán: Germán detallará las reglas de negocio de la API de socios."
+  "speaker": "Matías Giménez [Frontend]",
+  "content": "<strong>Qué decir:</strong> 'En /perfil el socio ve sus datos organizados en secciones. Lo importante es que los cambios no se guardan directo: generan una solicitud que secretaría revisa. Del otro lado, /admin/socios es una bandeja con altas, cambios de datos y cambios de familiares. Al aprobar un alta, el modal pregunta si es un socio nuevo o uno que ya existía, porque eso define su deuda inicial. Y en /admin/usuarios el superadmin gestiona al personal con una matriz de permisos por rol.'",
+  "handover": "Pase a Elenio: Entramos al módulo de Alquileres. Elenio explicará la disponibilidad y el Event Scheduler."
 };
 export default slide;

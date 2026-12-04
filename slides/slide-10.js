@@ -1,21 +1,38 @@
 const slide = {
   "id": 10,
-  "type": "split-visual",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Modelado Funcional",
-  "title": "Modelado de Casos de Uso",
-  "subtitle": "Diagramas UML formales para portal de autogestión y backoffice",
-  "animation": {
-    "id": "uc-tour",
-    "description": "Recorrido animado por los diagramas de casos de uso (portal y backoffice) reconstruidos en SVG: 11 pasos que arman el diagrama mientras se explica."
-  }
+  "blockTag": "Bloque 2 · Calidad & DevOps",
+  "title": "Control de Versiones y Pipeline de CI",
+  "subtitle": "Flujo GitFlow protegido y validación automatizada con GitHub Actions",
+  "cards": [
+    {
+      "accent": "accent-green",
+      "heading": "GitFlow",
+      "list": [
+        "Rama main protegida",
+        "Pull Requests obligatorios",
+        "Revisión cruzada de código"
+      ]
+    },
+    {
+      "accent": "accent-gold",
+      "heading": "CI/CD",
+      "list": [
+        "Pipeline en GitHub Actions",
+        "Playwright ante cada PR",
+        "Merge bloqueado si falla un test"
+      ]
+    }
+  ],
+  "code": "# Trigger CI en GitHub Actions\non: [pull_request, push] -> npx playwright test"
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Especificamos 31 casos de uso en dos diagramas UML: el portal de autogestión pública y del socio con 14 casos de uso, y el backoffice administrativo con 17 casos de uso. Definimos relaciones de inclusión obligatoria para la pasarela de pagos y de extensión para el cálculo de devolución de señas.'",
-  "handover": "Sigo yo: antes de entrar en los módulos, muestro cómo está armado el frontend."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'Implementamos GitFlow con la rama main protegida. Todo cambio requirió Pull Request con revisión cruzada. En GitHub Actions configuramos un pipeline de CI que corre las pruebas E2E de Playwright ante cada PR. Si un test falla, el merge queda bloqueado para asegurar que no haya regresiones en producción.'",
+  "handover": "Pase a Matías: Matías mostrará de dónde sale la identidad visual del sistema."
 };
 export default slide;

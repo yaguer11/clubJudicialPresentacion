@@ -1,37 +1,37 @@
 const slide = {
   "id": 30,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 7 — NOTICIAS Y PRENSA",
-  "blockTag": "Bloque 7 · Prensa & Noticias",
-  "title": "Frontend: Portada y Portal de Noticias",
-  "subtitle": "La cara pública del club y el editor de prensa",
-  "routes": [
-    "/home",
-    "/noticias/:id",
-    "/admin/noticias"
-  ],
-  "images": [
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
+  "block": "BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE",
+  "blockTag": "Bloque 8 · DevOps & Calidad",
+  "title": "CI y Aislamiento de Datos de Prueba",
+  "subtitle": "Idempotencia, artefactos y paralelismo",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_home.jpg",
-      "alt": "Portada del sitio"
+      "accent": "accent-green",
+      "heading": "Aislamiento de Datos",
+      "list": [
+        "Base replica",
+        "Sufijos aleatorios",
+        "Preparación de estados"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_noticia.jpg",
-      "alt": "Detalle de noticia"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_admin_noticias.jpg",
-      "alt": "Gestión de noticias"
+      "accent": "accent-gold",
+      "heading": "GitHub Actions",
+      "list": [
+        "merge bloqueado",
+        "grabaciones y capturas",
+        "depuración inmediata"
+      ]
     }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  ]
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'La portada es la cara pública del club: el hero, los cumpleaños del día, la bienvenida a los socios recién aprobados y las últimas noticias publicadas. La nota respeta la estructura periodística, con volanta, copete, galería y video. Y el editor del panel maneja los estados borrador, programado y publicado, con categorías e imágenes guardadas en Railway.'",
-  "handover": "Pase a Matías: Entramos al Bloque 8 de Testing y Despliegue. Yo iniciaré con la suite de Playwright."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'Utilizamos una base de datos de testing réplica y generamos sufijos aleatorios en los DNI y usuarios para evitar colisiones de clave única. En GitHub Actions, si un test falla, el runner guarda grabaciones en video y capturas de pantalla durante 7 días para facilitar la depuración inmediata.'",
+  "handover": "Pase a Elenio: Elenio explicará el despliegue en la nube."
 };
 export default slide;

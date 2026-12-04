@@ -686,7 +686,7 @@
     const ctl = document.createElement("button");
     ctl.className = "dm-autoctl";
     host.append(cur, ctl);
-    let run = 0, playing = false;
+    let run = 0, playing = false, userStop = false;
     const x = { x: 0, y: 0 };
 
     const setCtl = () => (ctl.innerHTML = playing ? "■ Detener demo" : "▶ Ver demo automática");
@@ -705,8 +705,9 @@
     };
     async function move(el, id) {
       if (!el) throw new Error("stop");
-      const h = host.getBoundingClientRect(), r = el.getBoundingClientRect();
-      const tx = r.left - h.left + Math.min(r.width / 2, 40), ty = r.top - h.top + r.height / 2;
+      // el deck agranda las diapositivas con zoom en pantallas grandes: pasar de px de pantalla a px propios
+      const h = host.getBoundingClientRect(), r = el.getBoundingClientRect(), k = h.width / host.offsetWidth || 1;
+      const tx = (r.left - h.left) / k + Math.min(r.width / k / 2, 40), ty = (r.top - h.top + r.height / 2) / k;
       const dist = Math.hypot(tx - x.x, ty - x.y);
       const ms = Math.max(350, Math.min(900, dist * 1.6));
       cur.style.transitionDuration = ms + "ms";
@@ -756,8 +757,7 @@
       playing = true;
       setCtl();
       reset();
-      const h = host.getBoundingClientRect();
-      x.x = h.width * 0.55; x.y = h.height * 0.9;
+      x.x = host.offsetWidth * 0.55; x.y = host.offsetHeight * 0.9;
       cur.style.transitionDuration = "0ms";
       cur.style.transform = `translate(${x.x}px, ${x.y}px)`;
       cur.classList.add("on");
@@ -771,9 +771,9 @@
       setCtl();
       if (clear) app.querySelectorAll(":focus").forEach((el) => el.blur());
     }
-    ctl.addEventListener("click", () => (playing ? stop() : start()));
+    ctl.addEventListener("click", () => { userStop = playing; playing ? stop() : start(); });
     // si la persona toca la demo, toma el control
-    app.addEventListener("pointerdown", (e) => { if (e.isTrusted && playing) stop(); }, true);
+    app.addEventListener("pointerdown", (e) => { if (e.isTrusted && playing) { userStop = true; stop(); } }, true);
 
     const slide = host.closest(".slide");
     let was = false;
@@ -781,8 +781,13 @@
       window.beOnSlideActive(slide, () => {
         if (was) return;
         was = true;
-        setTimeout(() => { if (was && visible()) start(); }, 1200);
+        userStop = false;
+        setTimeout(() => { if (was && visible() && !playing) start(); }, 1200);
       }, () => { was = false; stop(); });
+      // al entrar o salir de pantalla completa sigue (o arranca) sola, salvo que la hayan detenido a mano
+      document.addEventListener("fullscreenchange", () => {
+        if (slide.classList.contains("active") && !playing && !userStop && visible()) setTimeout(() => { if (!playing) start(); }, 600);
+      });
     }
   }
 
@@ -958,6 +963,176 @@
     });
   }
 
-  const DEMOS = { socios: demoSocios, permisos: demoPermisos, flujo: demoFlujo, perfil: demoPerfil, pendiente: demoPendiente };
+  /* ====================================================================
+     6 · /register — alta de socio en dos pasos (tipo + condiciones,
+     después el formulario y el grupo familiar). Datos ficticios.
+     ==================================================================== */
+  const TIPOS = [
+    { v: "COMUN", l: "Común", d: "Requiere legajo obligatorio." },
+    { v: "ADHERENTE", l: "Adherente", d: "No requiere legajo." },
+    { v: "VITALICIO", l: "Vitalicio", d: "Requiere legajo obligatorio." },
+    { v: "JUBILADO", l: "Jubilado", d: "Requiere legajo obligatorio." },
+  ];
+  const PARENT = ["CONYUGE", "HIJO", "HIJA", "PADRE", "MADRE"];
+  const CAMPOS = [
+    ["name", "Nombre"], ["surname", "Apellido"], ["cuil", "CUIL"], ["dni", "DNI"], ["legajo", "Legajo"],
+    ["nac", "Fecha de nacimiento"], ["tel", "Teléfono"], ["mail", "Mail"], ["pass", "Contraseña", "password"],
+    ["pass2", "Repetir Contraseña", "password"], ["dir", "Dirección"],
+  ];
+
+  function demoRegistro(host) {
+    const app = mount(host);
+    const init = () => ({ step: 1, tipo: "", menu: false, ok: false, v: {}, err: {}, fam: [], sending: false });
+    let st = init();
+    const formEl = () => app.querySelector(".dm-reg-form");
+
+    const pills = ["Registro online en pocos pasos", "Carga opcional de familiares", "Validación y aprobación por administración"];
+    const field = (k, l, type = "text", full = false, fi = null) => {
+      const val = fi === null ? st.v[k] : st.fam[fi][k];
+      const key = fi === null ? k : `f${fi}.${k}`;
+      return `<div class="dm-in ${full ? "full" : ""} ${st.err[key] ? "bad" : ""}"><label>${l}${["legajo"].includes(k) || fi !== null || k === "dir" ? "" : " *"}</label>
+        <div class="dm-field"><input type="${type}" data-f="${key}" value="${esc(val || "")}" autocomplete="off"></div>${st.err[key] ? `<small>${st.err[key]}</small>` : ""}</div>`;
+    };
+
+    function paso1() {
+      const t = TIPOS.find((x) => x.v === st.tipo);
+      const can = st.tipo && st.ok;
+      return `<h2 class="dm-reg-h">Primero, configurá tu alta</h2><p class="dm-reg-p">Elegí tu tipo de socio y aceptá las condiciones para continuar.</p>
+        <div class="dm-reg-box"><div class="dm-reg-bh"><span class="dm-chip">Tipo de socio</span><b>Seleccioná tu tipo de socio</b></div>
+          <p class="dm-reg-p">Elegí el tipo de socio para adaptar los campos del registro.</p>
+          <div class="dm-reg-sel ${st.menu ? "open" : ""}"><button class="dm-field" data-act="menu"><span class="${t ? "" : "ph"}">${t ? t.l : "Elegí una opción"}</span>${ic(st.menu ? "up" : "down")}</button>
+            ${st.menu ? `<div class="dm-reg-menu">${TIPOS.map((o) => `<button data-act="tipo" data-v="${o.v}" class="${o.v === st.tipo ? "on" : ""}"><b>${o.l}</b><small>${o.d}</small></button>`).join("")}</div>` : ""}</div>
+          ${t ? `<div class="dm-reg-hint">${ic("info")}${t.d}</div>` : ""}</div>
+        <label class="dm-reg-terms"><button class="dm-reg-chk ${st.ok ? "on" : ""}" data-act="ok">${st.ok ? ic("check") : ""}</button>
+          <span>Declaro que leí y acepto los <a>términos y condiciones</a>, normas del club, código de ética y condiciones de suspensión/pagos.</span></label>
+        <button class="dm-btn dark dm-reg-go" data-act="go" ${can ? "" : "disabled"}>Continuar</button>`;
+    }
+
+    function paso2() {
+      const t = TIPOS.find((x) => x.v === st.tipo);
+      const campos = CAMPOS.filter(([k]) => k !== "legajo" || st.tipo !== "ADHERENTE");
+      return `<div class="dm-reg-form">
+        <h2 class="dm-reg-h">Completá tu registro</h2><p class="dm-reg-p">Cargá tus datos personales y, si querés, los de tu grupo familiar.</p>
+        <div class="dm-reg-box"><div class="dm-reg-bh"><span class="dm-chip dark">Socio ${t.l}</span><b>Datos del socio</b></div>
+          <div class="dm-reg-grid">${campos.map(([k, l, ty]) => field(k, l, ty || "text", k === "dir")).join("")}</div></div>
+        <div class="dm-reg-box"><div class="dm-reg-bh"><span class="dm-chip">${st.fam.length} cargado${st.fam.length === 1 ? "" : "s"}</span><b>Grupo familiar</b>
+            <button class="dm-btn sm goldline" data-act="addfam">${ic("add")}Agregar familiar</button></div>
+          ${st.fam.length ? st.fam.map((f, i) => `<div class="dm-reg-fam"><div class="dm-reg-fh"><span class="dm-chip">Familiar ${i + 1}</span>${f.par ? `<span class="dm-chip ok">${f.par}</span>` : ""}${f.foto ? `<span class="dm-chip ok">${ic("okc")}DNI cargado</span>` : ""}</div>
+              <div class="dm-reg-grid three">${field("n", "Nombre", "text", false, i)}${field("a", "Apellido", "text", false, i)}${field("d", "DNI", "text", false, i)}</div>
+              <div class="dm-reg-par"><small>Parentesco</small>${PARENT.map((p) => `<button data-act="par" data-i="${i}" data-v="${p}" class="${f.par === p ? "on" : ""}">${p}</button>`).join("")}
+                <button class="dm-btn sm ${f.foto ? "" : "strong"} dm-reg-up" data-act="foto" data-i="${i}" ${f.subiendo ? "disabled" : ""}>${ic(f.foto ? "okc" : "upload")}${f.subiendo ? "Subiendo..." : f.foto ? "Cambiar foto DNI" : "Subir foto DNI"}</button></div></div>`).join("")
+            : `<p class="dm-reg-p" style="margin:0">Sin familiares cargados. Agregá familiares para asociarlos a tu solicitud.</p>`}</div>
+        <div class="dm-reg-foot"><button class="dm-btn" data-act="back">Volver</button><button class="dm-btn gold" data-act="send" ${st.sending ? "disabled" : ""}>${st.sending ? "Enviando..." : "Crear cuenta"}</button></div>
+      </div>`;
+    }
+
+    const paso3 = () => `<div class="dm-reg-done"><span>${ic("okc")}</span><h2 class="dm-reg-h">Registro recibido</h2>
+      <p class="dm-reg-p">Te enviaremos un correo a <b>${esc(st.v.mail || "tu mail")}</b> cuando tu solicitud sea aprobada o rechazada. Revisá también la carpeta de spam.</p>
+      <div class="dm-pend"><b>${ic("hour")}Pendiente de aprobación por secretaría</b><div>Socio ${TIPOS.find((x) => x.v === st.tipo).l}${st.fam.length ? ` · ${st.fam.length} familiar${st.fam.length > 1 ? "es" : ""} con DNI` : ""}</div></div></div>`;
+
+    function render() {
+      const top = formEl()?.scrollTop || 0;
+      still(app, `${st.step}`);
+      app.innerHTML = `<div class="dm-top dm-reg-top"><div class="dm-brand"><img src="${LOGO}" alt=""><div><b>Club Judicial</b><small>Villa Mercedes</small></div></div></div>
+        <div class="dm-reg-page"><div class="dm-reg-card">
+          <div class="dm-reg-left"><small>REGISTRO PREMIUM</small><h1>Sumate al Club</h1><p>Acceso a eventos exclusivos, reservas prioritarias y beneficios familiares.</p><hr>
+            ${pills.map((t, i) => `<div class="dm-reg-pill ${i + 1 === st.step ? "on" : i + 1 < st.step ? "done" : ""}">${i + 1 < st.step ? ic("check") : `<i>${i + 1}</i>`}${t}</div>`).join("")}</div>
+          <div class="dm-reg-right">${st.step === 1 ? paso1() : st.step === 2 ? paso2() : paso3()}</div>
+        </div></div>${stamp}`;
+      const f = formEl();
+      if (f) f.scrollTop = top;
+    }
+
+    function validar() {
+      const e = {};
+      CAMPOS.forEach(([k, l]) => {
+        if (k === "dir" || (k === "legajo" && st.tipo === "ADHERENTE")) return;
+        if (!String(st.v[k] || "").trim()) e[k] = k === "legajo" ? "El legajo es obligatorio para este tipo de socio." : "Campo obligatorio";
+      });
+      if (st.v.pass && st.v.pass2 && st.v.pass !== st.v.pass2) e.pass2 = "Las contraseñas no coinciden";
+      return e;
+    }
+
+    app.addEventListener("input", (e) => {
+      const k = e.target.dataset.f;
+      if (!k) return;
+      if (k.startsWith("f")) { const [i, c] = k.slice(1).split("."); st.fam[i][c] = e.target.value; }
+      else st.v[k] = e.target.value;
+      if (st.err[k]) { delete st.err[k]; e.target.closest(".dm-in").classList.remove("bad"); e.target.closest(".dm-in").querySelector("small")?.remove(); }
+    });
+    app.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-act]");
+      if (!t) { if (st.menu) { st.menu = false; render(); } return; }
+      const act = t.dataset.act, v = t.dataset.v, i = Number(t.dataset.i);
+      if (act === "menu") { st.menu = !st.menu; return render(); }
+      if (act === "tipo") { st.tipo = v; st.menu = false; return render(); }
+      if (act === "ok") { st.ok = !st.ok; return render(); }
+      if (act === "go") { st.step = 2; return render(); }
+      if (act === "back") { st.step = 1; st.err = {}; return render(); }
+      if (act === "addfam") {
+        st.fam.push({ n: "", a: "", d: "", par: "", foto: false });
+        render();
+        const f = formEl(); f.scrollTo({ top: f.scrollHeight, behavior: "smooth" });
+        return;
+      }
+      if (act === "par") { st.fam[i].par = v; return render(); }
+      if (act === "foto") {
+        st.fam[i].subiendo = true; render();
+        setTimeout(() => { if (!st.fam[i]) return; st.fam[i].subiendo = false; st.fam[i].foto = true; render(); }, 900);
+        return;
+      }
+      if (act === "send") {
+        st.err = validar();
+        if (Object.keys(st.err).length) { render(); return toast(app, "Corregí los errores marcados en el formulario.", "err"); }
+        if (st.fam.some((f) => !f.foto)) return toast(app, "Para cargar familiares, tenés que adjuntar la foto del DNI de cada familiar.", "err");
+        st.sending = true; render();
+        setTimeout(() => { st.sending = false; st.step = 3; render(); }, 1300);
+      }
+    });
+    render();
+
+    autoplay(host, app, {
+      reset() { st = init(); render(); },
+      async script(ui) {
+        // lleva el campo al centro del formulario antes de escribir o hacer clic
+        const see = async (sel) => {
+          const f = formEl(), el = app.querySelector(sel);
+          if (!f || !el) return;
+          const y = el.getBoundingClientRect().top - f.getBoundingClientRect().top;
+          const s = (parseFloat(getComputedStyle(app).getPropertyValue("--s")) || 1) * (host.getBoundingClientRect().width / host.offsetWidth || 1);
+          f.scrollTo({ top: f.scrollTop + (y / s) - f.clientHeight / 2.6, behavior: "smooth" });
+          await ui.wait(450);
+        };
+        const fill = async (k, text) => { await see(`[data-f="${k}"]`); await ui.type(`[data-f="${k}"]`, text); await ui.wait(160); };
+        await ui.wait(700);
+        await ui.click("[data-act=menu]");
+        await ui.wait(700);
+        await ui.click("[data-act=tipo][data-v=COMUN]");
+        await ui.wait(800);
+        await ui.click("[data-act=ok]");
+        await ui.wait(600);
+        await ui.click("[data-act=go]");
+        await ui.wait(900);
+        for (const [k, t] of [["name", "Lucía"], ["surname", "Fernández"], ["cuil", "27-38123456-4"], ["dni", "38123456"], ["legajo", "4521"],
+          ["nac", "14/03/1994"], ["tel", "2657 41-2233"], ["mail", "lucia.demo@mail.com"], ["pass", "Demo2026!"], ["pass2", "Demo2026!"], ["dir", "Av. Mitre 1234"]]) await fill(k, t);
+        await see("[data-act=addfam]");
+        await ui.click("[data-act=addfam]");
+        await ui.wait(800);
+        await fill("f0.n", "Tomás");
+        await fill("f0.a", "Fernández");
+        await fill("f0.d", "52123456");
+        await see("[data-act=par][data-v=HIJO]");
+        await ui.click("[data-act=par][data-v=HIJO]");
+        await ui.wait(500);
+        await ui.click("[data-act=foto]");
+        await ui.wait(1500);
+        await see("[data-act=send]");
+        await ui.click("[data-act=send]");
+        await ui.wait(2600);
+      },
+    });
+  }
+
+  const DEMOS = { socios: demoSocios, permisos: demoPermisos, flujo: demoFlujo, perfil: demoPerfil, pendiente: demoPendiente, registro: demoRegistro };
   document.querySelectorAll(".fe-demo[data-demo]").forEach((el) => DEMOS[el.dataset.demo] && DEMOS[el.dataset.demo](el));
 })();

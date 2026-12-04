@@ -2324,3 +2324,372 @@
   width: 17px;
   height: 17px;
 }
+
+/* ====================================================================
+   /register — alta de socio en dos pasos
+   ==================================================================== */
+.dm-reg-top {
+  justify-content: center;
+}
+.dm-reg-page {
+  position: absolute;
+  inset: 68px 0 0;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+  background: radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12), transparent 45%), var(--bg);
+}
+.dm-reg-card {
+  width: 1160px;
+  height: 672px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(31, 38, 31, 0.16);
+}
+.dm-reg-left {
+  padding: 40px 32px;
+  background: linear-gradient(160deg, #2e3b2e, var(--gr) 60%, #141a14);
+  color: #fff;
+}
+.dm-reg-left small {
+  color: var(--gl);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.dm-reg-left h1 {
+  margin: 10px 0 12px;
+  color: #fff;
+  font-size: 34px;
+  line-height: 1.1;
+}
+.dm-reg-left p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dm-reg-left hr {
+  margin: 28px 0 22px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.dm-reg-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.dm-reg-pill i,
+.dm-reg-pill .dm-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dm-reg-pill.on {
+  border-color: var(--g);
+  background: rgba(212, 175, 55, 0.12);
+  color: #fff;
+}
+.dm-reg-pill.on i {
+  background: var(--g);
+  color: var(--gr);
+}
+.dm-reg-pill.done {
+  color: rgba(255, 255, 255, 0.85);
+}
+.dm-reg-pill.done .dm-ic {
+  padding: 5px;
+  background: #2e7d32;
+  fill: #fff;
+}
+.dm-reg-right {
+  position: relative;
+  min-height: 0;
+  padding: 36px 44px;
+  overflow: auto;
+}
+.dm-reg-right:has(.dm-reg-form) {
+  padding: 0;
+}
+.dm-reg-form {
+  position: relative;
+  height: 100%;
+  padding: 30px 40px 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.dm-reg-h {
+  margin: 0 0 6px;
+  color: var(--gr);
+  font-size: 26px;
+}
+.dm-reg-p {
+  margin: 0 0 18px;
+  color: var(--t2);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.dm-reg-box {
+  margin-bottom: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: #fcfbf8;
+}
+.dm-reg-bh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.dm-reg-bh b {
+  color: var(--gr);
+  font-size: 16px;
+}
+.dm-reg-bh .dm-btn {
+  margin-left: auto;
+}
+.dm-reg-sel {
+  position: relative;
+}
+.dm-reg-sel > .dm-field {
+  width: 100%;
+  justify-content: space-between;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  color: var(--gr);
+}
+.dm-reg-sel .ph {
+  color: #8a918a;
+}
+.dm-reg-sel.open > .dm-field {
+  border-color: var(--g);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+.dm-reg-menu {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 54px;
+  padding: 6px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+  animation: dmPop 0.18s ease;
+}
+.dm-reg-menu button {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.dm-reg-menu button:hover,
+.dm-reg-menu button.on {
+  background: rgba(212, 175, 55, 0.14);
+}
+.dm-reg-menu b {
+  min-width: 96px;
+  color: var(--gr);
+  font-size: 15px;
+}
+.dm-reg-menu small {
+  color: var(--t2);
+  font-size: 13px;
+}
+.dm-reg-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #1565c0;
+  font-size: 13.5px;
+  fill: currentColor;
+}
+.dm-reg-terms {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 4px 0 22px;
+  color: var(--gr);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.dm-reg-terms a {
+  color: var(--gd);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.dm-reg-chk {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 2px;
+  border: 2px solid #8a918a;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+}
+.dm-reg-chk.on {
+  border-color: var(--g);
+  background: var(--g);
+  fill: var(--gr);
+}
+/* Continuar: oscuro cuando se puede, gris legible cuando no (en la app quedaba invisible) */
+.dm-btn.dm-reg-go {
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+.dm-btn.dm-reg-go[disabled] {
+  background: #e4e3df;
+  border-color: #d6d5d0;
+  color: #5f665f;
+}
+.dm-reg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+  padding-top: 10px;
+}
+.dm-reg-grid.three {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.dm-reg-grid .full {
+  grid-column: 1 / -1;
+}
+.dm-reg-box .dm-in label {
+  background: linear-gradient(#fcfbf8 50%, #fff 50%);
+}
+.dm-in.bad .dm-field {
+  border-color: #d32f2f;
+}
+.dm-in.bad label,
+.dm-in small {
+  color: #d32f2f;
+}
+.dm-in small {
+  display: block;
+  margin: 4px 2px 0;
+  font-size: 11.5px;
+}
+.dm-reg-fam {
+  margin-top: 6px;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: #fff;
+  animation: dmPop 0.3s ease;
+}
+.dm-reg-fh {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.dm-reg-fh .dm-ic {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.dm-reg-fam .dm-in label {
+  background: #fff;
+}
+.dm-reg-par {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.dm-reg-par small {
+  margin-right: 4px;
+  color: var(--t2);
+  font-size: 13px;
+}
+.dm-reg-par > button:not(.dm-btn) {
+  padding: 6px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--gr);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+}
+.dm-reg-par > button.on {
+  border-color: var(--g);
+  background: rgba(212, 175, 55, 0.16);
+  font-weight: 700;
+}
+.dm-reg-up {
+  margin-left: auto;
+}
+.dm-reg-foot {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  margin: 4px -40px 0;
+  padding: 14px 40px;
+  border-top: 1px solid var(--bd);
+  background: rgba(255, 255, 255, 0.96);
+}
+.dm-reg-foot .dm-btn {
+  height: 44px;
+  min-width: 150px;
+}
+.dm-reg-done {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: dmPop 0.35s ease;
+}
+.dm-reg-done > span {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba(46, 125, 50, 0.12);
+  fill: #2e7d32;
+}
+.dm-reg-done > span .dm-ic {
+  width: 40px;
+  height: 40px;
+}
+.dm-reg-done .dm-reg-p {
+  max-width: 520px;
+}

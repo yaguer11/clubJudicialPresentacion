@@ -16,7 +16,7 @@ const slide = {
     {
       "accent": "accent-gold",
       "heading": "2. Sprints Modulares",
-      "text": "Desarrollo por dominio (Auth ➔ Socios ➔ Espacios ➔ Pagos ➔ Noticias) para validar módulos de punta a punta."
+      "text": "Desarrollo por módulo y requerimientos adicionales específicos (Auth ➔ Socios ➔ Espacios ➔ Pagos ➔ Noticias) para validar módulos de punta a punta."
     },
     {
       "accent": "accent-blue",
@@ -39,6 +39,6 @@ const slide = {
 export const notes = {
   "speaker": "Elenio García [Base de Datos]",
   "content": "<strong>Qué decir:</strong> 'Adoptamos una metodología iterativa e incremental. Desarrollamos por módulos funcionales: primero Autenticación, luego Socios, Alquileres, Pagos y finalmente Noticias. Gestionamos más de 190 tareas en un tablero Kanban en Notion para coordinar el trabajo del equipo: cada tarjeta tiene un responsable y un estado; por ejemplo, yo modelé las tablas de socios y grupo familiar, Germán el webhook de Mercado Pago y Matías la vista de alquileres en móvil. Lo fundamental fue el ciclo de feedback continuo: el profesor tutor nos enviaba observaciones y correcciones por WhatsApp, y manteníamos reuniones periódicas con Fernando Rigoni. Seguíamos un ciclo claro: ellos nos solicitaban o definían los requerimientos de un módulo, lo implementábamos, ellos lo revisaban, y nosotros corregíamos o incorporábamos las nuevas necesidades que iban surgiendo sobre la marcha.'",
-  "handover": "Pase a Germán: Germán explicará el control de versiones y la integración continua."
+  "handover": "Pase a Matías: Matías presentará la arquitectura general del sistema."
 };
 export default slide;

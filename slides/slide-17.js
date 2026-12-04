@@ -1,39 +1,34 @@
 const slide = {
   "id": 17,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 3 — AUTENTICACIÓN Y REGISTRO",
-  "blockTag": "Bloque 3 · Autenticación",
-  "title": "Frontend: Acceso, Registro y Sesiones",
-  "subtitle": "Ingresos separados para socios y personal",
-  "routes": [
-    "/login",
-    "/register",
-    "/admin/login",
-    "/validar-email/:token",
-    "/reset-password"
-  ],
-  "images": [
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
+  "block": "BLOQUE 4 — GESTIÓN DE SOCIOS",
+  "blockTag": "Bloque 4 · Padrón Social",
+  "title": "Backend: API de Gestión de Socios",
+  "subtitle": "Reglas de negocio, aprobación, notificaciones y validación",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_login.jpg",
-      "alt": "Pantalla de inicio de sesión de socios"
+      "accent": "accent-green",
+      "heading": "Reglas de Negocio",
+      "list": [
+        "Estado pendiente",
+        "Aprobación o rechazo",
+        "Solicitud de cambio",
+        "Email con Resend"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_register.jpg",
-      "alt": "Registro de socios"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_admin_login.jpg",
-      "alt": "Ingreso del personal"
+      "accent": "accent-gold",
+      "heading": "Endpoints",
+      "code": "<span class=\"method m-get\">GET</span> /api/socios<br><span class=\"method m-patch\">PATCH</span> /api/socios/:id/aprobar<br><span class=\"method m-post\">POST</span> /api/socios/solicitud-cambio"
     }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  ]
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría.'",
-  "handover": "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'En la API de socios, el registro inicial nace en estado Pendiente. El administrador revisa la documentación y aprueba o rechaza, momento en que el sistema despacha un email automático vía Resend. Ningún socio puede modificar su DNI directamente: debe generar una solicitud auditable.'",
+  "handover": "Pase a Matías: Matías mostrará el perfil del socio y el panel de socios."
 };
 export default slide;

@@ -1,74 +1,32 @@
 const slide = {
   "id": 33,
-  "type": "grid-3",
-  "speaker": "elenio",
-  "speakerLabel": "EG · Base de Datos",
-  "block": "BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE",
-  "blockTag": "Bloque 8 · Infraestructura",
-  "title": "Despliegue y Arquitectura Cloud",
-  "subtitle": "¿Dónde está publicado el sistema y qué pasa cuando alguien lo usa?",
-  "cards": [
+  "type": "frontend-custom",
+  "speaker": "equipo",
+  "speakerLabel": "MG · Frontend",
+  "block": "BLOQUE 9 — CONCLUSIONES",
+  "blockTag": "Bloque 9 · Balance de Rol",
+  "title": "Conclusiones",
+  "subtitle": "Lo que nos llevamos de cada capa del sistema",
+  "images": [
     {
-      "accent": "accent-gold",
-      "heading": "1. Pantalla Web (Frontend)",
-      "badge": "Lo que ve el socio",
-      "icon": "assets_presentacion/logo_react.svg",
-      "items": [
-        "Acceso desde cualquier lugar: La web se abre desde celulares, tablets o computadoras sin instalar nada.",
-        "Carga instantánea: La página está optimizada para que cargue en menos de un segundo.",
-        "Conexión segura: Funciona con https:// y candado verde para proteger los datos de los socios."
-      ],
-      "tech": [
-        { "name": "React", "icon": "assets_presentacion/logo_react.svg" },
-        { "name": "Web Pública", "chip": "gold" }
-      ]
+      "src": "assets_presentacion/frontend/fe_m_home.jpg",
+      "alt": "Portada en celular"
     },
     {
-      "accent": "accent-green",
-      "heading": "2. Servidor en la Nube (API)",
-      "badge": "El cerebro del sistema",
-      "icon": "assets_presentacion/logo_nodejs.svg",
-      "items": [
-        "Activo las 24 horas: Si ocurre algún error en el servidor, se reinicia solo automáticamente.",
-        "Seguridad de contraseñas: Las claves de MercadoPago y del sistema no están en el código, están protegidas en la nube.",
-        "Conexión con servicios: Procesa pagos online, guarda fotos en Railway y envía emails a los socios."
-      ],
-      "tech": [
-        { "name": "Node.js", "icon": "assets_presentacion/logo_nodejs.svg" },
-        { "name": "Siempre Activo", "chip": "green" }
-      ]
+      "src": "assets_presentacion/frontend/fe_m_mis_alquileres.png",
+      "alt": "Mis reservas en celular"
     },
     {
-      "accent": "accent-blue",
-      "heading": "3. Base de Datos Protegida",
-      "badge": "Donde se guarda todo",
-      "icon": "assets_presentacion/logo_mysql.svg",
-      "items": [
-        "Red privada e invisible: Nadie puede entrar a la base de datos desde internet; solo nuestro servidor tiene acceso.",
-        "Respuesta inmediata: Como el servidor y la base de datos están juntos en Railway, las consultas tardan menos de 2 milisegundos.",
-        "Limpieza de turnos: Si alguien reserva una cancha y no la paga, el sistema la libera solo a los 15 minutos."
-      ],
-      "tech": [
-        { "name": "MySQL", "icon": "assets_presentacion/logo_mysql.svg" },
-        { "name": "Red Privada", "chip": "blue" }
-      ]
+      "src": "assets_presentacion/frontend/fe_m_admin_alquileres.png",
+      "alt": "Gestión de alquileres en celular"
     }
   ],
-  "banner": {
-    "icon": "assets_presentacion/logo_railway.svg",
-    "title": "En resumen: ¿Dónde y cómo está publicado el sistema?",
-    "subtitle": "Está todo alojado en Railway, una plataforma cloud que mantiene el sistema online las 24 hs de forma segura y automática.",
-    "tags": [
-      "🔒 Seguro (HTTPS)",
-      "⚡ Rápido (< 2 ms)",
-      "🛡️ Base de datos oculta"
-    ]
-  }
+  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
-  "speaker": "Elenio García [Base de Datos]",
-  "content": "<strong>Qué decir:</strong> 'Todo el sistema está publicado en Railway. Cuando un socio entra desde el celular, la conexión viaja por HTTPS. Railway sirve la pantalla web hecha en React, y desde ahí el navegador le pide datos a la API en Node.js con Express. La API verifica el token, aplica las reglas y se conecta a MySQL por la red interna del proyecto. Las claves, como el token de MercadoPago o los datos de la base, son variables de entorno de Railway y no están en el código. Desde la API se cobra con MercadoPago, se guardan fotos en Railway y se mandan mails con Resend. Además, el sistema trabaja solo: un job cada minuto cancela las señas vencidas y un evento de MySQL arma cada día el resumen de pagos.'",
-  "handover": "Sigo yo: muestro cómo queda registrada la actividad del sistema en la auditoría."
+  "speaker": "Equipo Completo (Los Tres)",
+  "content": "<strong>Qué decir (cada uno su parte, en el orden de las capas):</strong> <br><b>Elenio:</b> 'Llegamos a 40 tablas con 55 claves foráneas. Cada tabla salió de una necesidad real del club; normalizamos para no duplicar datos y desnormalizamos solo donde hacía falta velocidad, como en Deuda_Socio. Y el modelo creció con el sistema en uso: 9 migraciones SQL, primero en test y después en producción, sin perder datos.' <br><b>Germán:</b> 'Logramos una API RESTful modular en Node/Express, con autenticación stateless de doble token JWT y control de roles. Destaco el rollback de las planillas, que protege la contabilidad del club, y las reservas con transacciones atómicas.' <br><b>Matías:</b> 'Diseñar antes de maquetar nos ahorró rehacer pantallas y dejar las reglas por escrito hizo que todo se vea uniforme. Sumamos 108 pruebas con Playwright que GitHub Actions corre en cada Pull Request, y revisamos todo en celular desde 375 píxeles.'",
+  "handover": "Sigue el equipo: cerramos con el impacto institucional y las líneas a futuro."
 };
 export default slide;

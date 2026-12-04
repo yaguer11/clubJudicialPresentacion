@@ -1,37 +1,37 @@
 const slide = {
   "id": 24,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
-  "blockTag": "Bloque 5 · Deportes & Alquileres",
-  "title": "Frontend: Mis Reservas y Panel de Alquileres",
-  "subtitle": "Seguimiento del socio y gestión diaria",
-  "routes": [
-    "/mis-alquileres",
-    "/admin/alquileres",
-    "/admin/espacios"
-  ],
-  "images": [
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
+  "block": "BLOQUE 6 — PAGOS Y CUOTAS",
+  "blockTag": "Bloque 6 · Finanzas & Cuotas",
+  "title": "Backend: MercadoPago y Planillas con Rollback",
+  "subtitle": "Checkout Pro, webhooks y procesamiento XLSX",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_admin_alquileres.jpg",
-      "alt": "Gestión de alquileres"
+      "accent": "accent-green",
+      "heading": "MercadoPago Checkout Pro",
+      "list": [
+        "Preferencias seguras",
+        "Webhooks IPN",
+        "Actualización asíncrona"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_mis_alquileres.png",
-      "alt": "Mis reservas del socio"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_admin_espacios.jpg",
-      "alt": "Gestión de espacios y accesorios"
+      "accent": "accent-gold",
+      "heading": "Planillas y Rollback",
+      "list": [
+        "Procesamiento xlsx",
+        "Retenciones judiciales",
+        "Rollback transaccional"
+      ]
     }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  ]
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Una vez hecha la reserva, el socio la sigue en Mis reservas: ve una cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y puede cancelar o cambiar la fecha con más de 10 días de anticipación. Del lado del panel, alquileres se filtra por estado y fecha, alterna entre tabla y tarjetas, exporta a Excel y permite cargar reservas manuales o cancelar con devolución de seña. Y en espacios se configuran precios por día, horarios, imágenes y accesorios con stock.'",
-  "handover": "Pase a Elenio: Pasamos al Módulo de Pagos y Cuotas. Elenio explicará la estructura de cuotas y cajas."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'Integramos MercadoPago Checkout Pro en dos circuitos: cuotas, en /api/pagos, y alquileres, en /api/pagos-alquileres. La API crea la preferencia y registra el pago en estado PENDIENTE. Cuando MercadoPago notifica por webhook, validamos el paymentId contra su API y, en una transacción atómica, descontamos cuotas en Deuda_Socio, registramos el Pago y el ingreso en Caja_Movimiento; una notificación repetida se ignora. Para las retenciones de haberes procesamos el Excel con la librería xlsx cruzando por CUIL, solo para socios de tipo COMÚN, y desarrollamos un Rollback transaccional que revierte una planilla errónea restaurando las deudas previas.'",
+  "handover": "Pase a Matías: Matías mostrará cómo el socio paga sus cuotas desde el portal."
 };
 export default slide;

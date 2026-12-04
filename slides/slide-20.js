@@ -3,28 +3,28 @@ const slide = {
   "type": "frontend-custom",
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 4 — GESTIÓN DE SOCIOS",
-  "blockTag": "Bloque 4 · Padrón Social",
-  "title": "Frontend: Perfil del Socio y Panel de Socios",
-  "subtitle": "El socio pide cambios; secretaría los aprueba",
+  "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
+  "blockTag": "Bloque 5 · Deportes & Alquileres",
+  "title": "Frontend: Catálogo y Reserva de Espacios",
+  "subtitle": "Socios e invitados reservan y pagan online",
   "routes": [
-    "/perfil",
-    "/admin",
-    "/admin/socios",
-    "/admin/usuarios"
+    "/espacios",
+    "/espacios/:id/reservar",
+    "/alquiler-guest/:token",
+    "/pagos-alquileres/…"
   ],
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_admin_socios.jpg",
-      "alt": "Gestión de socios con solicitudes pendientes"
+      "src": "assets_presentacion/frontend/fe_reservar.jpg",
+      "alt": "Wizard de reserva con turnos"
     },
     {
-      "src": "assets_presentacion/frontend/fe_perfil.png",
-      "alt": "Perfil del socio"
+      "src": "assets_presentacion/frontend/fe_espacios.jpg",
+      "alt": "Catálogo de espacios"
     },
     {
-      "src": "assets_presentacion/frontend/fe_admin_usuarios.jpg",
-      "alt": "Matriz de permisos del personal"
+      "src": "assets_presentacion/frontend/fe_pago_alq_pending.png",
+      "alt": "Retorno de pago pendiente de alquiler"
     }
   ],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
@@ -32,7 +32,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'En /perfil el socio ve sus datos organizados en secciones. Lo importante es que los cambios no se guardan directo: generan una solicitud que secretaría revisa. Del otro lado, /admin/socios es una bandeja con altas, cambios de datos y cambios de familiares. Al aprobar un alta, el modal pregunta si es un socio nuevo o uno que ya existía, porque eso define su deuda inicial. Y en /admin/usuarios el superadmin gestiona al personal con una matriz de permisos por rol.'",
-  "handover": "Pase a Elenio: Entramos al módulo de Alquileres. Elenio explicará la disponibilidad y el Event Scheduler."
+  "content": "<strong>Qué decir:</strong> 'Desde el catálogo cualquiera puede reservar. La reserva es un wizard cuyos pasos se arman según el caso: si el espacio no tiene accesorios no aparece Adicionales, y Tus Datos solo aparece para invitados o cuando hace falta un CBU para devolver el seguro. El calendario deshabilita los días sin turnos y las fechas completas, y el total se calcula con la tarifa de socio o de invitado. Un invitado sin cuenta sigue su alquiler con un link con token y paga por MercadoPago; por eso esas páginas de retorno son públicas. Al final de la demo se ve Mis alquileres: la cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y la opción de cancelar o cambiar la fecha con más de 10 días de anticipación.'",
+  "handover": "Pase a Germán: Germán explicará qué hace la API detrás de esa reserva: concurrencia, vencimiento de la seña y tokens de invitado."
 };
 export default slide;

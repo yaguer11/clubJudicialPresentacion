@@ -1,37 +1,35 @@
 const slide = {
   "id": 32,
   "type": "split",
-  "speaker": "german",
-  "speakerLabel": "GM · Backend",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
   "block": "BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE",
-  "blockTag": "Bloque 8 · DevOps & Calidad",
-  "title": "CI y Aislamiento de Datos de Prueba",
-  "subtitle": "Idempotencia, artefactos y paralelismo",
+  "blockTag": "Bloque 8 · Trazabilidad",
+  "title": "Auditoría y Registro de Actividad",
+  "subtitle": "Quién hizo qué y cuándo, siempre a la vista de la administración",
   "cards": [
     {
-      "accent": "accent-green",
-      "heading": "Aislamiento de Datos",
+      "accent": "accent-gold",
+      "heading": "Qué queda registrado",
       "list": [
-        "Base replica",
-        "Sufijos aleatorios",
-        "Preparación de estados"
+        "Quién hizo la acción y cuándo",
+        "Qué se modificó: reservas, datos de socios, pagos y planillas"
       ]
     },
     {
-      "accent": "accent-gold",
-      "heading": "GitHub Actions",
+      "accent": "accent-green",
+      "heading": "Para qué sirve",
       "list": [
-        "merge bloqueado",
-        "grabaciones y capturas",
-        "depuración inmediata"
+        "Rastrear cualquier cambio ante un reclamo o un error",
+        "Se consulta desde el panel de administración"
       ]
     }
   ]
 };
 
 export const notes = {
-  "speaker": "Germán Muñoz [Backend]",
-  "content": "<strong>Qué decir:</strong> 'Utilizamos una base de datos de testing réplica y generamos sufijos aleatorios en los DNI y usuarios para evitar colisiones de clave única. En GitHub Actions, si un test falla, el runner guarda grabaciones en video y capturas de pantalla durante 7 días para facilitar la depuración inmediata.'",
-  "handover": "Pase a Elenio: Elenio explicará el despliegue en la nube."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Además de guardar los datos, el sistema deja registro de la actividad: quién hizo cada acción y cuándo, sobre reservas, datos de socios, pagos y planillas. Esta pantalla del panel de administración nos permite rastrear cualquier cambio ante un reclamo o un error.'",
+  "handover": "Pase a Equipo: Pasamos a las conclusiones; cada uno comparte el balance de su capa."
 };
 export default slide;

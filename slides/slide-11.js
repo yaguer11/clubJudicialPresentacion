@@ -4,40 +4,21 @@ const slide = {
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Arquitectura Frontend",
-  "title": "Frontend: SPA y Mapa de Rutas",
-  "subtitle": "35 rutas en React Router 7, protegidas por dos guards",
-  "routes": [
-    "/home",
-    "/espacios",
-    "/espacios/:id/reservar",
-    "/alquiler-guest/:token",
-    "/noticias/:id",
-    "/pagos-alquileres/…",
-    "/unauthorized",
-    "/login",
-    "/register",
-    "/admin/login",
-    "/validar-email/:token",
-    "/reset-password",
-    "/perfil",
-    "/mis-alquileres",
-    "/pagos-cuotas",
-    "/pagos/…",
-    "/admin",
-    "/admin/socios",
-    "/admin/usuarios",
-    "/admin/alquileres",
-    "/admin/espacios/…",
-    "/admin/noticias"
+  "blockTag": "Bloque 2 · Identidad Visual",
+  "title": "Paleta Institucional a partir del Logo",
+  "subtitle": "Los colores del escudo, llevados a tokens con contraste accesible para pantalla",
+  "images": [
+    {
+      "src": "assets_presentacion/logo.svg",
+      "alt": "Logo del Club Judicial"
+    }
   ],
-  "images": [],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Antes de entrar en los módulos, les muestro cómo está armado el frontend. Es una SPA en React 19 con Vite y React Router 7: 35 rutas en cinco zonas según quién entra: públicas, acceso, socio, backoffice y caja chica. Abajo está lo que pasa cuando alguien entra a una ruta protegida: primero se valida la sesión; si es socio y debe más de 6 meses, lo mando a pagar; si es su primer ingreso, a completar el perfil; y si es personal, se comparan los roles del JWT con los que pide la ruta, y si no alcanzan va a /unauthorized. A la derecha, la sesión sin cortes: si la API responde 401, apiFetch pide un token nuevo, deja en cola las demás peticiones y las reintenta; si el refresh falla, cierra la sesión.'",
-  "handover": "Sigo yo: cómo definimos el diseño visual del sistema."
+  "content": "<strong>Qué decir:</strong> 'Antes de los módulos, cómo definimos la identidad visual. La paleta sale del escudo del club: el dorado del sol es el color primario, el de la acción principal de cada pantalla; y como blanco sobre dorado da 2,1 a 1, el texto de los botones va en verde, que da 7,4 a 1. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: títulos, header y texto, con 15,5 a 1 sobre blanco. El fondo del escudo lo bajé un tono para que las tarjetas blancas se despeguen. Brillo, rayos y anillo quedan afuera porque son detalles de la ilustración, y verde, naranja, rojo y azul se reservan para estados. Todo esto vive como tokens en src/config/colors.js: en las pantallas no se escriben colores sueltos, así que si mañana cambia el dorado, se cambia en un solo lugar.'",
+  "handover": "Sigo yo: las reglas que fijamos para aplicar este sistema."
 };
 export default slide;
