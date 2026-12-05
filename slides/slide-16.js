@@ -5,7 +5,7 @@ const slide = {
   "speakerLabel": "EG · Base de Datos",
   "block": "BLOQUE 4 — GESTIÓN DE SOCIOS",
   "blockTag": "Bloque 4 · Padrón Social",
-  "title": "Base de Datos: Socios y Membresía",
+  "title": "Base de Datos: Socios, Familiares y Solicitudes de Cambio",
   "subtitle": "Titular, grupo familiar y cambios que siempre pasan por secretaría",
   "cards": [
     {
