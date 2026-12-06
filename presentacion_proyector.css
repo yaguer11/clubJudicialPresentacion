@@ -33,12 +33,12 @@
 .uc-legend { display: none; }
 .uc-tabs button { font-size: 1.05rem; }
 
-/* Diagramas ER: con letra grande no entran todas las columnas; se dejan las
-   que llevan clave (PK / FK / UQ / CK) y se ocultan las columnas sueltas. */
-.slide[data-slide="16"] .db-col:has(.db-k:empty),
-.slide[data-slide="19"] .db-col:has(.db-k:empty) { display: none; }
-.slide[data-slide="23"] .db-col:has(.db-k:empty),
-.slide[data-slide="26"] .db-col:has(.db-k:empty) { display: none; }
+/* Diagramas ER: se muestran todas las columnas (también las que no son clave),
+   con letra un poco menor para que entren completas. */
+.slide[data-slide="13"] .db-col, .slide[data-slide="16"] .db-col, .slide[data-slide="19"] .db-col,
+.slide[data-slide="23"] .db-col, .slide[data-slide="26"] .db-col { font-size: 0.88rem; padding-top: 1px; padding-bottom: 1px; }
+.slide[data-slide="13"] .db-col em, .slide[data-slide="16"] .db-col em, .slide[data-slide="19"] .db-col em,
+.slide[data-slide="23"] .db-col em, .slide[data-slide="26"] .db-col em { font-size: 0.82rem; }
 .slide[data-slide="16"] .db-tbl-h b { font-size: 1.05rem; }
 
 /* S08 — roles: backoffice en 2x2 para que entren los nombres de rol */
@@ -139,3 +139,9 @@
 .in-gstep{flex:1;min-width:0;background:#fff;border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .in-gstep b{font-size:1.25rem;color:#1f261f}
 .in-gstep span:not(.in-icon){font-size:1.05rem;color:#4a5148}
+
+/* Filas sin clave: mismo ancho y alto que las que llevan PK/FK/UQ,
+   así los nombres de columna quedan alineados y con el mismo espaciado. */
+.db-k { min-width: 30px; }
+.db-k:empty::before { content: "\00a0"; }
+.slide[data-slide="19"] .db-col { padding-top: 0; padding-bottom: 0; }
