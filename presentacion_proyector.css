@@ -1,0 +1,141 @@
+/* ====================================================================
+   AJUSTES PARA PROYECTOR DE BAJA RESOLUCIÓN
+   Se carga al final: refuerza tamaños de letra y compacta el contenido.
+   Para volver al diseño anterior alcanza con quitar el <link> de este
+   archivo en presentacion_pps.html.
+   ==================================================================== */
+
+/* Cabecera más compacta (ya no lleva subtítulo) */
+.slide-header { padding-bottom: 10px; margin-bottom: 14px; }
+.slide-block-tag { font-size: 0.9rem; }
+.slide-title { font-size: 2.1rem; }
+.speaker-subtle-badge { font-size: 0.95rem; }
+
+/* S03 — objetivos */
+.slide-body.ob { grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr); gap: 40px; }
+.ob-gen { font-size: 1.8rem; margin-top: 12px; }
+.ob-list { gap: 22px; margin-top: 30px; }
+.ob-item b { font-size: 1.6rem; }
+.ob-item span { font-size: 1.3rem; line-height: 1.35; }
+
+/* S04 — equipo */
+.in-person .in-avatar.in-photo { width: 130px; height: 130px; }
+.in-person .in-person-head:has(.in-photo) { gap: 8px; }
+
+/* S09 — casos de uso: se devuelven a su tamaño original los textos del SVG
+   (están en unidades del dibujo) y se saca la leyenda para dar más alto al diagrama */
+.uc-system-t { font-size: 15px; }
+.uc-pkg-t { font-size: 13px; }
+.uc-case-t { font-size: 12.5px; }
+.uc-actor-t { font-size: 13.5px; }
+.uc-actor-s { font-size: 11.5px; }
+.uc-stereo { font-size: 11px; }
+.uc-legend { display: none; }
+.uc-tabs button { font-size: 1.05rem; }
+
+/* Diagramas ER: con letra grande no entran todas las columnas; se dejan las
+   que llevan clave (PK / FK / UQ / CK) y se ocultan las columnas sueltas. */
+.slide[data-slide="16"] .db-col:has(.db-k:empty),
+.slide[data-slide="19"] .db-col:has(.db-k:empty) { display: none; }
+.slide[data-slide="23"] .db-col:has(.db-k:empty),
+.slide[data-slide="26"] .db-col:has(.db-k:empty) { display: none; }
+.slide[data-slide="16"] .db-tbl-h b { font-size: 1.05rem; }
+
+/* S08 — roles: backoffice en 2x2 para que entren los nombres de rol */
+.rb-kids.four { grid-template-columns: 1fr 1fr; margin-top: 30px; padding-top: 0; }
+.rb-kids.four::after, .rb-kids.four > .rb-node::before { display: none; }
+
+/* Recortes extra para proyector */
+.au-note{display:none}
+.cg-subs{display:none}
+.qs-what{display:none}
+.be-upfile small{display:none}
+.qs-ci{display:none}
+.cc-band{display:none}
+.slide[data-slide="29"] .qs-lane{padding-top:0;padding-bottom:0}
+.cg-quote{font-size:1.55rem !important;line-height:1.3 !important}
+.cg-area{padding:14px 20px 16px !important;gap:6px !important}
+.cg-area .cg-ic{width:40px !important;height:40px !important}
+.cg-area h4{font-size:1.35rem !important;margin:0 !important}
+.cg-area p{font-size:1.1rem !important;line-height:1.35 !important;margin:0 !important}
+.cg-areas{gap:14px !important}
+.cg-quote{font-size:1.85rem !important}
+.cg-area{padding:22px 24px !important;gap:12px !important;justify-content:flex-start !important}
+.cg-area .cg-ic{width:54px !important;height:54px !important}
+.cg-area h4{font-size:1.7rem !important}
+.cg-area p{font-size:1.4rem !important;line-height:1.4 !important}
+.cg-quote{font-size:1.7rem !important}
+.cg-area{padding:18px 22px !important;gap:10px !important}
+.cg-area .cg-ic{width:46px !important;height:46px !important}
+.cg-area h4{font-size:1.55rem !important}
+.cg-area p{font-size:1.3rem !important}
+.slide[data-slide="24"] .be-banner.err{display:none}
+.slide[data-slide="24"] .be-upfile code,.slide[data-slide="24"] .be-upfile b{font-size:1.1rem !important}
+.in-cover-foot{font-size:1.05rem !important}
+
+/* Ajustes v2 */
+.slide-block-tag{display:none}
+.in-cover-top img.unvim{height:calc(var(--u)*5.2) !important}
+.in-cover-top img.club{height:calc(var(--u)*5.2) !important}
+.in-cover-top i{height:calc(var(--u)*4.4) !important}
+.in-cover-foot{font-size:1.5rem !important;gap:4px 28px !important}
+.be-end-top .unvim{height:84px !important}
+.be-end-top .club{height:96px !important}
+.be-end-top .club{width:96px !important;object-fit:contain}
+.be-end-top .unvim{filter:none !important;opacity:1 !important;background:rgba(255,255,255,.94);border-radius:14px;padding:8px 18px;height:84px !important}
+
+/* Conclusiones: redistribución */
+.slide-body.cg{gap:28px !important;justify-content:flex-start}
+.cg-top{gap:44px !important;padding:6px 0}
+.cg-team{gap:30px !important}
+.cg-m img{width:112px !important;height:112px !important}
+.cg-m b{font-size:1.35rem !important}
+.cg-m span{font-size:1rem !important}
+.cg-quote{font-size:2.05rem !important;line-height:1.35 !important}
+.cg-areas{grid-template-columns:1fr 1fr !important;grid-template-rows:1fr 1fr !important;gap:22px !important;flex:1 !important;min-height:0}
+.cg-area{display:grid !important;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:24px !important;row-gap:8px !important;align-content:center;align-items:start;padding:24px 30px !important}
+.cg-area .cg-ic{grid-row:1 / span 2;width:72px !important;height:72px !important;border-radius:18px !important}
+.cg-area .cg-ic svg{width:40px !important;height:40px !important}
+.cg-area h4{font-size:2rem !important;align-self:end}
+.cg-area p{font-size:1.5rem !important;line-height:1.4 !important}
+.slide-body.cg{gap:clamp(14px,2.4vh,28px) !important}
+.cg-top{gap:36px !important}
+.cg-team{gap:22px !important}
+.cg-m img{width:clamp(84px,12vh,112px) !important;height:clamp(84px,12vh,112px) !important}
+.cg-m b{font-size:clamp(1.1rem,2.2vh,1.35rem) !important}
+.cg-m span{font-size:.9rem !important}
+.cg-quote{font-size:clamp(1.35rem,3.1vh,2.05rem) !important;line-height:1.3 !important}
+.cg-areas{gap:clamp(12px,2vh,22px) !important}
+.cg-area{padding:14px 26px !important;column-gap:20px !important}
+.cg-area .cg-ic{width:clamp(56px,8vh,72px) !important;height:clamp(56px,8vh,72px) !important}
+.cg-area h4{font-size:clamp(1.4rem,3vh,2rem) !important}
+.cg-area p{font-size:clamp(1.1rem,2.3vh,1.5rem) !important;line-height:1.35 !important}
+.cg-area{grid-template-rows:auto auto !important;align-content:center !important;align-items:center !important}
+.cg-area .cg-ic{grid-row:1 / span 2;align-self:center}
+.cg-area h4{align-self:end !important;font-size:clamp(1.55rem,3.5vh,2.3rem) !important}
+.cg-area p{align-self:start !important;font-size:clamp(1.2rem,2.7vh,1.75rem) !important}
+.cg-area .cg-ic{width:clamp(64px,9.5vh,92px) !important;height:clamp(64px,9.5vh,92px) !important}
+.cg-area .cg-ic svg{width:55% !important;height:55% !important}
+
+/* Impacto organizacional (33): filas horizontales */
+.be-impact:not(:has(.be-imp-right)) .be-cmps{display:flex !important;flex-direction:column;gap:clamp(12px,2vh,20px)}
+.be-impact:not(:has(.be-imp-right)) .be-cmp{flex:1 !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:34px !important;padding:16px 44px !important}
+.be-impact:not(:has(.be-imp-right)) .be-cmp > .be-ic{width:clamp(64px,10vh,96px) !important;height:clamp(64px,10vh,96px) !important;flex:0 0 auto}
+.be-impact:not(:has(.be-imp-right)) .be-cmp > .be-ic svg{width:100%;height:100%}
+.be-impact:not(:has(.be-imp-right)) .be-cmp-b{flex:1 !important}
+.be-impact:not(:has(.be-imp-right)) .be-cmp-b small{font-size:clamp(1.1rem,2.3vh,1.4rem) !important}
+.be-impact:not(:has(.be-imp-right)) .be-cmp-b p{font-size:clamp(1.5rem,3.6vh,2.2rem) !important;margin-top:6px !important}
+.be-imp-left h3{font-size:clamp(1.4rem,3vh,1.9rem) !important}
+.be-switch button{font-size:clamp(1.05rem,2.2vh,1.3rem) !important}
+
+/* S10: pipeline agrupado */
+.in-flow-group{flex:3.2 1 0;min-width:0;border:2px solid #c29a1d;border-radius:18px;background:#f6efdc;padding:14px 16px;display:flex;flex-direction:column;gap:12px;align-self:stretch;justify-content:center}
+.in-gh{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.in-gh-t{display:flex;align-items:center;gap:10px}
+.in-gh-t b{font-size:1.45rem;color:#1f261f}
+.in-gh-s{font-size:1.05rem;color:#6b6455}
+.in-gsteps{display:flex;align-items:stretch;gap:6px}
+.in-gsteps .in-flow-arrow{align-self:center}
+.in-gstep{flex:1;min-width:0;background:#fff;border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.in-gstep b{font-size:1.25rem;color:#1f261f}
+.in-gstep span:not(.in-icon){font-size:1.05rem;color:#4a5148}

@@ -163,7 +163,7 @@
     timers = [];
     shown = 0;
     body.querySelectorAll(".pl-pin, .pl-row").forEach((el) => el.classList.remove("on"));
-    status.classList.remove("on");
+    status && status.classList.remove("on");
     svg.innerHTML = "";
   }
 
@@ -171,7 +171,7 @@
     reset();
     build();
     KEYS.forEach((_, i) => timers.push(setTimeout(() => { show(i); shown = i + 1; }, 500 + i * 1400)));
-    timers.push(setTimeout(() => status.classList.add("on"), 500 + KEYS.length * 1400 + 300));
+    timers.push(setTimeout(() => status && status.classList.add("on"), 500 + KEYS.length * 1400 + 300));
   }
 
   // al cambiar el tamaño, redibuja sin repetir la animación
@@ -194,13 +194,13 @@
   const slide = root.closest(".slide");
   const P = { E: ["Elenio García", "#1e88e5"], G: ["Germán Muñoz", "#43a047"], M: ["Matías Giménez", "#c29a1d"] };
   const INIT = {
-    todo: [["Filtro por estado en el listado de cuotas", "M"], ["Paginación en el listado de socios del panel", "M"], ["Índices en tabla pagos para reportes de tesorería", "E"], ["Limitar intentos fallidos en el login", "G"]],
-    doing: [["Webhook de Mercado Pago para pago de cuotas", "G"], ["Vista «Mis alquileres» responsive en móvil", "M"], ["Migración: tabla de espacios y franjas horarias", "E"], ["Subida de imágenes de noticias a Railway", "G"]],
-    done: [["Modelar tablas de socios y grupo familiar", "E"], ["Login y roles (admin / socio) con JWT", "G"], ["Home pública con noticias destacadas", "M"], ["Deploy de backend y base MySQL en Railway", "G"]],
+    todo: [["Filtro de estado en cuotas", "M"], ["Paginación de socios", "M"], ["Índices para reportes", "E"]],
+    doing: [["Webhook de MercadoPago", "G"], ["Vista «Mis alquileres» móvil", "M"], ["Tabla de espacios y horarios", "E"]],
+    done: [["Tablas de socios y familia", "E"], ["Login y roles con JWT", "G"], ["Home pública con noticias", "M"]],
   };
   const lists = {};
   root.querySelectorAll(".kb-col").forEach((c) => (lists[c.dataset.col] = c.querySelector(".kb-list")));
-  const MAX_DONE = 5;
+  const MAX_DONE = 3;
   let timer = null, run = 0;
 
   const card = ([t, w]) => {

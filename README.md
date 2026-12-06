@@ -38,21 +38,25 @@ Presentacion web de la PPS del Club Judicial.
 
 ## Ejecutar en local
 
+La presentación carga módulos JavaScript (`slides/index.js`), por lo que **no funciona abriendo el HTML con doble clic (`file://`)** debido a restricciones del navegador. Es necesario levantar un servidor HTTP local desde la carpeta del proyecto.
 
-
-Desde la carpeta del proyecto:
-
-
+Opción 1 — con Python:
 
 ```bash
 python -m http.server 8000
+# En Windows, si "python" no está en el PATH:
+py -m http.server 8000
 ```
 
+Opción 2 — con Node.js (si no tenés Python):
 
+```bash
+npx serve .
+```
 
-Luego abri en el navegador:
+*(También podés usar la extensión **Live Server** de VS Code abriendo `index.html` o `presentacion_pps.html`.)*
 
-
+Luego abrí en el navegador:
 
 ```text
 http://localhost:8000
