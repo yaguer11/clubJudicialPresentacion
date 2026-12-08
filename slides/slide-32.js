@@ -1,32 +1,35 @@
 const slide = {
   "id": 32,
-  "type": "frontend-custom",
-  "speaker": "equipo",
-  "speakerLabel": "MG · Frontend",
-  "block": "BLOQUE 9 — CONCLUSIONES",
-  "blockTag": "Bloque 9 · Balance de Rol",
-  "title": "Conclusiones",
-  "subtitle": "Lo que nos llevamos de cada capa del sistema",
-  "images": [
+  "type": "split",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
+  "block": "BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE",
+  "blockTag": "Bloque 8 · Trazabilidad",
+  "title": "Auditoría y Registro de Actividad",
+  "subtitle": "Quién hizo qué y cuándo, siempre a la vista de la administración",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_m_home.jpg",
-      "alt": "Portada en celular"
+      "accent": "accent-gold",
+      "heading": "Qué queda registrado",
+      "list": [
+        "Quién hizo la acción y cuándo",
+        "Qué se modificó: reservas, datos de socios, pagos y planillas"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_m_mis_alquileres.png",
-      "alt": "Mis reservas en celular"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_m_admin_alquileres.png",
-      "alt": "Gestión de alquileres en celular"
+      "accent": "accent-green",
+      "heading": "Para qué sirve",
+      "list": [
+        "Rastrear cualquier cambio ante un reclamo o un error",
+        "Se consulta desde el panel de administración"
+      ]
     }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  ]
 };
 
 export const notes = {
-  "speaker": "Equipo Completo (Los Tres)",
-  "content": "<strong>Qué decir (conclusión del equipo, se reparte entre los tres):</strong> <br><b>Elenio:</b> 'Como conclusión general, la Práctica Profesional Supervisada nos permitió integrar los conocimientos de la carrera en un sistema real, que hoy está en producción y moderniza la gestión del Club Judicial. Desde Bases de Datos y Sistemas de Información construimos un modelo íntegro a partir de los procesos reales del club.' <br><b>Germán:</b> 'Ingeniería de Software y Paradigmas de Programación nos dieron la base para una arquitectura en capas, con patrones de diseño como MVC, middleware y capa de servicios. Programación Web, Redes y Sistemas Distribuidos y Paralelo se reflejan en una aplicación cliente-servidor segura y con la concurrencia controlada.' <br><b>Matías:</b> 'Y no fue solo técnica: Organización Empresarial, Ética y Habilitación Profesional y Auditoría de Sistemas nos guiaron para alinear los roles con la institución, resguardar los datos personales y dejar trazabilidad de cada operación. Es un sistema preparado para crecer con el club.'",
-  "handover": "Sigue el equipo: cerramos con el impacto institucional."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Además de guardar los datos, el sistema deja registro de la actividad: quién hizo cada acción y cuándo, sobre reservas, datos de socios, pagos y planillas. Esta pantalla del panel de administración nos permite rastrear cualquier cambio ante un reclamo o un error.'",
+  "handover": "Pase a Equipo: Pasamos a las conclusiones; cada uno comparte el balance de su capa."
 };
 export default slide;

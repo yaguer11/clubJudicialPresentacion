@@ -1,44 +1,36 @@
 const slide = {
   "id": 26,
-  "type": "split-visual",
-  "speaker": "elenio",
-  "speakerLabel": "EG · Base de Datos",
-  "block": "BLOQUE 7 — NOTICIAS Y PRENSA",
-  "blockTag": "Bloque 7 · Prensa & Noticias",
-  "title": "Base de Datos: Noticias y Categorías",
-  "subtitle": "La estructura de una nota periodística, sus fotos y su publicación",
-  "cards": [
+  "type": "frontend-custom",
+  "speaker": "matias",
+  "speakerLabel": "MG · Frontend",
+  "block": "BLOQUE 6 — PAGOS Y CUOTAS",
+  "blockTag": "Bloque 6 · Finanzas & Cuotas",
+  "title": "Frontend: Autogestión de Cuotas",
+  "subtitle": "El socio consulta su deuda y la regulariza",
+  "routes": [
+    "/pagos-cuotas",
+    "/pagos/success · failure · pending"
+  ],
+  "images": [
     {
-      "accent": "accent-blue",
-      "heading": "1. Estructura Periodística Formal y 3FN",
-      "list": [
-        "Anatomía de prensa: Volanta (sección), Titulo, Copete (bajada) y Cuerpo (LONGTEXT) editorial",
-        "Multimedia enriquecida: Soporte para EmbedLink (videos YouTube) y galería Noticia_Imagen",
-        "Catálogo Categoria (3FN): Normalización temática (Torneos, Obras, Sociales) sin redundancia",
-        "Imágenes alojadas en Railway: URLs seguras HTTPS"
-      ]
+      "src": "assets_presentacion/frontend/fe_pagos_cuotas_main.png",
+      "alt": "Pago de cuotas del socio"
     },
     {
-      "accent": "accent-gold",
-      "heading": "2. Programación Temporal y Seguridad",
-      "list": [
-        "Publicación diferida: Redacción con antelación y activación automática al cumplirse la fecha",
-        "Filtro público en SQL: Estado = 'PUBLICADO' AND FechaPublicacion <= NOW()",
-        "Auditoría de autor: ID_Autor vinculado a Usuario con política ON DELETE SET NULL",
-        "Gobierno editorial: Creación y edición restringida a ADMIN_NOTICIAS y SUPERADMIN"
-      ]
+      "src": "assets_presentacion/frontend/fe_pago_success.png",
+      "alt": "Retorno de pago exitoso"
+    },
+    {
+      "src": "assets_presentacion/frontend/fe_admin_pagos.jpg",
+      "alt": "Gestión de cobranzas del personal"
     }
   ],
-  "image": {
-    "src": "assets_presentacion/diagrama_noticias_prensa.svg",
-    "alt": "Diagrama EER de Noticias, Categorías y Prensa",
-    "caption": "Esquema relacional focalizado — Noticia, Categoria (3FN), Noticia_Imagen y Publicación Diferida"
-  }
+  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
-  "speaker": "Elenio García [Base de Datos]",
-  "content": "<strong>Qué decir:</strong> 'La tabla Noticia sigue la estructura de un diario: volanta, título, copete y cuerpo, más imagen destacada y un link de video. Las categorías están en un catálogo, y RESTRICT impide borrar una categoría con noticias. Las fotos de la galería van en Noticia_Imagen con su orden; guardamos la URL de cada foto, alojada en Railway. El autor apunta a Usuario con SET NULL: si se da de baja esa cuenta, la noticia sigue publicada. Y con el estado y la fecha de publicación, prensa puede dejar notas en borrador o programadas; el portal solo muestra las publicadas.'",
-  "handover": "Pase a Matías: Matías mostrará la portada y la interfaz editorial."
+  "speaker": "Matías Giménez [Frontend]",
+  "content": "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, El pago online con MercadoPago está integrado: el front genera la preferencia y redirige a la pasarela, pero el club decidió mantenerlo desactivado por ahora y se habilita con una variable de configuración, sin tocar código. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
+  "handover": "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
 };
 export default slide;

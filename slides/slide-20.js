@@ -1,38 +1,44 @@
 const slide = {
   "id": 20,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
+  "type": "split-visual",
+  "speaker": "elenio",
+  "speakerLabel": "EG · Base de Datos",
   "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
   "blockTag": "Bloque 5 · Deportes & Alquileres",
-  "title": "Frontend: Catálogo y Reserva de Espacios",
-  "subtitle": "Socios e invitados reservan y pagan online",
-  "routes": [
-    "/espacios",
-    "/espacios/:id/reservar",
-    "/alquiler-guest/:token",
-    "/pagos-alquileres/…"
-  ],
-  "images": [
+  "title": "Base de Datos: Espacios y Alquileres",
+  "subtitle": "Tarifas, turnos, accesorios y reservas que se liberan solas",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_reservar.jpg",
-      "alt": "Wizard de reserva con turnos"
+      "accent": "accent-blue",
+      "heading": "1. Modelado de Espacios, Horarios y Accesorios",
+      "list": [
+        "Diferenciación arancelaria: Tarifas para socio vs. particular, seña mínima y seguro en Espacio",
+        "Franjas horarias: Horario_Espacio con UNIQUE (ID_Espacio, DiaSemana, HoraInicio, HoraFin)",
+        "Integridad de rango: Restricción CHECK (HoraInicio <> HoraFin)",
+        "Control de inventario: Relación intermedia Espacio_Accesorio con stock disponible en tiempo real"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_espacios.jpg",
-      "alt": "Catálogo de espacios"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_pago_alq_pending.png",
-      "alt": "Retorno de pago pendiente de alquiler"
+      "accent": "accent-gold",
+      "heading": "2. Control de Turnos y MySQL Event Scheduler",
+      "list": [
+        "Bloqueo atómico: Tabla Alquiler_Espacio con índice único compuesto que erradica solapamientos",
+        "Acceso de invitados: TokenSeguimiento criptográfico (64 chars) para pagar y gestionar sin cuenta",
+        "Liberación automática: Evento en MySQL ejecutado cada 60s (FechaExpiracion < NOW())",
+        "Turnos liberados: Cancela reservas impagas a la hora y habilita el turno a la comunidad"
+      ]
     }
   ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  "image": {
+    "src": "assets_presentacion/diagrama_alquileres_espacios.svg",
+    "alt": "Diagrama EER de Espacios, Horarios y Alquileres",
+    "caption": "Esquema relacional focalizado — Tablas Espacio, Horario_Espacio, Alquiler y Event Scheduler (60 min)"
+  }
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Desde el catálogo cualquiera puede reservar. La reserva es un wizard cuyos pasos se arman según el caso: si el espacio no tiene accesorios no aparece Adicionales, y Tus Datos solo aparece para invitados o cuando hace falta un CBU para devolver el seguro. El calendario deshabilita los días sin turnos y las fechas completas, y el total se calcula con la tarifa de socio o de invitado. Un invitado sin cuenta sigue su alquiler con un link con token y paga por MercadoPago; por eso esas páginas de retorno son públicas. Al final de la demo se ve Mis alquileres: la cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y la opción de cancelar o cambiar la fecha con más de 10 días de anticipación.'",
-  "handover": "Pase a Germán: Germán explicará qué hace la API detrás de esa reserva: concurrencia, vencimiento de la seña y tokens de invitado."
+  "speaker": "Elenio García [Base de Datos]",
+  "content": "<strong>Qué decir:</strong> 'Espacio guarda las reglas de cada cancha o quincho: precio para socios y no socios, seña mínima, seguro y anticipación máxima. Con Espacio_Precio_Dia se puede cobrar distinto un sábado que un martes. Horario_Espacio define las franjas, con un UNIQUE que impide repetirlas y un CHECK para que inicio y fin sean distintos. Como un espacio ofrece varios accesorios y un accesorio sirve para varios espacios, esa relación N:M se resuelve con la tabla intermedia Espacio_Accesorio; Accesorio lleva el stock. La reserva es Alquiler: guarda total, saldo, estado y, si es un invitado, sus datos y un token de seguimiento. Alquiler_Espacio une la reserva con el turno, y la API valida la disponibilidad en una transacción. Finalmente, FechaExpiracion marca hasta cuándo se puede pagar la seña: un job que corre cada minuto cancela las vencidas y libera el horario.'",
+  "handover": "Pase a Matías: Matías mostrará cómo reserva un socio desde la web, de punta a punta."
 };
 export default slide;

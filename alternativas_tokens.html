@@ -1,0 +1,208 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Alternativas · Sistema de Diseño Basado en Tokens</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e7e1;font-family:"Plus Jakarta Sans",sans-serif;color:#1f261f}
+.top{padding:28px 40px 6px}.top h1{font-family:"Playfair Display",serif;margin:0 0 6px}.top p{margin:0;color:#667066}
+.opt{padding:22px 40px}.meta h3{margin:0 0 4px;font-size:20px;font-family:Outfit}.meta p{margin:0 0 12px;color:#667066;max-width:960px}
+.frame{position:relative;width:100%;max-width:1200px;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;padding:34px 52px;display:flex;flex-direction:column;background:#fff}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:16px;border-bottom:1px solid #e5e5e5;margin-bottom:24px}
+.hd small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2e3b2e}.hd h2{font-family:"Playfair Display",serif;font-size:34px;margin:4px 0 2px}.hd p{margin:0;font-size:15px;color:#556}
+.hd code,.mono{font-family:"JetBrains Mono",monospace}
+.badge{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#f3f1eb;color:#8a6d12}
+.body{flex:1;min-height:0;position:relative}
+.k{font-family:"JetBrains Mono",monospace;font-size:13px;color:#8a6d12;background:#f6f0dc;padding:2px 7px;border-radius:6px;white-space:nowrap}
+h4{margin:0;font-family:Outfit;font-size:20px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b89630}
+/* piezas reutilizables */
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:8px;background:var(--p,#d4af37);color:#1f261f;font-family:Outfit;font-weight:700;font-size:17px;transition:background .4s,border-radius .4s}
+.btn.out{background:#fff;border:1px solid #c9ccc8;font-weight:600}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:12px;font-size:14px;font-weight:600}
+.chip.ok{background:rgba(46,125,50,.12);color:#2e7d32}.chip.warn{background:rgba(237,138,0,.14);color:#9a5a00}.chip.pill{border-radius:999px;background:#1f261f;color:#f4cf7d}
+/* ---------- 1 ---------- */
+.o1{height:100%;display:flex;flex-direction:column;gap:22px}
+.flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1.15fr 40px 1fr;align-items:center}
+.fs{padding:16px 18px;border-radius:14px;background:#f8f6f0;border:1px solid #ece7d6}.fs b{display:block;font-family:"JetBrains Mono";font-size:16px}.fs span{color:#667066;font-size:14.5px}
+.fs.hl{background:#1f261f;border-color:#1f261f}.fs.hl b{color:#f4cf7d}.fs.hl span{color:rgba(255,255,255,.8)}
+.ar{text-align:center;color:#d4af37;font-size:26px;font-weight:800}
+.grid4{flex:1;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:18px;min-height:0}
+.tile{display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:16px;border:1px solid #ece7d6;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+.tile .th{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #f0ece0}
+.ty{display:flex;align-items:baseline;gap:12px;font-family:Outfit;font-weight:700;line-height:1.1}.ty em{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:#b89630;width:34px}.ty small{margin-left:auto;font-family:"JetBrains Mono";font-size:12px;color:#8a918a;font-weight:400}
+.sp{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono";font-size:13px;color:#667066}.sp em{font-style:normal;width:36px}.sp i{height:14px;border-radius:4px;background:linear-gradient(90deg,#d4af37,#f4cf7d)}
+.rd{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.rd div{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:"JetBrains Mono";font-size:12px;color:#667066}.rd b{width:52px;height:52px;background:#1f261f;border:3px solid #d4af37;border-bottom-width:3px}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:6px}.sh div{height:66px;border-radius:12px;background:#fff;display:grid;place-items:center;font-family:"JetBrains Mono";font-size:13px;color:#667066}
+.rule{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:14px;background:#1f261f;color:#fff;font-size:16px}.rule b{color:#f4cf7d}.rule code{font-family:"JetBrains Mono";font-size:14px;padding:3px 8px;border-radius:6px}.rule .no{background:rgba(211,47,47,.25);color:#ffb4ab;text-decoration:line-through}.rule .si{background:rgba(212,175,55,.2);color:#f4cf7d}
+/* ---------- 2 ---------- */
+.o2{height:100%;position:relative}
+.o2 svg.ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.o2 svg.ln path{fill:none;stroke:#d4af37;stroke-width:1.6;stroke-dasharray:5 5}.o2 svg.ln circle{fill:#d4af37}
+.spec{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:600px;padding:24px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:16px;outline:2px dashed rgba(212,175,55,.0)}
+.spec .im{height:250px;border-radius:12px;background:url(assets_presentacion/frontend/demo_futbol.jpg) center/cover}
+.spec .row{display:flex;justify-content:space-between;align-items:center}
+.spec h5{margin:0;font-family:Outfit;font-size:24px}.spec p{margin:0;color:#667066;font-size:16px;line-height:1.6}
+.call{position:absolute;width:330px;padding:16px 18px;border-radius:12px;background:#f8f6f0;border:1px solid #ece7d6;opacity:0;transform:translateY(8px);transition:.45s}
+.call.on{opacity:1;transform:none}.call b{display:block;font-size:16px;margin-bottom:4px}.call span{font-size:14px;color:#667066}
+.c1{left:0;top:30px}.c2{left:0;top:250px}.c3{left:0;top:470px}.c4{right:0;top:30px}.c5{right:0;top:250px}.c6{right:0;top:470px}.call b{font-size:18px!important}.call span{font-size:15px!important}
+.o2 .foot{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#667066;font-size:16px}.o2 .foot b{color:#1f261f}
+.hlx{outline:3px solid #d4af37!important;outline-offset:4px;transition:outline .3s}
+/* ---------- 3 ---------- */
+.o3{height:100%;display:grid;grid-template-columns:1fr 1.15fr;gap:30px}
+.code{border-radius:16px;background:#141a14;color:#d8dcd5;font-family:"JetBrains Mono";font-size:19px;line-height:2.05;padding:22px 26px;display:flex;flex-direction:column}
+.code .fn{color:#8a918a;font-size:13px;margin-bottom:8px;display:flex;gap:8px}.code .fn i{width:10px;height:10px;border-radius:50%;background:#3a443a;display:inline-block;margin-top:4px}
+.code .cm{color:#6f7a6f}.code .key{color:#f4cf7d}.code .str{color:#9fd39a}.code .num{color:#e8a87c}
+.code .ln{display:block;padding:0 8px;margin:0 -8px;border-radius:6px;transition:background .3s}.code .ln.on{background:rgba(212,175,55,.22)}
+.val{display:inline-block;transition:color .3s}.val.flash{animation:fl .8s}@keyframes fl{30%{color:#fff;text-shadow:0 0 12px #f4cf7d}}
+.code .msg{margin-top:auto;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);font-family:"Plus Jakarta Sans";font-size:15px;color:#fff}.code .msg b{color:#f4cf7d}
+.ui{--p:#d4af37;--r:16px;border-radius:16px;background:#eeedea;padding:20px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.ui .bar{height:54px;border-radius:12px;background:#373f36;display:flex;align-items:center;padding:0 18px;gap:10px;color:#fff;font-family:Outfit;font-weight:700}.ui .bar .dot{width:26px;height:26px;border-radius:7px;background:#fff}.ui .bar .bt{margin-left:auto;height:32px;padding:0 14px;border-radius:8px;background:var(--p);color:#1f261f;display:grid;place-items:center;font-size:14px;transition:background .4s}
+.ui .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.uc{border-radius:var(--r);background:#fff;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:10px;transition:border-radius .4s}
+.uc .pic{height:190px;border-radius:calc(var(--r) - 6px);background:center/cover;transition:border-radius .4s}.uc b{font-family:Outfit;font-size:18px}.uc .row{display:flex;justify-content:space-between;align-items:center}
+.uc .price{font-family:Outfit;font-weight:800;color:var(--p);font-size:20px;transition:color .4s}
+.ui .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ui .st{border-radius:var(--r);background:#fff;padding:14px 16px;border-top:4px solid var(--p);transition:.4s}.ui .st b{display:block;font-family:Outfit;font-size:34px}.ui .st{padding:20px!important}.ui .st span{font-size:13px;color:#667066}
+.ui .tag{position:absolute;right:14px;bottom:12px;font-size:12px;color:#8a918a}
+/* ---------- 4 ---------- */
+.o4{height:100%;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0;border:1px solid #ece7d6;border-radius:16px;overflow:hidden}
+.col{display:flex;flex-direction:column;padding:22px 24px;border-right:1px solid #ece7d6;gap:12px}.col:last-child{border-right:0}
+.col .ch{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.col .ch h4{font-size:22px}
+.col.dark{background:#1f261f;color:#fff}.col.dark h4{color:#f4cf7d}.col.dark .k{background:rgba(244,207,125,.12);color:#f4cf7d}
+.sw{display:flex;align-items:center;gap:12px}.sw i{width:42px;height:42px;border-radius:10px;flex:none;border:1px solid rgba(0,0,0,.06)}.sw b{display:block;font-size:15px}.sw span{font-family:"JetBrains Mono";font-size:12.5px;color:#8a918a}
+.col.dark .sw span{color:rgba(255,255,255,.55)}.col.dark .sw i{border-color:rgba(255,255,255,.3)}
+.mini{display:flex;flex-wrap:wrap;gap:6px}.mini span{font-family:"JetBrains Mono";font-size:12px;padding:4px 8px;border-radius:6px;background:#f3f1eb;color:#556055}
+.o4 .ty{font-size:inherit}
+.o4 .sep{height:1px;background:#ece7d6;margin:4px 0}
+/* ---------- 5 ---------- */
+.o5{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:22px;position:relative}
+.layers{display:grid;grid-template-columns:200px minmax(0,1fr);grid-auto-rows:1fr;gap:14px 26px;align-items:stretch}
+.layer{display:contents}
+.layer .nm{display:flex;flex-direction:column;justify-content:center;padding:14px 0}.layer .nm b{font-family:Outfit;font-size:28px}.layer .nm span{font-size:14px;color:#667066}.layer .nm em{font-style:normal;font-family:"JetBrains Mono";font-size:12px;color:#b89630}
+.lane{display:flex;flex-wrap:wrap;gap:12px;align-items:center;align-content:center;padding:18px 22px;border-radius:18px;min-width:0}
+.l1 .lane{background:#f8f6f0;border:1px solid #ece7d6}.l2 .lane{background:#fbf5e2;border:1px solid #ecdcae}.l3 .lane{background:#1f261f}
+.pr{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:128px;padding:14px 12px;border-radius:14px;background:#fff;border:1px solid #ece7d6;font-family:"JetBrains Mono";font-size:15px}
+.pr i{width:60px;height:40px;border-radius:8px}
+.sem{padding:16px 16px;border-radius:14px;background:#fff;border:1px solid #e3cf8f;font-family:"JetBrains Mono";font-size:14.5px;color:#1f261f}.sem small{display:block;font-family:"Plus Jakarta Sans";color:#8a918a;font-size:12px}
+.cmp{display:flex;align-items:center;justify-content:center;min-width:160px;height:120px;padding:0 16px;border-radius:12px;background:#2a332a}
+.arrow{position:absolute;left:216px;width:2px;background:linear-gradient(#d4af37,#f4cf7d)}
+.o5 .rule{justify-content:center}
+.drop{animation:dr .6s both}@keyframes dr{from{opacity:0;transform:translateY(-14px)}}
+</style></head>
+<body><div class="top"><h1>Sistema de Diseño Basado en Tokens — alternativas</h1><p>La diapositiva que estaba antes de la 12 (Matías). Mismos datos reales de <code>src/config/</code>, cinco formas de mostrarlos. Cada recuadro es la diapositiva a 1600×900; las opciones 2, 3 y 5 tienen animación.</p></div>
+<div id="opts"></div>
+<script>
+const HD = `<div class="hd"><div><small>Bloque 2 · Sistema de Diseño</small><h2>Sistema de Diseño Basado en Tokens</h2><p>Un único origen para colores, tipografía, espaciado, radios y sombras en <code>src/config/</code></p></div><span class="badge">● MG · Frontend</span></div>`;
+const RULE = `<div class="rule"><b>Regla:</b> en las pantallas no hay valores sueltos <code class="no">fontSize: "1.5rem"</code> → <code class="si">typography.size.h3</code><span style="margin-left:auto;color:rgba(255,255,255,.75)">Si cambia el dorado, se cambia en un solo lugar.</span></div>`;
+const OPTS = [
+["1 · Flujo + 4 muestras (versión prolija de la original)", "Arriba el recorrido de los tokens hasta Material UI; abajo cuatro tarjetas con muestras reales (tipografía, espaciado, radios, sombras) y la regla de uso como franja final. Es la más fiel a la diapositiva que había.",
+`<div class="o1"><div class="flow"><div class="fs"><b>colors.js · theme.js</b><span>Definen los tokens</span></div><div class="ar">→</div><div class="fs"><b>config/index.js</b><span>Un solo punto de importación</span></div><div class="ar">→</div><div class="fs hl"><b>createTheme() · App.jsx</b><span>Tokens → tema de Material UI</span></div><div class="ar">→</div><div class="fs"><b>sx={{ … }}</b><span>34 páginas usan solo tokens</span></div></div>
+<div class="grid4">
+<div class="tile"><div class="th"><h4>Tipografía</h4><span class="k">typography</span></div>
+<div class="ty" style="font-size:40px"><em>h1</em>Club Judicial<small>40 · 700</small></div><div class="ty" style="font-size:32px"><em>h2</em>Socios<small>32</small></div><div class="ty" style="font-size:24px"><em>h3</em>Próximos turnos<small>24</small></div><div class="ty" style="font-size:16px;font-weight:400;font-family:'Plus Jakarta Sans'"><em>body</em>Texto de lectura<small>16 · 1.6</small></div><div class="ty" style="font-size:12px;font-weight:600;font-family:'Plus Jakarta Sans'"><em>xs</em>BADGES Y PILLS<small>12</small></div>
+<div style="margin-top:auto;font-size:14px;color:#667066"><b style="color:#1f261f">Plus Jakarta Sans</b> interfaz · <b style="color:#1f261f;font-family:Outfit">Outfit</b> marca</div></div>
+<div class="tile"><div class="th"><h4>Espaciado</h4><span class="k">base 4px</span></div>${[["xs",4],["sm",8],["md",12],["base",16],["lg",24],["xl",32],["3xl",64]].map(([n,v])=>`<div class="sp"><em>${n}</em><i style="width:${v*2.4}px"></i>${v}</div>`).join("")}</div>
+<div class="tile"><div class="th"><h4>Radios</h4><span class="k">borderRadius</span></div><div class="rd">${[["button",8],["chip",12],["card",16],["featured",24],["pill",999]].map(([n,v])=>`<div><b style="border-radius:${Math.min(v,31)}px"></b>${n}<span style="color:#b89630">${v}px</span></div>`).join("")}</div>
+<div class="th" style="margin-top:8px"><h4>También</h4></div><div class="mini"><span>transitions 0.15/0.2/0.4s</span><span>breakpoints 600·900·1200</span><span>z-index modal 1050</span></div></div>
+<div class="tile" style="background:#f8f6f0"><div class="th"><h4>Sombras</h4><span class="k">shadows</span></div><div class="sh"><div style="box-shadow:0 1px 2px rgba(0,0,0,.05)">sm</div><div style="box-shadow:0 8px 24px rgba(0,0,0,.1)">lg</div><div style="box-shadow:0 24px 60px rgba(0,0,0,.15)">3xl</div><div style="box-shadow:0 12px 30px rgba(194,154,29,.35)">accent</div></div></div>
+</div>${RULE}</div>`],
+["2 · Anatomía de un componente", "Una tarjeta real del sistema en el centro y, alrededor, aparecen de a una las etiquetas que muestran de qué token sale cada detalle (radio, sombra, espaciado, tipografía, color). Se entiende sin explicar qué es un token.",
+`<div class="o2"><svg class="ln" viewBox="0 0 1496 700"></svg>
+<div class="spec" id="spec"><div class="im" data-t="r"></div><div class="row"><h5 data-t="ty">Cancha de fútbol 5</h5><span class="chip ok" data-t="chip">Disponible</span></div><p data-t="sp">Sábado 20:00 · 60 min · hasta 10 jugadores. Seña mínima del 30%.</p><div class="row"><span style="font-family:Outfit;font-weight:800;font-size:24px">$ 18.000</span><span class="btn" data-t="btn">Reservar</span></div></div>
+<div class="call c1" data-for="r"><b>radius.card · 16px</b><span>Toda tarjeta tiene el mismo radio; la imagen, uno menor.</span></div>
+<div class="call c2" data-for="ty"><b>typography.h3 · Outfit 24</b><span>Títulos de tarjeta con la fuente de marca.</span></div>
+<div class="call c3" data-for="sp"><b>spacing.base · 16px</b><span>Separación interna estándar, múltiplo de 4.</span></div>
+<div class="call c4" data-for="chip"><b>radius.chip · status.success</b><span>Verde reservado para estados, nunca decorativo.</span></div>
+<div class="call c5" data-for="btn"><b>colors.primary.main · #D4AF37</b><span>Una sola acción dorada por pantalla, texto verde 7.4:1.</span></div>
+<div class="call c6" data-for="spec"><b>shadows.lg</b><span>0 8px 24px — la misma elevación en todo el sistema.</span></div>
+<div class="foot"><b>Ningún valor está escrito a mano:</b> todo sale de <span class="k">src/config/theme.js</span> y llega a Material UI con <span class="k">createTheme()</span></div></div>`],
+["3 · Un cambio, todo el sistema (código ↔ interfaz)", "A la izquierda el theme.js real; a la derecha una mini interfaz armada con esos tokens. La animación cambia un token (el color principal, después el radio de las tarjetas) y toda la interfaz se actualiza junta. Demuestra el “se cambia en un solo lugar”.",
+`<div class="o3"><div class="code"><div class="fn"><i></i><i></i><i></i>&nbsp;src/config/theme.js</div>
+<span class="ln"><span class="cm">// colores (colors.js)</span></span>
+<span class="ln" id="l-p">primary: { main: <span class="str val" id="v-p">"#D4AF37"</span> },</span>
+<span class="ln">secondary: { main: <span class="str">"#1F261F"</span> },</span>
+<span class="ln"><span class="cm">// tipografía</span></span>
+<span class="ln">size: { h1: <span class="str">"2.5rem"</span>, h3: <span class="str">"1.5rem"</span> },</span>
+<span class="ln"><span class="cm">// espaciado base 4</span></span>
+<span class="ln">spacing: { sm: <span class="num">8</span>, base: <span class="num">16</span>, lg: <span class="num">24</span> },</span>
+<span class="ln"><span class="cm">// radios por tipo de elemento</span></span>
+<span class="ln" id="l-r">radius: { button: <span class="str">"8px"</span>, card: <span class="str val" id="v-r">"16px"</span> },</span>
+<span class="ln">shadows: { lg: <span class="str">"0 8px 24px …"</span> },</span>
+<span class="ln">transitions: { base: <span class="str">"0.2s"</span> },</span>
+<div class="msg" id="msg"><b>createTheme(tokens)</b> → cada componente lee el mismo valor.</div></div>
+<div class="ui" id="ui"><div class="bar"><span class="dot"></span>Club Judicial<span class="bt">Alquilar</span></div>
+<div class="stats"><div class="st"><b>200</b><span>Socios activos</span></div><div class="st"><b>18</b><span>Reservas hoy</span></div><div class="st"><b>92%</b><span>Cuotas al día</span></div></div>
+<div class="cards"><div class="uc"><div class="pic" style="background-image:url(assets_presentacion/frontend/demo_salon.jpg)"></div><div class="row"><b>Salón principal</b><span class="chip ok">Disponible</span></div><div class="row"><span class="price">$ 95.000</span><span class="btn" style="height:36px;font-size:15px">Reservar</span></div></div>
+<div class="uc"><div class="pic" style="background-image:url(assets_presentacion/frontend/demo_futbol.jpg)"></div><div class="row"><b>Fútbol 5</b><span class="chip warn">Señado</span></div><div class="row"><span class="price">$ 18.000</span><span class="btn" style="height:36px;font-size:15px">Reservar</span></div></div></div>
+<span class="tag">vista armada solo con tokens</span></div></div>`],
+["4 · Hoja de especificación (4 columnas)", "Formato de documentación de diseño: una columna oscura con la paleta y tres claras con tipografía, espaciado + radios, y sombras + resto de tokens. Muy completa y ordenada, sin animación; ideal para leer de un vistazo.",
+`<div class="o4"><div class="col dark"><div class="ch"><span class="lbl" style="color:#f4cf7d">colors.js</span><h4>Color</h4></div>
+${[["#d4af37","primary.main","botones, acción"],["#b89630","primary.dark","hover"],["#f4cf7d","primary.light","sobre verde"],["#1f261f","secondary.main","texto y header"],["#eeedea","background","fondo de página"],["#ffffff","surface","tarjetas"],["#667066","text.secondary","texto 2°"]].map(([c,n,d])=>`<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><span>${c.toUpperCase()} · ${d}</span></div></div>`).join("")}
+<div class="sep" style="background:rgba(255,255,255,.12)"></div><div class="mini">${[["#2e7d32","success"],["#ff9800","warning"],["#d32f2f","error"],["#2196f3","info"]].map(([c,n])=>`<span style="background:${c};color:#fff">${n}</span>`).join("")}</div></div>
+<div class="col"><div class="ch"><span class="lbl">typography</span><h4>Tipografía</h4></div>
+<div class="ty" style="font-size:40px"><em>h1</em>Aa<small>40px · 700</small></div><div class="ty" style="font-size:32px"><em>h2</em>Aa<small>32px · 700</small></div><div class="ty" style="font-size:24px"><em>h3</em>Aa<small>24px · 700</small></div><div class="ty" style="font-size:16px;font-weight:400"><em>body</em>Texto de lectura<small>16 · 1.6</small></div><div class="ty" style="font-size:14px;font-weight:500"><em>base</em>Tablas y forms<small>14</small></div><div class="ty" style="font-size:12px;font-weight:600"><em>xs</em>BADGE<small>12</small></div>
+<div class="sep"></div><div style="font-size:14px;color:#667066"><b style="color:#1f261f">Plus Jakarta Sans</b> — interfaz<br><b style="color:#1f261f;font-family:Outfit">Outfit</b> — marca y títulos</div></div>
+<div class="col"><div class="ch"><span class="lbl">spacing · radius</span><h4>Espacio y forma</h4></div>
+${[["xs",4],["sm",8],["md",12],["base",16],["lg",24],["xl",32],["3xl",64]].map(([n,v])=>`<div class="sp"><em>${n}</em><i style="width:${v*2.6}px"></i>${v}</div>`).join("")}
+<div class="sep"></div><div class="rd">${[["button",8],["chip",12],["card",16],["pill",999]].map(([n,v])=>`<div><b style="width:48px;height:48px;border-radius:${Math.min(v,24)}px"></b>${n}</div>`).join("")}</div></div>
+<div class="col" style="background:#f8f6f0"><div class="ch"><span class="lbl">shadows · motion</span><h4>Profundidad y más</h4></div>
+<div class="sh" style="grid-template-columns:1fr 1fr"><div style="box-shadow:0 1px 2px rgba(0,0,0,.05)">sm</div><div style="box-shadow:0 8px 24px rgba(0,0,0,.1)">lg</div><div style="box-shadow:0 24px 60px rgba(0,0,0,.15)">3xl</div><div style="box-shadow:0 12px 30px rgba(194,154,29,.35)">accent</div></div>
+<div class="sep"></div><b style="font-size:14px">transitions</b><div class="mini"><span>fast 0.15s</span><span>base 0.2s</span><span>slow 0.4s</span></div>
+<b style="font-size:14px">breakpoints</b><div class="mini"><span>sm 600</span><span>md 900</span><span>lg 1200</span><span>xl 1536</span></div>
+<b style="font-size:14px">z-index</b><div class="mini"><span>modal 1050</span><span>tooltip 1070</span></div>
+<div style="margin-top:auto;padding:12px 14px;border-radius:12px;background:#1f261f;color:#fff;font-size:14px"><b style="color:#f4cf7d">Regla:</b> sin valores sueltos en las pantallas.</div></div></div>`],
+["5 · Tres capas: primitivos → semánticos → componentes", "Explica la arquitectura: valores crudos, nombres con significado y componentes de Material UI que los consumen. Las capas aparecen de arriba hacia abajo. Más conceptual, buena para justificar el porqué.",
+`<div class="o5"><div class="layers">
+<div class="layer l1"><div class="nm"><em>capa 1</em><b>Primitivos</b><span>valores crudos</span></div><div class="lane">${[["#D4AF37","background:#d4af37"],["#1F261F","background:#1f261f"],["#EEEDEA","background:#eeedea"],["16px","background:repeating-linear-gradient(90deg,#d4af37 0 16px,transparent 16px 20px);height:10px"],["0.2s",""],["Outfit 700",""],["0 8px 24px","box-shadow:0 8px 16px rgba(0,0,0,.15);background:#fff"]].map(([t,s])=>`<div class="pr">${s?`<i style="${s}"></i>`:`<i style="background:#f3f1eb"></i>`}${t}</div>`).join("")}</div></div>
+<div class="layer l2"><div class="nm"><em>capa 2</em><b>Semánticos</b><span>nombres con intención</span></div><div class="lane">${[["colors.primary.main","acción principal"],["colors.text.primary","texto"],["radius.card","tarjetas"],["spacing.base","padding"],["typography.h3","títulos"],["shadows.lg","elevación"],["transitions.base","movimiento"]].map(([n,d])=>`<div class="sem">${n}<small>${d}</small></div>`).join("")}</div></div>
+<div class="layer l3"><div class="nm"><em>capa 3</em><b>Componentes</b><span>Material UI vía createTheme()</span></div><div class="lane"><div class="cmp"><span class="btn">Reservar</span></div><div class="cmp"><span class="chip ok" style="background:#e3f0e3">Pagado</span>&nbsp;<span class="chip warn" style="background:#fdebd0">Señado</span></div><div class="cmp" style="min-width:250px"><div style="width:220px;height:62px;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;padding:0 14px;font-family:Outfit;font-weight:700"><i style="width:34px;height:34px;border-radius:8px;background:#d4af37"></i>Tarjeta</div></div><div class="cmp"><span class="chip pill">Super Admin</span></div><div class="cmp" style="flex:1;color:#f4cf7d;font-family:Outfit;font-weight:600;font-size:18px">34 páginas · un solo producto</div></div></div>
+</div>${RULE}</div>`],
+];
+document.getElementById("opts").innerHTML = OPTS.map(([t, d, b]) => `<section class="opt"><div class="meta"><h3>${t}</h3><p>${d}</p></div><div class="frame"><div class="stage">${HD}<div class="body">${b}</div></div></div></section>`).join("");
+const fit = () => document.querySelectorAll(".frame").forEach((f) => (f.querySelector(".stage").style.transform = `scale(${f.clientWidth / 1600})`));
+addEventListener("resize", fit); fit();
+
+/* 2 · etiquetas que aparecen de a una con su línea */
+(function () {
+  const root = document.querySelector(".o2"), svg = root.querySelector("svg.ln"), calls = [...root.querySelectorAll(".call")];
+  let i = 0;
+  function line(c) {
+    const s = 1600 / root.closest(".frame").clientWidth, R = root.getBoundingClientRect(), a = c.getBoundingClientRect();
+    const tgt = c.dataset.for === "spec" ? root.querySelector("#spec") : root.querySelector(`[data-t="${c.dataset.for}"]`), b = tgt.getBoundingClientRect();
+    const left = a.left < R.left + R.width / 2;
+    const x1 = ((left ? a.right : a.left) - R.left) * s, y1 = (a.top + a.height / 2 - R.top) * s;
+    const x2 = ((left ? b.left : b.right) - R.left) * s, y2 = (b.top + b.height / 2 - R.top) * s;
+    svg.setAttribute("viewBox", `0 0 ${R.width * s} ${R.height * s}`);
+    svg.innerHTML = `<path d="M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2} ${y2}"/><circle cx="${x2}" cy="${y2}" r="5"/>`;
+    root.querySelectorAll(".hlx").forEach((e) => e.classList.remove("hlx")); tgt.classList.add("hlx");
+  }
+  setInterval(() => {
+    if (i === calls.length) { calls.forEach((c) => c.classList.remove("on")); svg.innerHTML = ""; root.querySelectorAll(".hlx").forEach((e) => e.classList.remove("hlx")); i = 0; return; }
+    calls[i].classList.add("on"); line(calls[i]); i++;
+  }, 1500);
+})();
+
+/* 3 · se cambia un token y la interfaz entera responde */
+(function () {
+  const ui = document.getElementById("ui"), msg = document.getElementById("msg");
+  const steps = [
+    ["p", "#2A9D8F", "--p", "#2a9d8f", "Cambio <b>primary.main</b>: botones, precios e indicadores cambian juntos."],
+    ["p", "#D4AF37", "--p", "#d4af37", "Vuelve el dorado: <b>un solo lugar</b> para toda la app."],
+    ["r", "4px", "--r", "4px", "Cambio <b>radius.card</b>: todas las tarjetas se ajustan."],
+    ["r", "16px", "--r", "16px", "<b>createTheme(tokens)</b> → cada componente lee el mismo valor."],
+  ];
+  let i = 0;
+  setInterval(() => {
+    const [k, txt, v, val, m] = steps[i++ % steps.length];
+    document.querySelectorAll(".code .ln").forEach((l) => l.classList.remove("on"));
+    document.getElementById("l-" + k).classList.add("on");
+    const el = document.getElementById("v-" + k); el.textContent = `"${txt}"`; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    setTimeout(() => ui.style.setProperty(v, val), 350);
+    msg.innerHTML = m;
+  }, 2600);
+})();
+
+/* 5 · las capas caen en orden */
+(function () {
+  const lanes = [...document.querySelectorAll(".o5 .lane, .o5 .nm")];
+  const run = () => lanes.forEach((l, j) => { l.classList.remove("drop"); void l.offsetWidth; l.style.animationDelay = (Math.floor(j / 2) * 0.5) + "s"; l.classList.add("drop"); });
+  run(); setInterval(run, 6000);
+})();
+</script></body></html>

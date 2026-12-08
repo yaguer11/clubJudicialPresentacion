@@ -1,4 +1,5 @@
 import slide01 from "./slide-01.js";
+import slideEstructura, { notes as notesEstructura } from "./slide-estructura.js";
 import slide02 from "./slide-02.js";
 import slide03 from "./slide-03.js";
 import slide04 from "./slide-04.js";
@@ -32,6 +33,7 @@ import slide31 from "./slide-31.js";
 import slide32 from "./slide-32.js";
 import slide33 from "./slide-33.js";
 import slide34 from "./slide-34.js";
+import slide35 from "./slide-35.js";
 import { notes as notes01 } from "./slide-01.js";
 import { notes as notes02 } from "./slide-02.js";
 import { notes as notes03 } from "./slide-03.js";
@@ -66,6 +68,7 @@ import { notes as notes31 } from "./slide-31.js";
 import { notes as notes32 } from "./slide-32.js";
 import { notes as notes33 } from "./slide-33.js";
 import { notes as notes34 } from "./slide-34.js";
+import { notes as notes35 } from "./slide-35.js";
 
 export const slideDefinitions = [
   slide01,
@@ -81,6 +84,7 @@ export const slideDefinitions = [
   slide11,
   slide12,
   slide13,
+  slideEstructura,
   slide14,
   slide15,
   slide16,
@@ -102,6 +106,7 @@ export const slideDefinitions = [
   slide32,
   slide33,
   slide34,
+  slide35,
 ];
 
 export const speakerNotesData = {
@@ -118,27 +123,29 @@ export const speakerNotesData = {
   11: notes11,
   12: notes12,
   13: notes13,
-  14: notes14,
-  15: notes15,
-  16: notes16,
-  17: notes17,
-  18: notes18,
-  19: notes19,
-  20: notes20,
-  21: notes21,
-  22: notes22,
-  23: notes23,
-  24: notes24,
-  25: notes25,
-  26: notes26,
-  27: notes27,
-  28: notes28,
-  29: notes29,
-  30: notes30,
-  31: notes31,
-  32: notes32,
-  33: notes33,
-  34: notes34,
+  14: notesEstructura,
+  15: notes14,
+  16: notes15,
+  17: notes16,
+  18: notes17,
+  19: notes18,
+  20: notes19,
+  21: notes20,
+  22: notes21,
+  23: notes22,
+  24: notes23,
+  25: notes24,
+  26: notes25,
+  27: notes26,
+  28: notes27,
+  29: notes28,
+  30: notes29,
+  31: notes30,
+  32: notes31,
+  33: notes32,
+  34: notes33,
+  35: notes34,
+  36: notes35,
 };
 
 export default slideDefinitions;

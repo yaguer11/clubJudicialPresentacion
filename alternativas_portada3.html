@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portada 3 — alternativas de fondo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Fira+Code:wght@400;500&display=swap" />
+<style>
+  :root {
+    --green: #273b27; --green-d: #18241a; --green-2: #476946;
+    --gold: #c29a1d; --gold-l: #f4cf7d; --gold-d: #9a7b16;
+    --ink: #1f2a1f; --muted: #6b7468;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e7e1; font-family: Outfit, sans-serif; color: var(--ink); padding: 32px 16px 80px; }
+  .intro { max-width: 1200px; margin: 0 auto 28px; }
+  .intro h1 { font-family: "Playfair Display", serif; font-size: 2rem; }
+  .intro p { color: var(--muted); margin-top: 6px; max-width: 820px; }
+  .alt { max-width: 1200px; margin: 0 auto 48px; }
+  .alt-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .alt-head b { font-size: 1.6rem; font-weight: 800; color: var(--gold-d); }
+  .alt-head h2 { font-size: 1.15rem; }
+  .alt-head p { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- diseño 3 (fijo) ---------- */
+  .slide { container-type: inline-size; position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); color: #fff; background: var(--green-d); }
+  .slide * { line-height: 1.2; }
+  .bgl { position: absolute; inset: 0; overflow: hidden; }
+  .bgl > * { position: absolute; }
+  .in { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; padding: 3.4cqw 0 3cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; z-index: 2; }
+  .logos { display: flex; align-items: center; gap: 1.4cqw; }
+  .logos .c { height: 4cqw; background: #fff; border-radius: 50%; padding: .25cqw; }
+  .logos .u { height: 3cqw; }
+  .logos i { width: 1px; height: 3cqw; background: rgba(255,255,255,.25); }
+  .k { display: inline-block; font-size: .8cqw; font-weight: 600; letter-spacing: .15cqw; text-transform: uppercase; color: var(--gold-l); border: 1px solid rgba(244,207,125,.4); border-radius: 99px; padding: .35cqw .9cqw; }
+  h1 { font-family: "Playfair Display", serif; font-size: 3.6cqw; line-height: 1.06; margin: 1.2cqw 0 1cqw; }
+  h1 span { color: var(--gold-l); }
+  .s { font-size: 1.15cqw; color: rgba(255,255,255,.8); }
+  .team { display: flex; flex-direction: column; gap: .7cqw; }
+  .team .p { display: grid; grid-template-columns: 2.6cqw 1fr; column-gap: .9cqw; align-items: center; }
+  .team .p::before { content: attr(data-ini); grid-row: span 2; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--gold); color: var(--green-d); font-weight: 800; font-size: .9cqw; display: grid; place-items: center; }
+  .team b { font-size: 1.05cqw; }
+  .team span { font-size: .78cqw; color: var(--gold-l); }
+  .f { font-size: .72cqw; color: rgba(255,255,255,.62); margin-top: 1cqw; line-height: 1.5; }
+  .f strong { color: #fff; font-weight: 600; }
+  .stage { position: absolute; right: -2cqw; top: 50%; transform: translateY(-50%); width: 54%; z-index: 2; }
+  .win { background: #fff; border-radius: .8cqw; overflow: hidden; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.45); transform: perspective(120cqw) rotateY(-12deg) rotateX(4deg); transform-origin: left center; }
+  .bar { display: flex; gap: .35cqw; align-items: center; padding: .55cqw .8cqw; background: #f4f1ea; }
+  .bar i { width: .55cqw; height: .55cqw; border-radius: 50%; background: #d8d4c7; }
+  .bar span { margin-left: .5cqw; font-family: "Fira Code", monospace; font-size: .7cqw; color: var(--green); background: #fff; border-radius: 99px; padding: .12cqw .8cqw; }
+  .win .img { aspect-ratio: 16/9.6; background: url(assets_presentacion/frontend/fe_home.jpg) top center / cover; }
+  .phone { position: absolute; left: -4cqw; bottom: -3cqw; width: 11cqw; aspect-ratio: 9/19; border-radius: 1.6cqw; background: #111; padding: .45cqw; box-shadow: 0 1.5cqw 3cqw rgba(0,0,0,.5); }
+  .phone div { width: 100%; height: 100%; border-radius: 1.2cqw; background: url(assets_presentacion/frontend/fe_m_home.jpg) top center / cover; }
+
+  /* variante clara: texto oscuro */
+  .light { color: var(--ink); }
+  .light h1 { color: var(--green); }
+  .light h1 span { color: var(--gold-d); }
+  .light .s { color: #4a5248; }
+  .light .k { color: var(--gold-d); border-color: rgba(154,123,22,.35); background: rgba(255,255,255,.6); }
+  .light .logos i { background: rgba(0,0,0,.15); }
+  .light .team span { color: var(--gold-d); font-weight: 600; }
+  .light .f { color: var(--muted); }
+  .light .f strong { color: var(--ink); }
+  .light .win { box-shadow: 0 2cqw 5cqw rgba(30,40,30,.28); }
+  .light .phone { box-shadow: 0 1.5cqw 3cqw rgba(30,40,30,.35); }
+
+  /* ---------- fondos ---------- */
+  /* 1 actual */
+  .v1 { background: radial-gradient(120% 90% at 80% 20%, #35503a 0%, var(--green) 45%, var(--green-d) 100%); }
+  .v1 .grid { inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 3cqw 3cqw; }
+
+  /* 2 foto del predio desenfocada */
+  .v2 .ph { inset: -2cqw; background: url(assets_presentacion/quintaclub.webp) center 60% / cover; filter: blur(.35cqw) saturate(1.1); }
+  .v2 .veil { inset: 0; background: linear-gradient(90deg, rgba(16,24,17,.94) 0%, rgba(16,24,17,.82) 40%, rgba(16,24,17,.45) 100%); }
+
+  /* 3 claro marfil */
+  .v3 { background: #f6f3ec; }
+  .v3 .glow { right: -10cqw; top: -10cqw; width: 70cqw; height: 70cqw; border-radius: 50%; background: radial-gradient(circle, rgba(194,154,29,.22), rgba(194,154,29,0) 65%); }
+  .v3 .glow2 { left: -15cqw; bottom: -25cqw; width: 50cqw; height: 50cqw; border-radius: 50%; background: radial-gradient(circle, rgba(71,105,70,.16), rgba(71,105,70,0) 65%); }
+  .v3 .dots { inset: 0; background-image: radial-gradient(rgba(39,59,39,.1) 1px, transparent 1px); background-size: 1.4cqw 1.4cqw; -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000); }
+
+  /* 4 aurora */
+  .v4 { background: #121b14; }
+  .v4 .b1 { right: -6cqw; top: -14cqw; width: 52cqw; height: 40cqw; border-radius: 50%; background: #c29a1d; filter: blur(9cqw); opacity: .55; }
+  .v4 .b2 { right: 18cqw; bottom: -18cqw; width: 48cqw; height: 36cqw; border-radius: 50%; background: #3f7a4a; filter: blur(9cqw); opacity: .8; }
+  .v4 .b3 { left: -12cqw; top: 10cqw; width: 34cqw; height: 30cqw; border-radius: 50%; background: #2a4a33; filter: blur(8cqw); opacity: .9; }
+  .v4 .grain { inset: 0; opacity: .08; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* 5 curvas de nivel */
+  .v5 { background: linear-gradient(135deg, #22362a, var(--green-d)); }
+  .v5 svg { inset: 0; width: 100%; height: 100%; }
+
+  /* 6 diagonal con foto */
+  .v6 { background: var(--green-d); }
+  .v6 .ph { inset: 0; left: 40%; background: url(assets_presentacion/quintaclub.webp) center 55% / cover; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
+  .v6 .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(24,36,26,.65), rgba(24,36,26,.2)); }
+  .v6 .edge { inset: 0; left: 40%; clip-path: polygon(18% 0, 18.6% 0, .6% 100%, 0 100%); background: var(--gold); }
+
+  /* 7 duotono */
+  .v7 { background: #1d2e20; }
+  .v7 .ph { inset: 0; background: url(assets_presentacion/quintaclub.webp) center 50% / cover; filter: grayscale(1) contrast(1.15) brightness(.9); opacity: .9; }
+  .v7 .tint { inset: 0; background: linear-gradient(90deg, rgba(24,36,26,.95) 0%, rgba(30,48,33,.72) 45%, rgba(39,59,39,.25) 100%); mix-blend-mode: multiply; }
+  .v7 .gold { inset: 0; background: linear-gradient(200deg, rgba(194,154,29,.35), transparent 45%); mix-blend-mode: soft-light; }
+
+  /* 8 escudo de agua */
+  .v8 { background: radial-gradient(90% 120% at 0% 100%, #2e4630 0%, var(--green-d) 60%); }
+  .v8 .crest { left: 22cqw; top: -10cqw; width: 50cqw; opacity: .13; filter: grayscale(1) brightness(3); }
+  .v8 .ring { right: 8cqw; top: 50%; width: 46cqw; height: 46cqw; transform: translateY(-50%); border-radius: 50%; border: 1px solid rgba(244,207,125,.18); box-shadow: 0 0 0 4cqw rgba(244,207,125,.03), 0 0 0 8cqw rgba(244,207,125,.02); }
+
+  /* 9 salón cálido */
+  .v9 .ph { inset: -2cqw; background: url(assets_presentacion/frontend/demo_salon.jpg) center / cover; filter: blur(.6cqw) saturate(.8); }
+  .v9 .veil { inset: 0; background: linear-gradient(90deg, rgba(26,22,14,.95) 0%, rgba(30,26,16,.85) 40%, rgba(39,40,25,.6) 100%); }
+  .v9 .warm { inset: 0; background: radial-gradient(60% 70% at 75% 40%, rgba(244,207,125,.22), transparent 70%); }
+
+  /* 10 trama de puntos dorada */
+  .v10 { background: #141d16; }
+  .v10 .dots { inset: 0; background-image: radial-gradient(rgba(244,207,125,.55) 1.1px, transparent 1.3px); background-size: 1.2cqw 1.2cqw; -webkit-mask-image: radial-gradient(70% 85% at 30% 0%, #000 0%, rgba(0,0,0,.4) 45%, transparent 80%); mask-image: radial-gradient(70% 85% at 30% 0%, #000 0%, rgba(0,0,0,.4) 45%, transparent 80%); opacity: .7; }
+  .v10 .line { left: 0; right: 0; bottom: 0; height: .5cqw; background: linear-gradient(90deg, var(--gold), var(--gold-l), var(--gold)); }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Portada 3 — alternativas de fondo</h1>
+    <p>Misma composición en todas (texto a la izquierda, la app en navegador y celular a la derecha): solo cambia el fondo. La 1 es el fondo que viste antes.</p>
+  </div>
+  <div id="list"></div>
+
+<script>
+  const TEAM = [
+    ["Elenio García", "Base de Datos & Persistencia"],
+    ["Germán Muñoz", "Backend & API REST"],
+    ["Matías Giménez", "Frontend & QA / UX"],
+  ];
+
+  // curvas de nivel: contornos ondulados alrededor de dos "cerros"
+  function topo() {
+    const paths = [];
+    const hills = [[760, 60, 13, 1], [120, 860, 12, 2.3]];
+    hills.forEach(([cx, cy, n, seed]) => {
+      for (let k = 1; k <= n; k++) {
+        const r = k * 46, pts = [];
+        for (let a = 0; a <= 360; a += 6) {
+          const t = (a * Math.PI) / 180;
+          const w = 1 + 0.12 * Math.sin(3 * t + seed + k * 0.3) + 0.07 * Math.sin(5 * t + seed * 2) + 0.05 * Math.cos(2 * t + k * 0.5);
+          pts.push(`${(cx + r * 1.35 * w * Math.cos(t)).toFixed(1)},${(cy + r * w * Math.sin(t)).toFixed(1)}`);
+        }
+        const strong = k % 4 === 0;
+        paths.push(`<path d="M${pts.join("L")}Z" fill="none" stroke="${strong ? "rgba(244,207,125,.42)" : "rgba(255,255,255,.13)"}" stroke-width="${strong ? 1.6 : 1}"/>`);
+      }
+    });
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${paths.join("")}</svg>`;
+  }
+
+  const V = [
+    ["Verde con grilla (la de antes)", "Degradé verde con cuadrícula sutil, como referencia.", '<div class="grid"></div>'],
+    ["Foto del predio desenfocada", "La foto aérea real, desenfocada y oscurecida hacia el texto. Da contexto del club sin competir con la app.", '<div class="ph"></div><div class="veil"></div>'],
+    ["Claro marfil", "Versión luminosa: fondo marfil con brillo dorado y puntos detrás de la app. Se lleva bien con el resto del deck, que es claro.", '<div class="glow"></div><div class="glow2"></div><div class="dots"></div>', true],
+    ["Aurora verde y dorada", "Manchas de color difuminadas con un grano fino. Moderna, estilo landing de producto.", '<div class="b1"></div><div class="b2"></div><div class="b3"></div><div class="grain"></div>'],
+    ["Curvas de nivel", "Líneas topográficas que evocan el terreno del predio, con acentos dorados.", "TOPO"],
+    ["Diagonal con foto", "Corte en diagonal: verde sólido para el texto y la foto real del predio detrás de la app, con un filo dorado.", '<div class="ph"></div><div class="edge"></div>'],
+    ["Duotono", "La foto del predio en blanco y negro teñida de verde, con un toque dorado arriba. Más editorial.", '<div class="ph"></div><div class="tint"></div><div class="gold"></div>'],
+    ["Escudo de agua", "Verde liso con el escudo del club enorme y casi transparente, más anillos dorados detrás de la app.", '<img class="crest" src="assets_presentacion/logo.svg" alt=""><div class="ring"></div>'],
+    ["Salón cálido", "El salón de fiestas desenfocado con luz cálida. Más cercano y de evento.", '<div class="ph"></div><div class="veil"></div><div class="warm"></div>'],
+    ["Trama de puntos dorada", "Casi negro con una trama de puntos dorados que se desvanece, y una franja dorada abajo. Tech y elegante.", '<div class="dots"></div><div class="line"></div>'],
+  ];
+
+  const team = TEAM.map(([n, r]) => `<div class="p" data-ini="${n.split(" ").map((w) => w[0]).join("")}"><b>${n}</b><span>${r}</span></div>`).join("");
+  document.getElementById("list").innerHTML = V.map(([name, desc, bg, light], i) => `
+    <section class="alt">
+      <div class="alt-head"><b>${i + 1}</b><h2>${name}</h2><p>${desc}</p></div>
+      <div class="slide v${i + 1} ${light ? "light" : ""}">
+        <div class="bgl">${bg === "TOPO" ? topo() : bg}</div>
+        <div class="stage">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar</span></div><div class="img"></div></div>
+          <div class="phone"><div></div></div>
+        </div>
+        <div class="in">
+          <div class="logos"><img class="c" src="assets_presentacion/logo.svg" alt=""><i></i><img class="u" src="assets_presentacion/matias_image1.png" alt=""></div>
+          <div><span class="k">PPS · Ingeniería en Sistemas · 2026</span>
+            <h1>Sistema de Gestión Integral para el <span>Club Judicial</span></h1>
+            <p class="s">Socios, reservas, cuotas y noticias en una sola plataforma web.</p></div>
+          <div><div class="team">${team}</div>
+            <div class="f"><strong>Tutor:</strong> Ing. Alejandro M. Altaba · <strong>Supervisor:</strong> Fernando Rigoni · <strong>Carga:</strong> 630 hs</div></div>
+        </div>
+      </div>
+    </section>`).join("");
+</script>
+</body>
+</html>

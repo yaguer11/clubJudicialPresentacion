@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alternativas de portada</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Fira+Code:wght@400;500&display=swap" />
+<style>
+  :root {
+    --green: #273b27;
+    --green-d: #18241a;
+    --green-2: #476946;
+    --gold: #c29a1d;
+    --gold-l: #f4cf7d;
+    --gold-d: #9a7b16;
+    --ink: #1f2a1f;
+    --muted: #6b7468;
+    --cream: #f4f1ea;
+    --line: #e4e1d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e7e1; font-family: Outfit, sans-serif; color: var(--ink); padding: 32px 16px 80px; }
+  .intro { max-width: 1200px; margin: 0 auto 28px; }
+  .intro h1 { font-family: "Playfair Display", serif; font-size: 2rem; }
+  .intro p { color: var(--muted); margin-top: 6px; max-width: 800px; }
+  .alt { max-width: 1200px; margin: 0 auto 48px; }
+  .alt-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .alt-head b { font-size: 1.6rem; font-weight: 800; color: var(--gold-d); }
+  .alt-head h2 { font-size: 1.15rem; }
+  .alt-head p { color: var(--muted); font-size: 0.92rem; }
+
+  /* lienzo 16:9: todo se mide en cqw para que escale igual que en la presentación */
+  .slide {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+  .slide * { line-height: 1.2; }
+  .abs { position: absolute; inset: 0; }
+  .serif { font-family: "Playfair Display", serif; }
+
+  /* equipo (lo completa el script) */
+  .team .p b { display: block; }
+  .team .p span { display: block; }
+  .team .p small { display: block; }
+
+  /* ===================== 1 · Actual ===================== */
+  .a1 .bg { background: url(assets_presentacion/clubjudicial.webp) center / cover; }
+  .a1 .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,26,20,.55), rgba(20,26,20,.78) 55%, rgba(20,26,20,.94)); }
+  .a1 .in { position: absolute; inset: 0; padding: 3cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+  .a1 .top { display: flex; justify-content: space-between; align-items: center; }
+  .a1 .top .u { height: 5cqw; }
+  .a1 .top .c { height: 5cqw; background: rgba(255,255,255,.92); border-radius: 50%; padding: .35cqw; }
+  .a1 .k { font-size: .95cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--gold-l); }
+  .a1 h1 { font-family: "Playfair Display", serif; font-size: 4.4cqw; line-height: 1.05; margin: 1cqw 0; }
+  .a1 h1 span { color: var(--gold-l); }
+  .a1 .s { font-size: 1.3cqw; opacity: .85; }
+  .a1 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; }
+  .a1 .team .p { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-radius: .8cqw; padding: .9cqw 1.1cqw; }
+  .a1 .team b { font-size: 1.2cqw; }
+  .a1 .team span { font-size: .9cqw; color: var(--gold-l); font-weight: 600; }
+  .a1 .team small { font-size: .75cqw; opacity: .7; }
+  .a1 .f { font-size: .85cqw; opacity: .8; display: flex; gap: 2cqw; margin-top: .8cqw; }
+
+  /* ===================== 2 · Editorial partida ===================== */
+  .a2 { background: var(--cream); }
+  .a2 .ph { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; background: url(assets_presentacion/quintaclub.webp) 60% 40% / cover; }
+  .a2 .ph::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(39,59,39,.35), transparent 40%); }
+  .a2 .seal { position: absolute; left: 58%; top: 50%; transform: translate(-50%, -50%); width: 9cqw; height: 9cqw; border-radius: 50%; background: #fff; padding: .6cqw; box-shadow: 0 .6cqw 2cqw rgba(0,0,0,.18); z-index: 2; }
+  .a2 .seal img { width: 100%; height: 100%; }
+  .a2 .in { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; padding: 3.4cqw 7cqw 3cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a2 .u { height: 3.6cqw; align-self: flex-start; }
+  .a2 .k { font-size: .85cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--green-2); display: flex; align-items: center; gap: .8cqw; }
+  .a2 .k::before { content: ""; width: 3cqw; height: 2px; background: var(--gold); }
+  .a2 h1 { font-family: "Playfair Display", serif; font-size: 4cqw; line-height: 1.04; color: var(--green); margin: 1.2cqw 0 1cqw; }
+  .a2 h1 em { color: var(--gold-d); font-style: italic; }
+  .a2 .s { font-size: 1.2cqw; color: #4a5248; }
+  .a2 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; border-top: 1px solid #d9d3c3; padding-top: 1.2cqw; }
+  .a2 .team b { font-size: 1.12cqw; color: var(--green); }
+  .a2 .team span { font-size: .82cqw; color: var(--gold-d); font-weight: 600; margin-top: .15cqw; }
+  .a2 .team small { font-size: .68cqw; color: var(--muted); margin-top: .25cqw; }
+  .a2 .f { font-size: .78cqw; color: var(--muted); margin-top: 1cqw; display: flex; gap: 1.6cqw; flex-wrap: wrap; }
+  .a2 .f strong { color: var(--ink); font-weight: 600; }
+
+  /* ===================== 3 · El producto en pantalla ===================== */
+  .a3 { background: radial-gradient(120% 90% at 80% 20%, #35503a 0%, var(--green) 45%, var(--green-d) 100%); color: #fff; }
+  .a3 .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 3cqw 3cqw; }
+  .a3 .in { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; padding: 3.4cqw 0 3cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a3 .logos { display: flex; align-items: center; gap: 1.4cqw; }
+  .a3 .logos .c { height: 4cqw; background: #fff; border-radius: 50%; padding: .25cqw; }
+  .a3 .logos .u { height: 3cqw; }
+  .a3 .logos i { width: 1px; height: 3cqw; background: rgba(255,255,255,.25); }
+  .a3 .k { display: inline-block; font-size: .8cqw; font-weight: 600; letter-spacing: .15cqw; text-transform: uppercase; color: var(--gold-l); border: 1px solid rgba(244,207,125,.4); border-radius: 99px; padding: .35cqw .9cqw; }
+  .a3 h1 { font-family: "Playfair Display", serif; font-size: 3.6cqw; line-height: 1.06; margin: 1.2cqw 0 1cqw; }
+  .a3 h1 span { color: var(--gold-l); }
+  .a3 .s { font-size: 1.15cqw; color: rgba(255,255,255,.78); }
+  .a3 .team { display: flex; flex-direction: column; gap: .7cqw; }
+  .a3 .team .p { display: grid; grid-template-columns: 2.6cqw 1fr; column-gap: .9cqw; align-items: center; }
+  .a3 .team .p::before { content: attr(data-ini); grid-row: span 2; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--gold); color: var(--green-d); font-weight: 800; font-size: .9cqw; display: grid; place-items: center; }
+  .a3 .team b { font-size: 1.05cqw; }
+  .a3 .team span { font-size: .78cqw; color: var(--gold-l); }
+  .a3 .team small { display: none; }
+  .a3 .f { font-size: .72cqw; color: rgba(255,255,255,.6); margin-top: 1cqw; line-height: 1.5; }
+  .a3 .f strong { color: #fff; font-weight: 600; }
+  .a3 .stage { position: absolute; right: -2cqw; top: 50%; transform: translateY(-50%); width: 54%; }
+  .a3 .win { background: #fff; border-radius: .8cqw; overflow: hidden; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.45); transform: perspective(120cqw) rotateY(-12deg) rotateX(4deg); transform-origin: left center; }
+  .a3 .bar { display: flex; gap: .35cqw; align-items: center; padding: .55cqw .8cqw; background: #f4f1ea; }
+  .a3 .bar i { width: .55cqw; height: .55cqw; border-radius: 50%; background: #d8d4c7; }
+  .a3 .bar span { margin-left: .5cqw; font-family: "Fira Code", monospace; font-size: .7cqw; color: var(--green); background: #fff; border-radius: 99px; padding: .12cqw .8cqw; }
+  .a3 .win .img { aspect-ratio: 16/9.6; background: url(assets_presentacion/frontend/fe_home.jpg) top center / cover; }
+  .a3 .phone { position: absolute; left: -4cqw; bottom: -3cqw; width: 11cqw; aspect-ratio: 9/19; border-radius: 1.6cqw; background: #111 ; padding: .45cqw; box-shadow: 0 1.5cqw 3cqw rgba(0,0,0,.5); }
+  .a3 .phone div { width: 100%; height: 100%; border-radius: 1.2cqw; background: url(assets_presentacion/frontend/fe_m_home.jpg) top center / cover; }
+
+  /* ===================== 4 · Académica clásica ===================== */
+  .a4 { background: #fff; }
+  .a4 .frame { position: absolute; inset: 1.6cqw; border: 1px solid #d9d3c3; }
+  .a4 .frame::after { content: ""; position: absolute; inset: .45cqw; border: 1px solid #ece7da; }
+  .a4 .in { position: absolute; inset: 1.6cqw; padding: 2.6cqw 6cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+  .a4 .logos { display: flex; align-items: center; gap: 2cqw; }
+  .a4 .logos .u { height: 4.2cqw; }
+  .a4 .logos .c { height: 5cqw; }
+  .a4 .logos i { width: 1px; height: 4cqw; background: #d9d3c3; }
+  .a4 .k { font-size: .9cqw; letter-spacing: .3cqw; text-transform: uppercase; color: var(--gold-d); font-weight: 600; }
+  .a4 h1 { font-family: "Playfair Display", serif; font-size: 3.7cqw; color: var(--green); line-height: 1.1; margin: 1.2cqw auto 1cqw; max-width: 80%; }
+  .a4 .rule { width: 6cqw; height: 2px; background: var(--gold); margin: 0 auto 1cqw; }
+  .a4 .s { font-size: 1.15cqw; color: var(--muted); font-style: italic; font-family: "Playfair Display", serif; }
+  .a4 .team { display: flex; gap: 4cqw; justify-content: center; }
+  .a4 .team b { font-size: 1.15cqw; color: var(--ink); }
+  .a4 .team span { font-size: .8cqw; color: var(--gold-d); font-weight: 600; letter-spacing: .05cqw; text-transform: uppercase; margin-top: .2cqw; }
+  .a4 .team small { font-size: .68cqw; color: var(--muted); margin-top: .25cqw; }
+  .a4 .f { font-size: .78cqw; color: var(--muted); margin-top: 1.2cqw; display: flex; gap: 2.4cqw; justify-content: center; }
+  .a4 .f strong { color: var(--ink); font-weight: 600; }
+
+  /* ===================== 5 · Foto a sangre, lectura limpia ===================== */
+  .a5 .bg { background: url(assets_presentacion/quintaclub.webp) center 45% / cover; }
+  .a5 .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,24,17,.92) 0%, rgba(16,24,17,.75) 38%, rgba(16,24,17,.1) 70%); }
+  .a5 .in { position: absolute; left: 0; top: 0; bottom: 8.4cqw; width: 58%; padding: 3.4cqw 0 0 4.5cqw; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 1cqw; }
+  .a5 .logos { position: absolute; top: 3cqw; left: 4.5cqw; display: flex; gap: 1.2cqw; align-items: center; }
+  .a5 .logos .c { height: 3.6cqw; background: #fff; border-radius: 50%; padding: .2cqw; }
+  .a5 .logos .u { height: 2.6cqw; }
+  .a5 .k { font-size: .85cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--gold-l); }
+  .a5 h1 { font-family: "Playfair Display", serif; font-size: 4.3cqw; line-height: 1.03; }
+  .a5 h1 span { display: block; color: var(--gold-l); font-style: italic; font-weight: 500; }
+  .a5 .s { font-size: 1.2cqw; color: rgba(255,255,255,.85); max-width: 85%; }
+  .a5 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 8.4cqw; background: rgba(250,248,243,.97); display: grid; grid-template-columns: 1fr 1fr 1fr 1.25fr; align-items: center; padding: 0 4.5cqw; gap: 2cqw; }
+  .a5 .team { display: contents; }
+  .a5 .team .p { border-left: 3px solid var(--gold); padding-left: 1cqw; }
+  .a5 .team b { font-size: 1.1cqw; color: var(--green); }
+  .a5 .team span { font-size: .8cqw; color: var(--gold-d); font-weight: 600; }
+  .a5 .team small { font-size: .66cqw; color: var(--muted); margin-top: .15cqw; }
+  .a5 .f { font-size: .74cqw; color: var(--muted); line-height: 1.6; border-left: 1px solid #ddd6c6; padding-left: 1.4cqw; }
+  .a5 .f strong { color: var(--ink); font-weight: 600; }
+
+  /* ===================== 6 · Tipográfica con cifras ===================== */
+  .a6 { background: var(--cream); }
+  .a6 .big { position: absolute; right: -1cqw; bottom: -3.4cqw; font-family: "Playfair Display", serif; font-weight: 800; font-size: 22cqw; line-height: .8; color: transparent; -webkit-text-stroke: 2px rgba(39,59,39,.2); letter-spacing: -.5cqw; }
+  .a6 .side { position: absolute; left: 0; top: 0; bottom: 0; width: 1.2cqw; background: linear-gradient(180deg, var(--green) 70%, var(--gold) 70%); }
+  .a6 .in { position: absolute; inset: 0; padding: 3.4cqw 4.5cqw 3cqw 6cqw; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 4cqw; }
+  .a6 .top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+  .a6 .top .u { height: 3.4cqw; }
+  .a6 .top .c { height: 4.6cqw; }
+  .a6 .main { align-self: center; }
+  .a6 .k { font-size: .85cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--green-2); }
+  .a6 h1 { font-size: 4.5cqw; font-weight: 800; line-height: .98; color: var(--green); margin: 1cqw 0; letter-spacing: -.1cqw; }
+  .a6 h1 span { color: var(--gold-d); }
+  .a6 .s { font-size: 1.2cqw; color: #4a5248; }
+  .a6 .stats { align-self: center; display: grid; gap: 1.2cqw; }
+  .a6 .stat { display: flex; align-items: baseline; gap: 1cqw; border-bottom: 1px solid #dcd5c3; padding-bottom: 1cqw; }
+  .a6 .stat b { font-size: 4cqw; font-weight: 800; color: var(--green); line-height: 1; min-width: 9cqw; }
+  .a6 .stat span { font-size: 1cqw; color: #4a5248; }
+  .a6 .bottom { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 2cqw; }
+  .a6 .team { display: flex; gap: 2.6cqw; }
+  .a6 .team b { font-size: 1.05cqw; color: var(--ink); }
+  .a6 .team span { font-size: .78cqw; color: var(--gold-d); font-weight: 600; }
+  .a6 .team small { font-size: .64cqw; color: var(--muted); }
+  .a6 .f { font-size: .72cqw; color: var(--muted); text-align: right; line-height: 1.6; }
+  .a6 .f strong { color: var(--ink); font-weight: 600; }
+
+  /* ===================== 7 · Mosaico de pantallas ===================== */
+  .a7 { background: var(--green-d); }
+  .a7 .mosaic { position: absolute; left: -10%; top: -25%; width: 120%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; transform: rotate(-9deg); }
+  .a7 .mosaic div { aspect-ratio: 16/10; border-radius: .6cqw; background: #eee center top / cover; box-shadow: 0 .6cqw 1.6cqw rgba(0,0,0,.4); }
+  .a7 .veil { background: radial-gradient(60% 70% at 50% 50%, rgba(18,26,19,.93) 0%, rgba(18,26,19,.82) 55%, rgba(18,26,19,.55) 100%); }
+  .a7 .in { position: absolute; inset: 0; padding: 3cqw 6cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; gap: 1cqw; }
+  .a7 .logos { display: flex; gap: 1.4cqw; align-items: center; margin-bottom: 1cqw; }
+  .a7 .logos .c { height: 5cqw; background: #fff; border-radius: 50%; padding: .3cqw; }
+  .a7 .logos .u { height: 3.2cqw; }
+  .a7 .k { font-size: .85cqw; font-weight: 700; letter-spacing: .25cqw; text-transform: uppercase; color: var(--gold-l); }
+  .a7 h1 { font-family: "Playfair Display", serif; font-size: 4cqw; line-height: 1.06; max-width: 78%; }
+  .a7 h1 span { color: var(--gold-l); }
+  .a7 .s { font-size: 1.2cqw; color: rgba(255,255,255,.8); }
+  .a7 .team { display: flex; gap: 1cqw; margin-top: 1.6cqw; }
+  .a7 .team .p { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 99px; padding: .55cqw 1.4cqw; display: flex; gap: .7cqw; align-items: baseline; }
+  .a7 .team b { font-size: 1cqw; }
+  .a7 .team span { font-size: .78cqw; color: var(--gold-l); }
+  .a7 .team small { display: none; }
+  .a7 .f { font-size: .74cqw; color: rgba(255,255,255,.6); margin-top: .6cqw; display: flex; gap: 2cqw; }
+  .a7 .f strong { color: #fff; font-weight: 600; }
+
+  /* ===================== 8 · Escudo protagonista ===================== */
+  .a8 { background: var(--green); color: #fff; }
+  .a8 .left { position: absolute; left: 0; top: 0; bottom: 0; width: 40%; background: radial-gradient(circle at 50% 50%, rgba(244,207,125,.25) 0%, rgba(244,207,125,0) 55%), linear-gradient(160deg, #2f4a30, var(--green-d)); display: grid; place-items: center; }
+  .a8 .left::after { content: ""; position: absolute; right: 0; top: 10%; bottom: 10%; width: 1px; background: linear-gradient(180deg, transparent, rgba(244,207,125,.5), transparent); }
+  .a8 .crest { width: 21cqw; height: 21cqw; border-radius: 50%; background: #fff; padding: 1cqw; box-shadow: 0 0 0 .5cqw rgba(244,207,125,.35), 0 0 0 1.4cqw rgba(244,207,125,.12), 0 2cqw 5cqw rgba(0,0,0,.4); }
+  .a8 .crest img { width: 100%; height: 100%; }
+  .a8 .in { position: absolute; left: 40%; right: 0; top: 0; bottom: 0; padding: 3.4cqw 4.5cqw 3cqw 4cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a8 .u { height: 3cqw; align-self: flex-end; }
+  .a8 .k { font-size: .82cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--gold-l); }
+  .a8 h1 { font-family: "Playfair Display", serif; font-size: 3.8cqw; line-height: 1.05; margin: 1cqw 0; }
+  .a8 h1 span { color: var(--gold-l); }
+  .a8 .s { font-size: 1.15cqw; color: rgba(255,255,255,.8); }
+  .a8 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; }
+  .a8 .team .p { border-top: 2px solid var(--gold); padding-top: .7cqw; }
+  .a8 .team b { font-size: 1.05cqw; }
+  .a8 .team span { font-size: .78cqw; color: var(--gold-l); margin-top: .15cqw; }
+  .a8 .team small { font-size: .64cqw; color: rgba(255,255,255,.55); margin-top: .2cqw; }
+  .a8 .f { font-size: .74cqw; color: rgba(255,255,255,.65); margin-top: 1.2cqw; line-height: 1.6; }
+  .a8 .f strong { color: #fff; font-weight: 600; }
+
+  /* ===================== 9 · Credencial de socio ===================== */
+  .a9 { background: linear-gradient(135deg, #f7f4ec, #ebe5d6); }
+  .a9 .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(39,59,39,.08) 1px, transparent 1px); background-size: 1.4cqw 1.4cqw; }
+  .a9 .u { position: absolute; top: 3cqw; left: 4.5cqw; height: 3.2cqw; }
+  .a9 .tl { position: absolute; top: 3.2cqw; right: 4.5cqw; font-size: .8cqw; letter-spacing: .2cqw; text-transform: uppercase; color: var(--green-2); font-weight: 700; text-align: right; line-height: 1.5; }
+  .a9 .card { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-2deg); width: 62cqw; height: 34cqw; border-radius: 2cqw; background: linear-gradient(135deg, #2f4a30 0%, var(--green) 50%, var(--green-d) 100%); color: #fff; box-shadow: 0 2.5cqw 5cqw rgba(30,40,30,.35); overflow: hidden; padding: 2.6cqw 3cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a9 .card::before { content: ""; position: absolute; right: -8cqw; top: -10cqw; width: 30cqw; height: 30cqw; border-radius: 50%; border: 2.4cqw solid rgba(244,207,125,.1); }
+  .a9 .card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .6cqw; background: linear-gradient(90deg, var(--gold), var(--gold-l), var(--gold)); }
+  .a9 .ch { display: flex; align-items: center; gap: 1.2cqw; position: relative; }
+  .a9 .ch img { height: 4.4cqw; background: #fff; border-radius: 50%; padding: .25cqw; }
+  .a9 .ch div b { display: block; font-size: 1.4cqw; color: var(--gold-l); }
+  .a9 .ch div small { font-size: .8cqw; opacity: .75; letter-spacing: .1cqw; }
+  .a9 .chip { position: absolute; right: 0; top: .2cqw; width: 4.2cqw; height: 3.2cqw; border-radius: .5cqw; background: linear-gradient(135deg, #e8c766, #b48a1a); }
+  .a9 h1 { font-family: "Playfair Display", serif; font-size: 3cqw; line-height: 1.08; position: relative; }
+  .a9 .s { font-size: 1cqw; opacity: .78; margin-top: .6cqw; }
+  .a9 .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; position: relative; }
+  .a9 .team b { font-family: "Fira Code", monospace; font-weight: 500; font-size: .95cqw; letter-spacing: .05cqw; text-transform: uppercase; }
+  .a9 .team span { font-size: .74cqw; color: var(--gold-l); margin-top: .15cqw; }
+  .a9 .team small { font-size: .6cqw; opacity: .55; margin-top: .15cqw; }
+  .a9 .f { position: absolute; left: 0; right: 0; bottom: 2.4cqw; text-align: center; font-size: .78cqw; color: var(--muted); display: flex; justify-content: center; gap: 2.4cqw; }
+  .a9 .f strong { color: var(--ink); font-weight: 600; }
+
+  /* ===================== 10 · Ventana circular ===================== */
+  .a10 { background: #fbfaf6; }
+  .a10 .circle { position: absolute; right: -9cqw; top: 50%; transform: translateY(-50%); width: 52cqw; height: 52cqw; border-radius: 50%; background: url(assets_presentacion/quintaclub.webp) 62% 55% / 170% auto; box-shadow: 0 0 0 1cqw #fbfaf6, 0 0 0 1.25cqw var(--gold); }
+  .a10 .badge { position: absolute; right: 33cqw; bottom: 5cqw; width: 8.4cqw; height: 8.4cqw; border-radius: 50%; background: #fff; padding: .5cqw; box-shadow: 0 1cqw 2.4cqw rgba(0,0,0,.2); }
+  .a10 .badge img { width: 100%; height: 100%; }
+  .a10 .in { position: absolute; left: 0; top: 0; bottom: 0; width: 56%; padding: 3.4cqw 0 3cqw 4.5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a10 .u { height: 3.4cqw; align-self: flex-start; }
+  .a10 .k { font-size: .82cqw; font-weight: 700; letter-spacing: .2cqw; text-transform: uppercase; color: var(--gold-d); }
+  .a10 h1 { font-size: 4cqw; font-weight: 700; line-height: 1.02; color: var(--green); margin: 1cqw 0; letter-spacing: -.05cqw; }
+  .a10 h1 span { font-family: "Playfair Display", serif; font-style: italic; font-weight: 600; color: var(--gold-d); }
+  .a10 .s { font-size: 1.15cqw; color: #4a5248; max-width: 90%; }
+  .a10 .team { display: flex; flex-direction: column; gap: .6cqw; }
+  .a10 .team .p { display: flex; align-items: baseline; gap: 1cqw; }
+  .a10 .team b { font-size: 1.1cqw; color: var(--green); min-width: 12cqw; }
+  .a10 .team span { font-size: .85cqw; color: var(--gold-d); font-weight: 600; }
+  .a10 .team small { font-size: .66cqw; color: var(--muted); }
+  .a10 .f { font-size: .74cqw; color: var(--muted); margin-top: 1.2cqw; line-height: 1.6; }
+  .a10 .f strong { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Alternativas para la portada (diapositiva 1)</h1>
+    <p>Todas usan los mismos datos, tipografías, colores y fotos del proyecto, y están en 16:9 a escala. La 1 es la portada actual, para comparar.</p>
+  </div>
+
+  <!-- 1 -->
+  <section class="alt">
+    <div class="alt-head"><b>1</b><h2>Actual</h2><p>Collage oscurecido, logo UNViM poco legible y tarjetas translúcidas.</p></div>
+    <div class="slide a1">
+      <div class="abs bg"></div>
+      <div class="in">
+        <div class="top"><img class="u" src="assets_presentacion/matias_image1.png" alt=""><img class="c" src="assets_presentacion/logo.svg" alt=""></div>
+        <div><div class="k">Práctica Profesional Supervisada · Ingeniería en Sistemas de Información · 2026</div>
+          <h1>Sistema de Gestión Integral para el <span>Club Judicial Villa Mercedes</span></h1>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div><div class="team"></div><div class="f"><span><strong>Tutor académico:</strong> Ing. Alejandro Marcelo Altaba</span><span><strong>Supervisor institucional:</strong> Fernando Rigoni</span><span><strong>Carga:</strong> 210 hs individuales (630 hs totales)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="alt">
+    <div class="alt-head"><b>2</b><h2>Editorial partida</h2><p>Fondo claro con el texto a la izquierda y la foto del predio a la derecha, unidos por el escudo. Sobria y muy legible.</p></div>
+    <div class="slide a2">
+      <div class="ph"></div>
+      <div class="seal"><img src="assets_presentacion/logo.svg" alt=""></div>
+      <div class="in">
+        <img class="u" src="assets_presentacion/matias_image1.png" alt="">
+        <div><div class="k">Práctica Profesional Supervisada · 2026</div>
+          <h1>Sistema de Gestión Integral para el <em>Club Judicial Villa Mercedes</em></h1>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div><div class="team"></div><div class="f"><span><strong>Tutor:</strong> Ing. Alejandro M. Altaba</span><span><strong>Supervisor:</strong> Fernando Rigoni</span><span><strong>Carga:</strong> 210 hs c/u · 630 hs</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="alt">
+    <div class="alt-head"><b>3</b><h2>El producto en pantalla</h2><p>Verde profundo con la app real en navegador y celular. Desde el primer segundo se ve que construyeron un sistema.</p></div>
+    <div class="slide a3">
+      <div class="grid"></div>
+      <div class="stage">
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar</span></div><div class="img"></div></div>
+        <div class="phone"><div></div></div>
+      </div>
+      <div class="in">
+        <div class="logos"><img class="c" src="assets_presentacion/logo.svg" alt=""><i></i><img class="u" src="assets_presentacion/matias_image1.png" alt=""></div>
+        <div><span class="k">PPS · Ingeniería en Sistemas · 2026</span>
+          <h1>Sistema de Gestión Integral para el <span>Club Judicial</span></h1>
+          <p class="s">Socios, reservas, cuotas y noticias en una sola plataforma web.</p></div>
+        <div><div class="team"></div><div class="f"><strong>Tutor:</strong> Ing. Alejandro M. Altaba · <strong>Supervisor:</strong> Fernando Rigoni · <strong>Carga:</strong> 630 hs</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="alt">
+    <div class="alt-head"><b>4</b><h2>Académica clásica</h2><p>Blanca, centrada y con doble filete, como una carátula de tesis. Es la más formal para una mesa evaluadora.</p></div>
+    <div class="slide a4">
+      <div class="frame"></div>
+      <div class="in">
+        <div class="logos"><img class="u" src="assets_presentacion/matias_image1.png" alt=""><i></i><img class="c" src="assets_presentacion/logo.svg" alt=""></div>
+        <div><div class="k">Práctica Profesional Supervisada · Ingeniería en Sistemas de Información</div>
+          <h1>Sistema de Gestión Integral para el Club Judicial Villa Mercedes</h1>
+          <div class="rule"></div>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web</p></div>
+        <div><div class="team"></div><div class="f"><span><strong>Tutor académico:</strong> Ing. Alejandro Marcelo Altaba</span><span><strong>Supervisor institucional:</strong> Fernando Rigoni</span><span><strong>Carga:</strong> 210 hs individuales · 630 hs totales</span><span>Villa Mercedes, 2026</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="alt">
+    <div class="alt-head"><b>5</b><h2>Foto a sangre, lectura limpia</h2><p>Una sola foto aérea en lugar del collage, oscurecida solo donde va el texto. El equipo va en una banda clara abajo.</p></div>
+    <div class="slide a5">
+      <div class="abs bg"></div>
+      <div class="logos"><img class="c" src="assets_presentacion/logo.svg" alt=""><img class="u" src="assets_presentacion/matias_image1.png" alt=""></div>
+      <div class="in">
+        <div class="k">Práctica Profesional Supervisada · 2026</div>
+        <h1>Sistema de Gestión Integral <span>Club Judicial Villa Mercedes</span></h1>
+        <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p>
+      </div>
+      <div class="band"><div class="team"></div><div class="f"><strong>Tutor:</strong> Ing. Alejandro M. Altaba<br><strong>Supervisor:</strong> Fernando Rigoni<br><strong>Carga:</strong> 210 hs c/u · 630 hs totales</div></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="alt">
+    <div class="alt-head"><b>6</b><h2>Tipográfica con cifras</h2><p>Sin fotos: título grande en sans, cifras del proyecto a la derecha y "CLUB" calado de fondo. Moderna y con datos.</p></div>
+    <div class="slide a6">
+      <div class="big">CLUB</div>
+      <div class="side"></div>
+      <div class="in">
+        <div class="top"><img class="u" src="assets_presentacion/matias_image1.png" alt=""><img class="c" src="assets_presentacion/logo.svg" alt=""></div>
+        <div class="main"><div class="k">Práctica Profesional Supervisada · 2026</div>
+          <h1>Sistema de Gestión Integral para el <span>Club Judicial</span> Villa Mercedes</h1>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div class="stats">
+          <div class="stat"><b>630</b><span>horas de trabajo<br>(210 por integrante)</span></div>
+          <div class="stat"><b>4</b><span>módulos: socios, alquileres,<br>cuotas y noticias</span></div>
+          <div class="stat"><b>24/7</b><span>autogestión para<br>socios e invitados</span></div>
+        </div>
+        <div class="bottom"><div class="team"></div><div class="f"><strong>Tutor:</strong> Ing. Alejandro M. Altaba<br><strong>Supervisor:</strong> Fernando Rigoni</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="alt">
+    <div class="alt-head"><b>7</b><h2>Mosaico de pantallas</h2><p>De fondo, las pantallas del sistema inclinadas en mosaico, con un velo verde. El título va centrado.</p></div>
+    <div class="slide a7">
+      <div class="mosaic"></div>
+      <div class="abs veil"></div>
+      <div class="in">
+        <div class="logos"><img class="c" src="assets_presentacion/logo.svg" alt=""><img class="u" src="assets_presentacion/matias_image1.png" alt=""></div>
+        <div class="k">Práctica Profesional Supervisada · 2026</div>
+        <h1>Sistema de Gestión Integral para el <span>Club Judicial Villa Mercedes</span></h1>
+        <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p>
+        <div class="team"></div>
+        <div class="f"><span><strong>Tutor:</strong> Ing. Alejandro M. Altaba</span><span><strong>Supervisor:</strong> Fernando Rigoni</span><span><strong>Carga:</strong> 630 hs</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="alt">
+    <div class="alt-head"><b>8</b><h2>Escudo protagonista</h2><p>El escudo del club, grande y con halo dorado, ocupa un panel. A la derecha va el texto. Identidad del club al frente.</p></div>
+    <div class="slide a8">
+      <div class="left"><div class="crest"><img src="assets_presentacion/logo.svg" alt=""></div></div>
+      <div class="in">
+        <img class="u" src="assets_presentacion/matias_image1.png" alt="">
+        <div><div class="k">Práctica Profesional Supervisada · 2026</div>
+          <h1>Sistema de Gestión Integral para el <span>Club Judicial Villa Mercedes</span></h1>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div><div class="team"></div><div class="f"><strong>Tutor académico:</strong> Ing. Alejandro Marcelo Altaba · <strong>Supervisor institucional:</strong> Fernando Rigoni<br><strong>Carga:</strong> 210 hs individuales (630 hs totales)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="alt">
+    <div class="alt-head"><b>9</b><h2>Credencial de socio</h2><p>La portada es un carnet del club, con chip y franja dorada, y el equipo va como titulares. Original y con guiño al dominio.</p></div>
+    <div class="slide a9">
+      <div class="dots"></div>
+      <img class="u" src="assets_presentacion/matias_image1.png" alt="">
+      <div class="tl">Práctica Profesional Supervisada<br>Ingeniería en Sistemas · 2026</div>
+      <div class="card">
+        <div class="ch"><img src="assets_presentacion/logo.svg" alt=""><div><b>Club Judicial</b><small>VILLA MERCEDES · SAN LUIS</small></div><span class="chip"></span></div>
+        <div><h1>Sistema de Gestión Integral</h1><p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div class="team"></div>
+      </div>
+      <div class="f"><span><strong>Tutor:</strong> Ing. Alejandro M. Altaba</span><span><strong>Supervisor:</strong> Fernando Rigoni</span><span><strong>Carga:</strong> 210 hs c/u · 630 hs totales</span></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="alt">
+    <div class="alt-head"><b>10</b><h2>Ventana circular</h2><p>Fondo claro y la foto del predio recortada en un gran círculo con aro dorado. Luminosa, con aire de folleto.</p></div>
+    <div class="slide a10">
+      <div class="circle"></div>
+      <div class="badge"><img src="assets_presentacion/logo.svg" alt=""></div>
+      <div class="in">
+        <img class="u" src="assets_presentacion/matias_image1.png" alt="">
+        <div><div class="k">Práctica Profesional Supervisada · 2026</div>
+          <h1>Sistema de Gestión Integral para el <span>Club Judicial Villa Mercedes</span></h1>
+          <p class="s">Socios, reservas de espacios, cuotas y noticias en una sola plataforma web.</p></div>
+        <div><div class="team"></div><div class="f"><strong>Tutor académico:</strong> Ing. Alejandro Marcelo Altaba<br><strong>Supervisor institucional:</strong> Fernando Rigoni · <strong>Carga:</strong> 630 hs</div></div>
+      </div>
+    </div>
+  </section>
+
+<script>
+  const TEAM = [
+    ["Elenio García", "Base de Datos & Persistencia", "DNI 45.474.097 · Mat. 35-7886-22"],
+    ["Germán Muñoz", "Backend & API REST", "DNI 34.833.221 · Mat. 35-7889-22"],
+    ["Matías Giménez", "Frontend & QA / UX", "DNI 44.994.312 · Mat. 35-7889-22"],
+  ];
+  document.querySelectorAll(".team").forEach((t) => {
+    t.innerHTML = TEAM.map(([n, r, d]) => {
+      const ini = n.split(" ").map((w) => w[0]).join("");
+      return `<div class="p" data-ini="${ini}"><b>${n}</b><span>${r}</span><small>${d}</small></div>`;
+    }).join("");
+  });
+  const SHOTS = ["fe_home.jpg", "fe_espacios.jpg", "fe_reservar.jpg", "fe_noticia.jpg", "fe_mis_alquileres.png", "fe_perfil.png", "fe_pagos_cuotas_main.png", "fe_login.jpg", "fe_register.jpg", "fe_admin_espacios.jpg", "fe_pago_success.png", "fe_admin_noticias.jpg"];
+  document.querySelectorAll(".a7 .mosaic").forEach((m) => {
+    m.innerHTML = [...SHOTS, ...SHOTS].slice(0, 20).map((s) => `<div style="background-image:url(assets_presentacion/frontend/${s})"></div>`).join("");
+  });
+</script>
+</body>
+</html>

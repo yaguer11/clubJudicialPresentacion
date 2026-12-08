@@ -686,7 +686,7 @@
     const ctl = document.createElement("button");
     ctl.className = "dm-autoctl";
     host.append(cur, ctl);
-    let run = 0, playing = false, userStop = false;
+    let run = 0, playing = false;
     const x = { x: 0, y: 0 };
 
     const setCtl = () => (ctl.innerHTML = playing ? "■ Detener demo" : "▶ Ver demo automática");
@@ -725,6 +725,12 @@
           await sleep(140, id);
           cur.classList.remove("press");
           el.click();
+        },
+        async hover(sel) {
+          const el = find(sel);
+          await move(el, id);
+          app.querySelectorAll(".hov").forEach((e) => e.classList.remove("hov"));
+          el.classList.add("hov");
         },
         async scroll(sel, dy) {
           const el = find(sel);
@@ -771,23 +777,18 @@
       setCtl();
       if (clear) app.querySelectorAll(":focus").forEach((el) => el.blur());
     }
-    ctl.addEventListener("click", () => { userStop = playing; playing ? stop() : start(); });
+    ctl.addEventListener("click", (e) => { e.stopPropagation(); ctl.blur(); playing ? stop() : start(); });
     // si la persona toca la demo, toma el control
-    app.addEventListener("pointerdown", (e) => { if (e.isTrusted && playing) { userStop = true; stop(); } }, true);
+    app.addEventListener("pointerdown", (e) => { if (e.isTrusted && playing) stop(); }, true);
 
+    // arranca pausada: al entrar a la diapositiva vuelve al estado inicial y
+    // espera a que se toque "▶ Ver demo automática"
     const slide = host.closest(".slide");
-    let was = false;
     if (slide && window.beOnSlideActive) {
-      window.beOnSlideActive(slide, () => {
-        if (was) return;
-        was = true;
-        userStop = false;
-        setTimeout(() => { if (was && visible() && !playing) start(); }, 1200);
-      }, () => { was = false; stop(); });
-      // al entrar o salir de pantalla completa sigue (o arranca) sola, salvo que la hayan detenido a mano
-      document.addEventListener("fullscreenchange", () => {
-        if (slide.classList.contains("active") && !playing && !userStop && visible()) setTimeout(() => { if (!playing) start(); }, 600);
-      });
+      window.beOnSlideActive(slide, () => { if (!playing) reset(); }, () => stop());
+      if (host.parentElement) new MutationObserver(() => {
+        if (!host.parentElement.classList.contains("on") && playing) stop();
+      }).observe(host.parentElement, { attributes: true, attributeFilter: ["class"] });
     }
   }
 
@@ -1133,6 +1134,382 @@
     });
   }
 
-  const DEMOS = { socios: demoSocios, permisos: demoPermisos, flujo: demoFlujo, perfil: demoPerfil, pendiente: demoPendiente, registro: demoRegistro };
+  /* ====================================================================
+     7 · /home, /noticias/:id y /admin/noticias — portal de noticias
+     ==================================================================== */
+  const NOTAS = [
+    {
+      id: 3, vol: "ANIVERSARIO", cat: "Eventos", fecha: "28 de noviembre de 2026", corta: "28 nov 2026", estado: "PUBLICADA", dest: true,
+      t: "54 años de historia: el club celebró su aniversario con una noche de gala",
+      cop: "Socios, familias e invitados compartieron una cena en el salón principal, con música en vivo y un homenaje a los fundadores.",
+      img: IMG + "demo_salon.jpg",
+    },
+    {
+      id: 5, vol: "VERANO", cat: "Instalaciones", fecha: "1 de diciembre de 2026", corta: "1 dic 2026", estado: "PUBLICADA",
+      t: "Abre la temporada de pileta con nuevos horarios",
+      cop: "Desde el 8 de diciembre, la pileta funciona de martes a domingo de 10 a 20 h.",
+      img: IMG + "demo_hero.jpg",
+    },
+    {
+      id: 2, vol: "DEPORTES", cat: "Deportes", fecha: "20 de noviembre de 2026", corta: "20 nov 2026", estado: "PUBLICADA",
+      t: "Arranca el torneo de fútbol 5 de primavera",
+      cop: "Doce equipos ya confirmaron su lugar. Los partidos se juegan los sábados en la cancha principal.",
+      img: IMG + "demo_futbol.jpg",
+    },
+    {
+      id: 4, vol: "GASTRONOMÍA", cat: "Gastronomía", fecha: "14 de noviembre de 2026", corta: "14 nov 2026", estado: "BORRADOR",
+      t: "Nuevo menú de verano en el quincho",
+      cop: "Platos frescos, parrilla los viernes y opciones para chicos durante toda la temporada.",
+      img: IMG + "demo_asador.jpg",
+    },
+    {
+      id: 1, vol: "AVANCES TECNOLÓGICOS", cat: "Innovación", fecha: "6 de mayo de 2026", corta: "6 may 2026", estado: "PUBLICADA",
+      t: "El Club Judicial se moderniza",
+      cop: "El club incorpora un sistema de gestión propio para reservas, cuotas y novedades.",
+      img: "",
+    },
+  ];
+  const GALERIA = [
+    [IMG + "demo_salon.jpg", "El salón principal, preparado para la cena aniversario."],
+    [IMG + "demo_asador.jpg", "El quincho recibió a los invitados con la parrilla encendida."],
+    [IMG + "demo_hero.jpg", "La pileta y los quinchos, abiertos durante toda la noche."],
+    ["assets_presentacion/quintaclub.webp", "La quinta del club, punto de encuentro de varias generaciones."],
+  ];
+  const nMedia = (n) => n.img ? `<img src="${n.img}" alt="">` : `<div class="dm-ill"><img src="${LOGO}" alt=""><i></i><i></i><i></i></div>`;
+  const initials = (s) => s.split(" ").map((w) => w[0]).slice(0, 2).join("");
+
+  const pubNav = (solid) => `<header class="dm-hm-nav ${solid ? "solid" : ""}">
+      <div class="dm-brand"><img src="${LOGO}" alt=""><div><b>Club Judicial</b><small>Villa Mercedes</small></div></div>
+      <nav><span data-act="home">Inicio</span><span data-act="vernoticias">Noticias</span><span>Espacios</span></nav>
+      <div class="dm-hm-acts"><button class="dm-btn sm ghost">Ingresar</button><button class="dm-btn sm line">Registrarse</button><button class="dm-btn sm gold">Alquilar</button></div>
+    </header>`;
+
+  function articleHTML(n, st) {
+    const main = NOTAS[0];
+    const more = NOTAS.filter((x) => x.id !== n.id && x.estado === "PUBLICADA").slice(0, 3);
+    const box = GALERIA[st.lb ?? 0];
+    return `<div class="dm-nt">
+      <div class="dm-nt-prog"><i></i></div>
+      <div class="dm-nt-scroll">${pubNav(true)}
+        <div class="dm-nt-wrap">
+          <div class="dm-nt-head">
+            <button class="dm-nt-back" data-act="home">${ic("back")}Volver a inicio</button>
+            <span class="dm-nt-vol">${n.vol}</span>
+            <h1>${n.t}</h1>
+            <p class="dm-nt-cop">${n.cop}</p>
+            <div class="dm-nt-meta"><span class="dm-nt-av">P</span><div><b>Prensa Club Judicial</b><small>${n.fecha} · 3 min de lectura</small></div>
+              <span class="dm-chip gold">${n.cat}</span></div>
+          </div>
+          <figure class="dm-nt-hero">${nMedia(n)}<figcaption>${n === main ? GALERIA[0][1] : n.cop}</figcaption></figure>
+          <div class="dm-nt-body">
+            <article>
+              <p class="drop">Con el salón principal completo, el Club Judicial celebró sus 54 años de vida institucional. La noche reunió a socios, familias e invitados que acompañaron un aniversario pensado, ante todo, para encontrarse.</p>
+              <p>Durante la cena se realizó un homenaje a los socios fundadores y se presentó el nuevo sistema de gestión, que permite reservar espacios, pagar cuotas y seguir las novedades del club desde el celular.</p>
+              <blockquote>“El club es de quienes lo eligen cada semana: socios que lo cuidan y lo hacen crecer.”<small>Comisión Directiva</small></blockquote>
+              <p>La velada cerró con música en vivo en el quincho y un brindis por los próximos años. Las fotos de la noche ya están disponibles en la galería.</p>
+              <h3>Galería</h3>
+              <div class="dm-nt-gal">${GALERIA.map((g, i) => `<button data-act="lb" data-i="${i}"><img src="${g[0]}" alt=""><span>${ic("search")}</span></button>`).join("")}</div>
+              <h3>Video relacionado</h3>
+              <div class="dm-nt-video ${st.play ? "on" : ""}" data-act="play"><img src="${IMG}demo_salon.jpg" alt=""><span class="pl">${st.play ? "❚❚" : "▶"}</span>
+                <div class="dm-nt-vbar"><b>Resumen de la noche</b><small>1:42</small><i><em></em></i></div></div>
+            </article>
+            <aside>
+              <div class="dm-nt-side"><small>LA NOCHE EN NÚMEROS</small>
+                ${[["180", "asistentes"], ["54", "años de historia"], ["3", "generaciones de socios"]].map(([v, l]) => `<div class="dm-nt-num"><b data-count="${v}">0</b><span>${l}</span></div>`).join("")}</div>
+              <div class="dm-nt-side"><small>CATEGORÍA</small><div class="dm-nt-tags"><span class="dm-chip gold">${n.cat}</span><span class="dm-chip">Institucional</span><span class="dm-chip">Socios</span></div></div>
+            </aside>
+          </div>
+          <section class="dm-nt-more"><h3>Más noticias</h3><div>${more.map((m) => `<div class="dm-nt-mc">${nMedia(m)}<small>${m.vol}</small><b>${m.t}</b></div>`).join("")}</div></section>
+        </div>
+      </div>
+      ${st.lb != null ? `<div class="dm-lb" data-act="lbclose"><button class="dm-lb-x" data-act="lbclose">${ic("close")}</button>
+        <button class="dm-lb-nav l" data-act="lbprev">${ic("left")}</button><figure><img src="${box[0]}" alt=""><figcaption><b>${(st.lb ?? 0) + 1} / ${GALERIA.length}</b>${box[1]}</figcaption></figure>
+        <button class="dm-lb-nav r" data-act="lbnext">${ic("right")}</button></div>` : ""}
+    </div>`;
+  }
+
+  function countUp(root) {
+    root.querySelectorAll("[data-count]:not(.done)").forEach((el) => {
+      el.classList.add("done");
+      const to = Number(el.dataset.count), t0 = performance.now(), ms = 1400;
+      const f = (t) => {
+        const p = Math.min(1, (t - t0) / ms);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1 && el.isConnected) requestAnimationFrame(f);
+      };
+      requestAnimationFrame(f);
+    });
+  }
+
+  // eventos compartidos por la nota (portada y /noticias/:id)
+  function wireArticle(app, st, render) {
+    app.addEventListener("scroll", (e) => {
+      const s = e.target;
+      if (!s.classList || !s.classList.contains("dm-nt-scroll")) return;
+      const bar = app.querySelector(".dm-nt-prog i");
+      if (bar) bar.style.width = (100 * s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)) + "%";
+      const side = app.querySelector(".dm-nt-body aside");
+      if (side && side.offsetTop - s.scrollTop < s.clientHeight * 0.75) countUp(side);
+    }, true);
+    return (act, t) => {
+      if (act === "lb") { st.lb = Number(t.dataset.i); render(); return true; }
+      if (act === "lbnext" || act === "lbprev") { st.lb = (st.lb + (act === "lbnext" ? 1 : GALERIA.length - 1)) % GALERIA.length; render(); return true; }
+      if (act === "lbclose") { st.lb = null; render(); return true; }
+      if (act === "play") { st.play = !st.play; render(); return true; }
+      return false;
+    };
+  }
+  const keepScroll = (app, sel, fn) => { const y = app.querySelector(sel)?.scrollTop || 0; fn(); const s = app.querySelector(sel); if (s) s.scrollTop = y; };
+  const scrollToEl = (app, sc, el, off = 90) => { const s = app.querySelector(sc), t = app.querySelector(el); s.scrollTo({ top: t.offsetTop - off, behavior: "smooth" }); };
+
+  /* ---------- /home ---------- */
+  function demoPortada(host) {
+    const app = mount(host);
+    const init = () => ({ view: "home", lb: null, play: false });
+    let st = init();
+    const CUMPLE = [["Laura Pereyra", "Socia Común"], ["Diego Funes", "Socio Adherente"], ["Ana Quiroga", "Socia Común"]];
+    const NUEVOS = [["Martina Ochoa", "Común", "2 dic"], ["Federico Lucero", "Adherente", "30 nov"], ["Sofía Gatica", "Común", "27 nov"], ["Julián Torres", "Adherente", "25 nov"]];
+    const pub = NOTAS.filter((n) => n.estado === "PUBLICADA");
+
+    const home = () => `<div class="dm-hm"><div class="dm-hm-scroll">${pubNav(false)}
+      <section class="dm-hm-hero" style="background-image:url(assets_presentacion/quintaclub.webp)">
+        <div class="dm-hm-hc"><small class="dm-hm-kick">VILLA MERCEDES · SAN LUIS</small><h1>Club Judicial</h1><p>Donde los amigos se encuentran</p>
+          <div class="dm-hm-cta"><button class="dm-btn gold" data-act="vernoticias">Ver noticias →</button><button class="dm-btn wline">Explorar espacios</button></div>
+          <div class="dm-hm-stats"><div><b data-count="200">0</b><small>SOCIOS</small></div><i></i><div><b data-count="54">0</b><small>AÑOS</small></div></div></div>
+        <span class="dm-hm-chev">${ic("down")}</span>
+      </section>
+      <section class="dm-hm-sec dm-hm-social" data-sec>
+        <div class="dm-hm-box"><div class="dm-hm-bh"><span class="dm-hm-ico">${ic("cal")}</span><div><small>HOY</small><h3>Cumpleaños del día</h3></div></div>
+          ${CUMPLE.map(([n, r], i) => `<div class="dm-hm-person" style="--d:${i * 90}ms"><i class="av a${i}">${initials(n)}</i><div><b>${n}</b><small>${r}</small></div><span>¡Feliz cumple!</span></div>`).join("")}</div>
+        <div class="dm-hm-box"><div class="dm-hm-bh"><span class="dm-hm-ico">${ic("group")}</span><div><small>NUEVOS SOCIOS</small><h3>Bienvenidos al club</h3></div></div>
+          <div class="dm-hm-new">${NUEVOS.map(([n, t, f], i) => `<div class="dm-hm-nw" style="--d:${i * 90}ms"><i class="av a${i + 1}">${initials(n)}</i><b>${n}</b><small>${t} · ${f}</small></div>`).join("")}</div></div>
+      </section>
+      <section class="dm-hm-sec dm-hm-news" data-sec>
+        <div class="dm-hm-sh"><div><small>NOVEDADES</small><h2>Últimas Noticias</h2></div><button class="dm-btn sm line">Ver más noticias</button></div>
+        <div class="dm-hm-grid">${pub.map((n, i) => `<button class="dm-hm-card ${i ? "" : "big"}" data-act="open" data-id="${n.id}" style="--d:${i * 110}ms">
+            <div class="dm-hm-img">${nMedia(n)}</div><div class="dm-hm-txt"><small>${n.vol}</small><b>${n.t}</b>${i ? "" : `<p>${n.cop}</p>`}
+            <span class="dm-hm-date">${n.corta} · <em>${n.cat}</em></span></div></button>`).join("")}</div>
+      </section>
+      <footer class="dm-hm-foot"><img src="${LOGO}" alt="">Club Judicial · Villa Mercedes, San Luis</footer>
+    </div></div>`;
+
+    const article = () => articleHTML(NOTAS.find((n) => n.id === st.id) || NOTAS[0], st);
+
+    function render() {
+      still(app, st.view);
+      const sel = st.view === "home" ? ".dm-hm-scroll" : ".dm-nt-scroll";
+      keepScroll(app, sel, () => { app.innerHTML = (st.view === "home" ? home() : article()) + stamp; });
+      if (st.view === "home") countUp(app.querySelector(".dm-hm-hero"));
+      onScroll();
+    }
+    function onScroll() {
+      const s = app.querySelector(".dm-hm-scroll");
+      if (!s) return;
+      app.querySelector(".dm-hm-nav").classList.toggle("solid", s.scrollTop > 40);
+      app.querySelectorAll("[data-sec]").forEach((sec) => sec.offsetTop - s.scrollTop < s.clientHeight * 0.8 && sec.classList.add("in"));
+    }
+    app.addEventListener("scroll", (e) => e.target.classList?.contains("dm-hm-scroll") && onScroll(), true);
+    const art = wireArticle(app, st, render);
+    app.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-act]");
+      if (!t) return;
+      const act = t.dataset.act;
+      if (art(act, t)) return;
+      if (act === "vernoticias") {
+        if (st.view !== "home") { st.view = "home"; render(); }
+        return scrollToEl(app, ".dm-hm-scroll", ".dm-hm-news", 70);
+      }
+      if (act === "home") { st.view = "home"; st.lb = null; render(); app.querySelector(".dm-hm-scroll").scrollTop = 0; return onScroll(); }
+      if (act === "open") { st.view = "nota"; st.id = Number(t.dataset.id); render(); app.querySelector(".dm-nt-scroll").scrollTop = 0; }
+    });
+    render();
+
+    autoplay(host, app, {
+      reset() { st.view = "home"; st.lb = null; st.play = false; app.innerHTML = ""; render(); },
+      async script(ui) {
+        await ui.wait(1800);
+        await ui.click("[data-act=vernoticias].dm-btn");
+        await ui.wait(1500);
+        await ui.hover(".dm-hm-card:nth-child(2)");
+        await ui.wait(700);
+        await ui.hover(".dm-hm-card:nth-child(3)");
+        await ui.wait(700);
+        await ui.hover(".dm-hm-card.big");
+        await ui.wait(600);
+        await ui.click(".dm-hm-card.big");
+        await ui.wait(1500);
+        await ui.scroll(".dm-nt-scroll", 380);
+        await ui.wait(1200);
+        await ui.click(".dm-nt-back");
+        await ui.wait(900);
+        scrollToEl(app, ".dm-hm-scroll", ".dm-hm-social", 120);
+        await ui.wait(3000);
+        app.querySelector(".dm-hm-scroll").scrollTo({ top: 0, behavior: "smooth" });
+        await ui.wait(800);
+      },
+    });
+  }
+
+  /* ---------- /noticias/:id ---------- */
+  function demoNota(host) {
+    const app = mount(host);
+    const st = { lb: null, play: false, id: 3 };
+    const render = () => { still(app, st.lb == null ? "a" : "lb"); keepScroll(app, ".dm-nt-scroll", () => { app.innerHTML = articleHTML(NOTAS[0], st) + stamp; }); };
+    const art = wireArticle(app, st, render);
+    app.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-act]");
+      if (t) art(t.dataset.act, t);
+    });
+    render();
+    const sc = () => app.querySelector(".dm-nt-scroll");
+    autoplay(host, app, {
+      reset() { st.lb = null; st.play = false; render(); sc().scrollTop = 0; app.querySelector(".dm-nt-prog i").style.width = "0"; },
+      async script(ui) {
+        await ui.wait(1600);
+        for (let i = 0; i < 3; i++) { await ui.scroll(".dm-nt-scroll", 260); await ui.wait(900); }
+        scrollToEl(app, ".dm-nt-scroll", ".dm-nt-gal", 200);
+        await ui.wait(1100);
+        await ui.click(".dm-nt-gal button:nth-child(2)");
+        await ui.wait(1300);
+        await ui.click(".dm-lb-nav.r");
+        await ui.wait(1300);
+        await ui.click(".dm-lb-nav.r");
+        await ui.wait(1300);
+        await ui.click(".dm-lb-x");
+        await ui.wait(700);
+        await ui.scroll(".dm-nt-scroll", 240);
+        await ui.click(".dm-nt-video");
+        await ui.wait(2600);
+        await ui.scroll(".dm-nt-scroll", 600);
+        await ui.wait(1600);
+      },
+    });
+  }
+
+  /* ---------- /admin/noticias ---------- */
+  const CATS = ["Eventos", "Deportes", "Instalaciones", "Gastronomía", "Innovación"];
+  const ESTADO = { PUBLICADA: ["Publicada", "ok"], PROGRAMADA: ["Programada", "warn"], BORRADOR: ["Borrador", "muted"] };
+  function demoNoticias(host) {
+    const app = mount(host);
+    const init = () => ({ list: NOTAS.map((n) => ({ ...n })), filtro: "TODAS", modal: null, saving: false, flash: null });
+    let st = init();
+    const blank = () => ({ v: { vol: "", t: "", cop: "", body: "", fecha: "" }, img: "", up: false, estado: "BORRADOR", cat: "", dest: false });
+
+    const card = (n) => `<div class="dm-an-card ${st.flash === n.id ? "flash" : ""}">
+        <div class="dm-an-img">${nMedia(n)}${n.dest ? `<span class="dm-an-star">★ Destacada</span>` : ""}</div>
+        <div class="dm-an-cb"><div class="dm-an-chips"><span class="dm-chip ${ESTADO[n.estado][1]}">${ESTADO[n.estado][0]}</span><span class="dm-chip">${n.cat}</span></div>
+          <small class="dm-an-vol">${n.vol || "&nbsp;"}</small><h4>${esc(n.t)}</h4><p>${esc(n.cop)}</p>
+          <div class="dm-an-cf"><span>${ic(n.estado === "PROGRAMADA" ? "hour" : "cal")}${n.corta}</span><button class="dm-btn sm">${ic("edit")}Editar</button><button class="dm-icbtn">${ic("del")}</button></div></div></div>`;
+
+    function modal() {
+      const m = st.modal, f = (k, l, ph, area = false) => `<div class="dm-an-f"><label>${l}</label>${area
+        ? `<textarea class="dm-an-ta" data-f="${k}" placeholder="${ph}">${esc(m.v[k])}</textarea>`
+        : `<div class="dm-field"><input data-f="${k}" value="${esc(m.v[k])}" placeholder="${ph}" autocomplete="off"></div>`}</div>`;
+      return `<div class="dm-scrim"><div class="dm-dialog dm-an-dlg">
+        <div class="dm-dhead"><span class="ico">${ic("edit")}</span><div><h3>Nueva noticia</h3><small>Se publica en la portada según su estado.</small></div><button class="dm-icbtn" data-act="close">${ic("close")}</button></div>
+        <div class="dm-an-body">
+          <div class="dm-an-col">${f("vol", "Volanta (opcional)", "Texto breve que aparece sobre el título")}${f("t", "Título", "Título de la noticia")}
+            ${f("cop", "Copete (opcional)", "Resumen o bajada de la noticia")}${f("body", "Cuerpo", "Escribí el contenido de la noticia…", true)}
+            <div class="dm-an-prev"><small>VISTA PREVIA</small><div class="dm-an-pc"><div class="dm-an-pimg">${m.img ? `<img src="${m.img}" alt="">` : ic("cam")}</div>
+              <div><em data-p="vol">${esc(m.v.vol) || "VOLANTA"}</em><b data-p="t">${esc(m.v.t) || "Título de la noticia"}</b><span data-p="cop">${esc(m.v.cop) || "Copete"}</span></div></div></div></div>
+          <div class="dm-an-col">
+            <div class="dm-an-f"><label>Imagen destacada</label><div class="dm-an-drop ${m.img ? "has" : ""}">${m.img ? `<img src="${m.img}" alt=""><span class="dm-chip ok">${ic("okc")}Guardada en Railway</span>`
+              : `${ic("upload")}<small>JPG o PNG · hasta 5 MB</small><button class="dm-btn sm strong" data-act="img" ${m.up ? "disabled" : ""}>${m.up ? "Subiendo..." : "Agregar imagen"}</button>`}${m.up ? '<i class="dm-an-load"></i>' : ""}</div></div>
+            <div class="dm-an-f"><label>Estado</label><div class="dm-an-seg">${[["BORRADOR", "Borrador"], ["PUBLICADA", "Publicado"], ["PROGRAMADA", "Programado"]].map(([k, l]) => `<button data-act="estado" data-v="${k}" class="${m.estado === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+            ${m.estado === "PROGRAMADA" ? `<div class="dm-an-f dm-an-pop"><label>Fecha de publicación</label><div class="dm-field">${ic("cal")}<input data-f="fecha" value="${esc(m.v.fecha)}" placeholder="dd/mm/aaaa hh:mm" autocomplete="off"></div></div>` : ""}
+            <div class="dm-an-f"><label>Categoría</label><div class="dm-an-cats">${CATS.map((c) => `<button data-act="cat" data-v="${c}" class="${m.cat === c ? "on" : ""}">${c}</button>`).join("")}</div></div>
+            <button class="dm-an-sw ${m.dest ? "on" : ""}" data-act="dest"><i></i><span><b>Destacada</b><small>Aparece primera en la portada</small></span></button>
+          </div>
+        </div>
+        <div class="dm-dfoot"><button class="dm-btn" data-act="close">Cancelar</button><button class="dm-btn gold" data-act="save" ${st.saving ? "disabled" : ""}>${st.saving ? "Guardando..." : "Crear"}</button></div>
+      </div></div>`;
+    }
+
+    function render() {
+      still(app, st.modal ? "m" : "l");
+      const n = (k) => st.list.filter((x) => k === "TODAS" || x.estado === k).length;
+      const list = st.list.filter((x) => st.filtro === "TODAS" || x.estado === st.filtro);
+      keepScroll(app, ".dm-an-grid", () => {
+        app.innerHTML = `${adminTop("Noticias")}<div class="dm-an">
+          <div class="dm-an-head"><div><h2>Gestión de noticias</h2><p>Creá, editá y publicá noticias para el club.</p></div>
+            <div class="dm-an-hb"><button class="dm-btn">${ic("tag")}Gestionar categorías</button><button class="dm-btn gold" data-act="new">${ic("add")}Nueva noticia</button></div></div>
+          <div class="dm-an-tabs">${[["TODAS", "Todas"], ["PUBLICADA", "Publicadas"], ["PROGRAMADA", "Programadas"], ["BORRADOR", "Borradores"]].map(([k, l]) => `<button data-act="filtro" data-v="${k}" class="${st.filtro === k ? "on" : ""}">${l}<i>${n(k)}</i></button>`).join("")}</div>
+          <div class="dm-an-grid">${list.map(card).join("") || `<p class="dm-an-empty">No hay noticias en este estado.</p>`}</div>
+        </div>${st.modal ? modal() : ""}${stamp}`;
+      });
+    }
+
+    app.addEventListener("input", (e) => {
+      const k = e.target.dataset.f;
+      if (!k || !st.modal) return;
+      st.modal.v[k] = e.target.value;
+      const p = app.querySelector(`[data-p="${k}"]`);
+      if (p) p.textContent = e.target.value || { vol: "VOLANTA", t: "Título de la noticia", cop: "Copete" }[k];
+    });
+    app.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-act]");
+      if (!t) return;
+      const act = t.dataset.act, v = t.dataset.v, m = st.modal;
+      if (act === "filtro") { st.filtro = v; return render(); }
+      if (act === "new") { st.modal = blank(); return render(); }
+      if (act === "close") { st.modal = null; return render(); }
+      if (!m) return;
+      if (act === "estado") { m.estado = v; return render(); }
+      if (act === "cat") { m.cat = v; return render(); }
+      if (act === "dest") { m.dest = !m.dest; return render(); }
+      if (act === "img") {
+        m.up = true; render();
+        setTimeout(() => { if (st.modal !== m) return; m.up = false; m.img = "assets_presentacion/quintaclub.webp"; render(); toast(app, "Imagen destacada cargada exitosamente"); }, 1200);
+        return;
+      }
+      if (act === "save") {
+        if (!m.v.t.trim()) return toast(app, "El título es obligatorio", "err");
+        st.saving = true; render();
+        setTimeout(() => {
+          if (st.modal !== m) return;
+          const id = Date.now();
+          st.list.unshift({ id, vol: m.v.vol.toUpperCase(), t: m.v.t, cop: m.v.cop, cat: m.cat || "Sin categoría", estado: m.estado, dest: m.dest, img: m.img,
+            corta: m.estado === "PROGRAMADA" ? (m.v.fecha.split(" ")[0] || "Programada") : "Hoy" });
+          if (m.dest) st.list.forEach((x) => x.id !== id && (x.dest = false));
+          st.modal = null; st.saving = false; st.flash = id; st.filtro = "TODAS"; render();
+          app.querySelector(".dm-an-grid").scrollTop = 0;
+          toast(app, "Noticia creada exitosamente");
+          setTimeout(() => { if (st.flash === id) st.flash = null; }, 1600);
+        }, 1100);
+      }
+    });
+    render();
+
+    autoplay(host, app, {
+      reset() { st = init(); render(); },
+      async script(ui) {
+        await ui.wait(900);
+        await ui.click("[data-act=new]");
+        await ui.wait(700);
+        await ui.type("[data-f=vol]", "VERANO 2027");
+        await ui.type("[data-f=t]", "Abren las inscripciones a la colonia de vacaciones");
+        await ui.type("[data-f=cop]", "Del 5 de enero al 28 de febrero, para chicos de 4 a 12 años.");
+        await ui.type("[data-f=body]", "Natación, deportes y juegos…");
+        await ui.wait(300);
+        await ui.click("[data-act=img]");
+        await ui.wait(1900);
+        await ui.click("[data-act=estado][data-v=PROGRAMADA]");
+        await ui.wait(600);
+        await ui.type("[data-f=fecha]", "15/12/2026 09:00");
+        await ui.click("[data-act=cat][data-v=Deportes]");
+        await ui.wait(400);
+        await ui.click("[data-act=dest]");
+        await ui.wait(700);
+        await ui.click("[data-act=save]");
+        await ui.wait(2600);
+        await ui.click("[data-act=filtro][data-v=PROGRAMADA]");
+        await ui.wait(1600);
+        await ui.click("[data-act=filtro][data-v=TODAS]");
+        await ui.wait(1500);
+      },
+    });
+  }
+
+  const DEMOS = { socios: demoSocios, permisos: demoPermisos, flujo: demoFlujo, perfil: demoPerfil, pendiente: demoPendiente, registro: demoRegistro, portada: demoPortada, nota: demoNota, noticias: demoNoticias };
   document.querySelectorAll(".fe-demo[data-demo]").forEach((el) => DEMOS[el.dataset.demo] && DEMOS[el.dataset.demo](el));
 })();

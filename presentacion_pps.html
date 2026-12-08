@@ -56,7 +56,7 @@
                 d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"
               />
             </svg>
-            <span class="btn-text">Índice <span class="btn-count">(34)</span></span>
+            <span class="btn-text">Índice <span class="btn-count">(36)</span></span>
           </button>
           <button
             id="btn-notes"
@@ -131,7 +131,7 @@
           </div>
         </section>
 
-        <!-- SLIDE 2: ¿QUÉ PROBLEMA RESOLVIMOS? -->
+        <!-- SLIDE 3: ¿QUÉ PROBLEMA RESOLVIMOS? -->
         <section
           class="slide"
           data-slide="2"
@@ -678,10 +678,76 @@
           </div></div>
         </section>
 
-        <!-- SLIDE 11: FRONTEND PALETA DERIVADA DEL LOGO -->
+        <!-- SLIDE 11: FRONTEND SISTEMA DE DISEÑO CON TOKENS -->
         <section
           class="slide"
           data-slide="11"
+          data-speaker="matias"
+          data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
+        >
+          <div class="slide-header">
+            <div class="slide-meta">
+              <h2 class="slide-title">Sistema de Diseño Basado en Tokens</h2>
+            </div>
+            <div class="speaker-subtle-badge speaker-matias">
+              <span class="dot"></span>
+              <span>MG · Frontend</span>
+            </div>
+          </div>
+          <div class="slide-body tk">
+            <div class="tk-code">
+              <div class="tk-fn"><i></i><i></i><i></i>src/config/theme.js</div>
+              <span class="tk-ln"><span class="cm">// colores (colors.js)</span></span>
+              <span class="tk-ln" data-k="p">primary: { main: <span class="str tk-val">"#D4AF37"</span> },</span>
+              <span class="tk-ln">secondary: { main: <span class="str">"#1F261F"</span> },</span>
+              <span class="tk-ln"><span class="cm">// tipografía</span></span>
+              <span class="tk-ln">size: { h1: <span class="str">"2.5rem"</span>, h3: <span class="str">"1.5rem"</span> },</span>
+              <span class="tk-ln"><span class="cm">// espaciado base 4</span></span>
+              <span class="tk-ln">spacing: { sm: <span class="num">8</span>, base: <span class="num">16</span>, lg: <span class="num">24</span> },</span>
+              <span class="tk-ln"><span class="cm">// radios por tipo de elemento</span></span>
+              <span class="tk-ln" data-k="r">radius: { button: <span class="str">"8px"</span>, card: <span class="str tk-val">"16px"</span> },</span>
+              <span class="tk-ln">shadows: { lg: <span class="str">"0 8px 24px …"</span> },</span>
+              <span class="tk-ln">transitions: { base: <span class="str">"0.2s"</span> },</span>
+              <span class="tk-ln"><span class="cm">// responsive y capas</span></span>
+              <span class="tk-ln">breakpoints: { md: <span class="num">900</span>, lg: <span class="num">1200</span> },</span>
+              <span class="tk-ln">zIndex: { modal: <span class="num">1050</span> },</span>
+              <div class="tk-msg"><b>createTheme(tokens)</b> → cada componente lee el mismo valor.</div>
+            </div>
+            <div class="tk-ui">
+              <div class="tk-bar"><img src="assets_presentacion/logo.svg" alt="" />Club Judicial<span>Alquilar</span></div>
+              <div class="tk-stats">
+                <div><b>200</b><span>Socios activos</span></div>
+                <div><b>18</b><span>Reservas hoy</span></div>
+                <div><b>92%</b><span>Cuotas al día</span></div>
+              </div>
+              <div class="tk-cards">
+                <div class="tk-card">
+                  <div class="tk-pic" style="background-image: url(assets_presentacion/frontend/demo_salon.jpg)"></div>
+                  <div class="tk-row"><b>Salón principal</b><span class="tk-chip ok">Disponible</span></div>
+                  <div class="tk-row"><span class="tk-price">$ 95.000</span><span class="tk-btn">Reservar</span></div>
+                </div>
+                <div class="tk-card">
+                  <div class="tk-pic" style="background-image: url(assets_presentacion/frontend/demo_futbol.jpg)"></div>
+                  <div class="tk-row"><b>Fútbol 5</b><span class="tk-chip warn">Señado</span></div>
+                  <div class="tk-row"><span class="tk-price">$ 18.000</span><span class="tk-btn">Reservar</span></div>
+                </div>
+              </div>
+              <div class="tk-list">
+                <div class="tk-lh">Próximas reservas</div>
+                <div class="tk-li"><b>Pádel</b><span>Sáb 20:00 · Lucía F.</span><em class="tk-chip ok">Pagado</em></div>
+                <div class="tk-li"><b>Quincho 2</b><span>Dom 13:00 · Martín S.</span><em class="tk-chip warn">Señado</em></div>
+                <div class="tk-li"><b>Salón principal</b><span>Vie 21:00 · Carolina R.</span><em class="tk-chip info">Pendiente</em></div>
+                <div class="tk-li"><b>Fútbol 5</b><span>Lun 19:00 · Diego F.</span><em class="tk-chip ok">Pagado</em></div>
+                <div class="tk-li"><b>Asador 1</b><span>Mar 20:30 · Ana Q.</span><em class="tk-chip warn">Señado</em></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 12: FRONTEND PALETA DERIVADA DEL LOGO -->
+        <section
+          class="slide"
+          data-slide="12"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -768,10 +834,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 12: REGLAS DE DISEÑO APLICADAS A UNA PANTALLA REAL -->
+        <!-- SLIDE 13: REGLAS DE DISEÑO APLICADAS A UNA PANTALLA REAL -->
         <section
           class="slide"
-          data-slide="12"
+          data-slide="13"
           data-speaker="matias"
           data-block="BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA"
         >
@@ -812,8 +878,91 @@
               <div class="fe-col" style="min-height: 0">
                 <div class="fe-anno-box" style="flex: 1">
                   <div class="fe-anno" style="--ar: 390 / 844">
-                    <img src="assets_presentacion/frontend/fe_m_admin_alquileres.png" alt="Gestión de alquileres en celular" onclick="openLightbox(this.src)" />
-                    <span class="fe-pin" style="left: 6%; top: 20%">7</span>
+                    <div class="fe-mob" aria-label="Gestión de alquileres en celular (375px)">
+                      <div class="fe-mob-in">
+                        <div class="fe-mob-nav">
+                          <div class="fe-mob-brand">
+                            <img src="assets_presentacion/logo.svg" alt="" />
+                            <span>Club Judicial</span>
+                          </div>
+                          <div class="fe-mob-nright">
+                            <span class="fe-mob-av"><i>M</i></span>
+                            <span class="fe-mob-ham"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+                          </div>
+                        </div>
+                        <div class="fe-mob-body">
+                          <div class="fe-mob-head">
+                            <span class="fe-mob-back"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+                            <b>Gestión de alquileres</b>
+                          </div>
+                          <div class="fe-mob-acts">
+                            <span class="fe-mob-btn sec"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Más</span>
+                            <span class="fe-mob-btn pri"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nueva reserva</span>
+                          </div>
+                          <div class="fe-mob-stats">
+                            <div class="fe-mob-stat"><small>FILTRADAS</small><b>4</b></div>
+                            <div class="fe-mob-stat"><small>INGRESOS</small><b class="ok">$ 234.000,00</b></div>
+                          </div>
+                          <div class="fe-mob-search">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <span>Buscar por ID, nombre, DNI…</span>
+                          </div>
+                          <div class="fe-mob-count">4 reservas visibles</div>
+                          <article class="fe-mob-card">
+                            <div class="fe-mob-cb">
+                              <div class="fe-mob-ctop">
+                                <div class="fe-mob-cid">
+                                  <b>#85</b>
+                                  <span class="fe-mob-chip gold">PRÓXIMO</span>
+                                </div>
+                                <span class="fe-mob-chip info">Señado</span>
+                              </div>
+                              <div class="fe-mob-date">07 nov 2026</div>
+                              <div class="fe-mob-meta">Salón de Eventos · 12:00 a 18:00 hs</div>
+                              <div class="fe-mob-person">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
+                                <span>Sofía Herrera</span>
+                                <span class="fe-mob-chip def">COMÚN</span>
+                              </div>
+                              <div class="fe-mob-amts">
+                                <div><small>TOTAL</small><b>$ 66.000,00</b></div>
+                                <div class="r"><small>SALDO</small><b class="err">$ 33.000,00</b></div>
+                              </div>
+                            </div>
+                            <div class="fe-mob-cact">
+                              <span class="fe-mob-det"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>Ver detalle</span>
+                              <span class="fe-mob-ico"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+                            </div>
+                          </article>
+                          <article class="fe-mob-card">
+                            <div class="fe-mob-cb">
+                              <div class="fe-mob-ctop">
+                                <div class="fe-mob-cid">
+                                  <b>#84</b>
+                                  <span class="fe-mob-chip gold">PRÓXIMO</span>
+                                </div>
+                                <span class="fe-mob-chip def">Pend. Devolución</span>
+                              </div>
+                              <div class="fe-mob-date">02 nov 2026</div>
+                              <div class="fe-mob-meta">Quincho Principal · 12:00 a 18:00 hs</div>
+                              <div class="fe-mob-person">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 12.5-4 14 0"/></svg>
+                                <span>Pablo Díaz</span>
+                                <span class="fe-mob-chip def">COMÚN</span>
+                              </div>
+                              <div class="fe-mob-amts">
+                                <div><small>TOTAL</small><b>$ 51.000,00</b></div>
+                                <div class="r"><small>SALDO</small><b class="mut">$ 0,00</b></div>
+                              </div>
+                            </div>
+                            <div class="fe-mob-cact">
+                              <span class="fe-mob-det"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>Ver detalle</span>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="fe-pin" style="left: 5%; top: 35.5%">7</span>
                   </div>
                 </div>
                 
@@ -822,10 +971,85 @@
           </div>
         </section>
 
-        <!-- SLIDE 13: DB AUTENTICACIÓN -->
+        <!-- SLIDE 2: ESTRUCTURA DE LA PRESENTACIÓN -->
         <section
           class="slide"
-          data-slide="13"
+          data-slide="14"
+          data-speaker="equipo"
+          data-block="BLOQUE 1 — INTRODUCCIÓN"
+        >
+          <div class="slide-header">
+            <div class="slide-meta">
+              <h2 class="slide-title">Cómo vamos a presentar el sistema</h2>
+            </div>
+            <div class="speaker-subtle-badge speaker-equipo">
+              <span class="dot"></span>
+              <span>Equipo PPS</span>
+            </div>
+          </div>
+          <div class="slide-body in-body">
+            <div class="in-plan">
+              <div class="in-plan-col">
+                <div class="in-card dark">
+                  <h3>
+                    <span class="in-icon dark">
+                      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.27L4.74 7 12 3.73 19.26 7 12 9.27zM2 17l10 5 10-5-1.64-.82L12 20.18l-8.36-4L2 17zm0-5l10 5 10-5-1.64-.82L12 15.18l-8.36-4L2 12z" /></svg>
+                    </span>
+                    Recorrido por módulo y por capa
+                  </h3>
+                  <p>
+                    Luego de presentar el contexto y la arquitectura general, vamos a recorrer
+                    <strong>cada módulo funcional del sistema</strong> analizándolo desde el punto de vista de sus tres capas:
+                  </p>
+                </div>
+                <div class="in-card blue">
+                  <h3>
+                    <span class="in-icon blue">
+                      <svg viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7c0-2.21-3.58-4-8-4zm6 14c0 .55-2.69 2-6 2s-6-1.45-6-2v-2.23c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V17zm0-5c0 .55-2.69 2-6 2s-6-1.45-6-2V9.77c1.61.78 3.72 1.23 6 1.23s4.39-.45 6-1.23V12zm-6-3c-3.31 0-6-1.45-6-2s2.69-2 6-2 6 1.45 6 2-2.69 2-6 2z" /></svg>
+                    </span>
+                    Base de Datos (DB)
+                  </h3>
+                  <p>Modelo relacional, tablas, relaciones, claves y reglas de integridad en MySQL.</p>
+                </div>
+                <div class="in-card green">
+                  <h3>
+                    <span class="in-icon green">
+                      <svg viewBox="0 0 24 24"><path d="M4 6h16v4H4V6zm2 1.5v1h2v-1H6zM4 14h16v4H4v-4zm2 1.5v1h2v-1H6z" /></svg>
+                    </span>
+                    Backend (API)
+                  </h3>
+                  <p>Endpoints REST, validaciones, permisos por rol y lógica de negocio del club.</p>
+                </div>
+                <div class="in-card gold">
+                  <h3>
+                    <span class="in-icon">
+                      <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" /></svg>
+                    </span>
+                    Frontend (Front)
+                  </h3>
+                  <p>Pantallas reales, componentes compartidos, experiencia del socio y vista móvil.</p>
+                </div>
+              </div>
+              <div class="in-frame in-plan-frame">
+                <div class="in-frame-media contain">
+                  <img
+                    src="assets_presentacion/dashboard_modulos.png"
+                    alt="Panel de administración del Club Judicial con los módulos disponibles"
+                    onclick="openLightbox(this.src)"
+                  />
+                </div>
+                <div class="in-frame-caption">
+                  Panel de administración · Módulos funcionales que recorreremos capa por capa
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SLIDE 14: DB AUTENTICACIÓN -->
+        <section
+          class="slide"
+          data-slide="15"
           data-speaker="elenio"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -864,10 +1088,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 14: BACKEND API DE AUTENTICACIÓN -->
+        <!-- SLIDE 15: BACKEND API DE AUTENTICACIÓN -->
         <section
           class="slide"
-          data-slide="14"
+          data-slide="16"
           data-speaker="german"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -881,7 +1105,7 @@
             </div>
           </div>
           <div class="slide-body be-body">
-<div class="be-wrap be-stepper" data-dur="5600">
+<div class="be-wrap be-stepper" data-dur="5600" data-seq-step="1600">
 <ol class="be-src"><li><b>Login</b> El socio ingresa con DNI y contraseña; el personal usa su propio endpoint /login-admin.</li><li><b>Verificación con Bcrypt</b> La API busca el hash del usuario y lo compara con bcrypt.compare(): nunca se guarda ni se compara texto plano.</li><li><b>Doble token JWT</b> Si coincide, emite un access token de 15 minutos y un refresh token de 7 días.</li><li><b>Request protegido</b> Cada pedido viaja con Authorization: Bearer. Se verifica el JWT y los middlewares de rol (isAdmin, canManageAlquileres…) responden 403 si el rol no alcanza.</li><li><b>Renovación silenciosa</b> Cuando el access token vence, la API responde 401 (falla de autenticación, no de rol) y el cliente usa el refresh token para obtener uno nuevo, sin volver a loguearse.</li></ol>
 <div class="be-stage be-grid-17">
   <div class="be-seq">
@@ -934,10 +1158,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 15: FRONTEND ACCESO, REGISTRO Y SESIONES -->
+        <!-- SLIDE 16: FRONTEND ACCESO, REGISTRO Y SESIONES -->
         <section
           class="slide"
-          data-slide="15"
+          data-slide="17"
           data-speaker="matias"
           data-block="BLOQUE 3 — AUTENTICACIÓN Y REGISTRO"
         >
@@ -988,10 +1212,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 16: DB SOCIOS -->
+        <!-- SLIDE 17: DB SOCIOS -->
         <section
           class="slide"
-          data-slide="16"
+          data-slide="18"
           data-speaker="elenio"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1032,10 +1256,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 17: BACKEND API DE SOCIOS -->
+        <!-- SLIDE 18: BACKEND API DE SOCIOS -->
         <section
           class="slide"
-          data-slide="17"
+          data-slide="19"
           data-speaker="german"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1100,10 +1324,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 18: FRONTEND PERFIL DEL SOCIO Y PANEL DE SOCIOS -->
+        <!-- SLIDE 19: FRONTEND PERFIL DEL SOCIO Y PANEL DE SOCIOS -->
         <section
           class="slide"
-          data-slide="18"
+          data-slide="20"
           data-speaker="matias"
           data-block="BLOQUE 4 — GESTIÓN DE SOCIOS"
         >
@@ -1163,10 +1387,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 19: DB ESPACIOS Y ALQUILERES -->
+        <!-- SLIDE 20: DB ESPACIOS Y ALQUILERES -->
         <section
           class="slide"
-          data-slide="19"
+          data-slide="21"
           data-speaker="elenio"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1211,10 +1435,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 20: FRONTEND CATÁLOGO Y RESERVA DE ESPACIOS -->
+        <!-- SLIDE 21: FRONTEND CATÁLOGO Y RESERVA DE ESPACIOS -->
         <section
           class="slide"
-          data-slide="20"
+          data-slide="22"
           data-speaker="matias"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1265,10 +1489,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 21: BACKEND API DE ALQUILERES -->
+        <!-- SLIDE 22: BACKEND API DE ALQUILERES -->
         <section
           class="slide"
-          data-slide="21"
+          data-slide="23"
           data-speaker="german"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1330,10 +1554,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 22: FRONTEND MIS RESERVAS Y PANEL DE ALQUILERES -->
+        <!-- SLIDE 23: FRONTEND MIS RESERVAS Y PANEL DE ALQUILERES -->
         <section
           class="slide"
-          data-slide="22"
+          data-slide="24"
           data-speaker="matias"
           data-block="BLOQUE 5 — ESPACIOS Y ALQUILERES"
         >
@@ -1380,10 +1604,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 23: DB CUOTAS Y PAGOS -->
+        <!-- SLIDE 24: DB CUOTAS Y PAGOS -->
         <section
           class="slide"
-          data-slide="23"
+          data-slide="25"
           data-speaker="elenio"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1426,10 +1650,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 24: BACKEND INTEGRACIÓN PAGOS -->
+        <!-- SLIDE 25: BACKEND INTEGRACIÓN PAGOS -->
         <section
           class="slide"
-          data-slide="24"
+          data-slide="26"
           data-speaker="german"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1496,10 +1720,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 25: FRONTEND PAGO DE CUOTAS CON MERCADOPAGO -->
+        <!-- SLIDE 26: FRONTEND PAGO DE CUOTAS CON MERCADOPAGO -->
         <section
           class="slide"
-          data-slide="25"
+          data-slide="27"
           data-speaker="matias"
           data-block="BLOQUE 6 — PAGOS Y CUOTAS"
         >
@@ -1557,10 +1781,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 26: DB NOTICIAS -->
+        <!-- SLIDE 27: DB NOTICIAS -->
         <section
           class="slide"
-          data-slide="26"
+          data-slide="28"
           data-speaker="elenio"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
@@ -1599,10 +1823,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 27: FRONTEND PORTADA Y NOTICIAS -->
+        <!-- SLIDE 28: FRONTEND PORTADA Y NOTICIAS -->
         <section
           class="slide"
-          data-slide="27"
+          data-slide="29"
           data-speaker="matias"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
@@ -1644,16 +1868,16 @@
               <div class="fe-shots main-side">
                 <div class="fe-shot">
                   <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">clubjudicialvm.com.ar<b>/home</b></span></div>
-                  <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_home.jpg" alt="Portada del sitio" onclick="openLightbox(this.src)" /></div>
+                  <div class="fe-shot-media"><div class="fe-demo" data-demo="portada" role="application" aria-label="Demo interactiva: portada del sitio"></div></div>
                 </div>
                 <div class="fe-side">
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/noticias/3</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_noticia.jpg" alt="Detalle de noticia" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><div class="fe-demo" data-demo="nota" role="application" aria-label="Demo interactiva: nota con galería"></div></div>
                   </div>
                   <div class="fe-shot">
                     <div class="fe-shot-bar"><i></i><i></i><i></i><span class="fe-shot-url">…<b>/admin/noticias</b></span></div>
-                    <div class="fe-shot-media"><img src="assets_presentacion/frontend/fe_admin_noticias.jpg" alt="Gestión de noticias" onclick="openLightbox(this.src)" /></div>
+                    <div class="fe-shot-media"><div class="fe-demo" data-demo="noticias" role="application" aria-label="Demo interactiva: editor de noticias"></div></div>
                   </div>
                 </div>
               </div>
@@ -1661,10 +1885,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 28: BACKEND API DE NOTICIAS -->
+        <!-- SLIDE 29: BACKEND API DE NOTICIAS -->
         <section
           class="slide"
-          data-slide="28"
+          data-slide="30"
           data-speaker="german"
           data-block="BLOQUE 7 — NOTICIAS Y PRENSA"
         >
@@ -1718,10 +1942,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 29: ESTRATEGIA DE TESTING E2E -->
+        <!-- SLIDE 30: ESTRATEGIA DE TESTING E2E -->
         <section
           class="slide"
-          data-slide="29"
+          data-slide="31"
           data-speaker="matias"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -1772,10 +1996,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 30: DESPLIEGUE EN PRODUCCIÓN -->
+        <!-- SLIDE 31: DESPLIEGUE EN PRODUCCIÓN -->
         <section
           class="slide"
-          data-slide="30"
+          data-slide="32"
           data-speaker="elenio"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -1821,10 +2045,10 @@
 </div>
         </section>
 
-        <!-- SLIDE 31: AUDITORÍA Y REGISTRO DE ACTIVIDAD -->
+        <!-- SLIDE 32: AUDITORÍA Y REGISTRO DE ACTIVIDAD -->
         <section
           class="slide"
-          data-slide="31"
+          data-slide="33"
           data-speaker="elenio"
           data-block="BLOQUE 8 — TESTING, CALIDAD Y DESPLIEGUE"
         >
@@ -1855,10 +2079,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 32: CONCLUSIONES DEL EQUIPO -->
+        <!-- SLIDE 33: CONCLUSIONES DEL EQUIPO -->
         <section
           class="slide"
-          data-slide="32"
+          data-slide="34"
           data-speaker="equipo"
           data-block="BLOQUE 9 — CONCLUSIONES"
         >
@@ -1905,10 +2129,10 @@
           </div>
         </section>
 
-        <!-- SLIDE 33: IMPACTO ORGANIZACIONAL Y FUTURO -->
+        <!-- SLIDE 34: IMPACTO ORGANIZACIONAL Y FUTURO -->
         <section
           class="slide"
-          data-slide="33"
+          data-slide="35"
           data-speaker="equipo"
           data-block="BLOQUE 9 — CONCLUSIONES"
         >
@@ -1924,24 +2148,21 @@
             </div>
           </div>
           <div class="slide-body be-body">
-<div class="be-impact" id="be-impact" data-state="antes">
+<div class="be-impact" id="be-impact" data-state="ahora">
   <div class="be-imp-left">
-    <div class="be-imp-h"><h3>Impacto real en la organización</h3>
-      <div class="be-switch"><button type="button" data-state="antes">Antes</button><button type="button" data-state="ahora">Con el sistema</button><i></i></div>
-    </div>
     <div class="be-cmps"><div class="be-cmp" style="--i:0"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="be-cmp-b"><small>Reservas</small>
- <p class="a0">Las reservas de canchas y quinchos se hacían de forma manual, anotadas en papel.</p><p class="a1"><b>Reservas online</b> de canchas y salones, sin solapamientos.</p></div></div><div class="be-cmp" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div class="be-cmp-b"><small>Cuotas</small>
- <p class="a0">El socio no podía consultar su deuda ni pagar a distancia.</p><p class="a1"><b>Transparencia total:</b> consulta y paga cuotas 24/7.</p></div></div><div class="be-cmp" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div class="be-cmp-b"><small>Administración</small>
- <p class="a0">Planillas Excel dispersas, papel e inconsistencias contables.</p><p class="a1"><b>Menos carga administrativa</b> y datos centralizados.</p></div></div></div>
+ <p class="a1"><b>Reservas online</b> de canchas y salones, sin solapamientos.</p></div></div><div class="be-cmp" style="--i:1"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div class="be-cmp-b"><small>Cuotas</small>
+ <p class="a1"><b>Transparencia total:</b> consulta y paga cuotas 24/7.</p></div></div><div class="be-cmp" style="--i:2"><span class="be-ic "><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div class="be-cmp-b"><small>Administración</small>
+ <p class="a1"><b>Menos carga administrativa</b> y datos centralizados.</p></div></div></div>
   </div>
 </div>
 </div>
         </section>
 
-        <!-- SLIDE 34: CIERRE Y PREGUNTAS -->
+        <!-- SLIDE 35: CIERRE Y PREGUNTAS -->
         <section
           class="slide be-endslide"
-          data-slide="34"
+          data-slide="36"
           data-speaker="equipo"
           data-block="BLOQUE 9 — CONCLUSIONES"
         >
@@ -2006,7 +2227,7 @@
       <footer class="bottom-bar">
         <div class="slide-counter">
           <span class="current" id="current-slide-num">1</span>
-          <span>/ <span id="total-slide-num">34</span></span>
+          <span>/ <span id="total-slide-num">36</span></span>
           <select id="quick-jump" class="quick-jump-select">
             <!-- Opciones generadas dinámicamente -->
           </select>
@@ -2051,7 +2272,7 @@
               font-size: 1.3rem;
             "
           >
-            Índice General de Diapositivas (34)
+            Índice General de Diapositivas (36)
           </h2>
           <button
             id="btn-close-index"
@@ -2073,12 +2294,43 @@
     </div>
 
     <script>
+      // Animaciones a pedido: al llegar a la diapositiva quedan quietas (reset) y
+      // arrancan con el botón ▶ del encabezado, así hay tiempo para explicar antes.
+      window.ppsPlayGate = function (slide, play, reset) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pps-play";
+        let on = false;
+        const set = (v) => {
+          on = v;
+          btn.classList.toggle("on", v);
+          btn.textContent = v ? "■ Detener" : "▶ Iniciar animación";
+        };
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          btn.blur();
+          if (on) { reset(); set(false); } else { set(true); play(); }
+        });
+        const header = slide.querySelector(".slide-header");
+        const badge = header && header.querySelector(".speaker-subtle-badge");
+        if (badge) header.insertBefore(btn, badge);
+        else (header || slide).appendChild(btn);
+        const idle = () => { reset(); set(false); };
+        let act = slide.classList.contains("active");
+        new MutationObserver(() => {
+          const a = slide.classList.contains("active");
+          if (a !== act) { act = a; idle(); }
+        }).observe(slide, { attributes: true, attributeFilter: ["class"] });
+        idle();
+      };
+    </script>
+    <script>
       // Guión detallado para cada una de las 34 diapositivas
       const speakerNotesData = {
         1: {
           speaker: "Matías Giménez (Apertura)",
           content: "<strong>Qué decir:</strong> 'Buenos días al tribunal evaluador, profesor Altaba y presentes. Presentamos la defensa de nuestra Práctica Profesional Supervisada: Sistema de Gestión Integral para el Club Social, Cultural y Deportivo Judicial de Villa Mercedes. Nuestro equipo: Elenio García en Base de Datos, Germán Muñoz en Backend y quien les habla, Matías Giménez, en Frontend.'",
-          handover: "Pase a Germán: Mi compañero Germán explicará la problemática detectada en la institución."
+          handover: "Antes de entrar en la problemática, explicamos brevemente cómo organizamos la exposición."
         },
         2: {
           speaker: "Germán Muñoz [Backend]",
@@ -2123,124 +2375,134 @@
         10: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'Implementamos GitFlow con la rama main protegida. Todo cambio requirió Pull Request con revisión cruzada. En GitHub Actions configuramos un pipeline de CI que corre las pruebas E2E de Playwright ante cada PR, contra una base de datos de testing réplica, aislada de producción, y con sufijos aleatorios en DNI y usuarios para que ninguna corrida choque con otra. Si un test falla, el merge queda bloqueado para asegurar que no haya regresiones en producción.'",
-          handover: "Pase a Matías: Matías mostrará de dónde sale la identidad visual del sistema."
+          handover: "Pase a Matías: Matías mostrará cómo se organiza el diseño visual con tokens."
         },
         11: {
+          speaker: "Matías Giménez [Frontend]",
+          content: "<strong>Qué decir:</strong> 'Para que 34 páginas se vean como un solo producto, armé un sistema de diseño basado en tokens dentro de src/config. A la izquierda está theme.js: cada valor tiene un nombre con significado, como primary para el dorado, radius.card para las tarjetas o spacing en base 4. En App.jsx esos tokens se pasan a createTheme de Material UI, y a la derecha se ve una pantalla armada solo con ellos. Miren qué pasa si cambio un token: cambia el color principal y se actualizan juntos los botones, los precios y los indicadores; cambio el radio de las tarjetas y todas se ajustan. La regla es simple: en las pantallas no se escriben valores sueltos, solo tokens. Si mañana cambia el dorado, se cambia en un único lugar.'",
+          handover: "Sigo yo: de dónde sale la paleta de colores."
+        },
+        12: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Antes de los módulos, cómo definimos la identidad visual. La paleta sale del escudo del club: el dorado del sol es el color primario, el de la acción principal de cada pantalla; y como blanco sobre dorado da 2,1 a 1, el texto de los botones va en verde, que da 7,4 a 1. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: títulos, header y texto, con 15,5 a 1 sobre blanco. El fondo del escudo lo bajé un tono para que las tarjetas blancas se despeguen. Brillo, rayos y anillo quedan afuera porque son detalles de la ilustración, y verde, naranja, rojo y azul se reservan para estados. Todo esto vive como tokens en src/config/colors.js: en las pantallas no se escriben colores sueltos, así que si mañana cambia el dorado, se cambia en un solo lugar.'",
           handover: "Sigo yo: las reglas que fijamos para aplicar este sistema."
         },
-        12: {
+        13: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Las reglas de diseño no quedaron solo escritas: cada una la resuelve un componente compartido. Sobre la pantalla de alquileres se ven todas: el encabezado común con AdminPageLayout, una sola acción principal en dorado, las métricas arriba con AdminStatCard, los estados con StatusChip, que usan siempre el mismo color para el mismo estado, tablas con el dato principal arriba y el secundario abajo, y las acciones de fila en íconos grises con un menú. La séptima regla es que cada pantalla se revisa a 375 píxeles: en el celular, esa misma tabla pasa a tarjetas y las acciones extra van al menú Más. Y nada lleva valores sueltos: todo sale de los tokens.'",
           handover: "Pase a Elenio: Comenzamos con los módulos funcionales. Elenio iniciará con la base de datos de Autenticación."
         },
-        13: {
+        14: {
+          speaker: "Equipo PPS",
+          content: "<strong>Qué decir:</strong> 'Para que el recorrido sea claro, después de introducir el problema y la arquitectura general, vamos a presentar cada módulo del sistema —los que ven en pantalla en el panel del club— analizándolo siempre desde sus tres capas: primero la Base de Datos (DB), luego la API en el Backend y por último el Frontend.'",
+          handover: "Pase a Germán: Mi compañero Germán explicará la problemática detectada en la institución."
+        },
+        15: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Separamos la cuenta para entrar de la ficha del socio. En Usuario solo hay nombre de usuario, la contraseña cifrada con Bcrypt y si la cuenta está activa. Los datos civiles, como DNI, legajo y tipo de socio, están en Socio. Gracias a eso, el personal de tesorería o secretaría puede tener cuenta sin figurar en el padrón. Los roles están en un catálogo cerrado, Rol, y la tabla intermedia Usuario_Rol permite que una persona tenga varios, por ejemplo Alquileres y Prensa. Por último, el motor cuida los datos: Username, DNI y Legajo son únicos y, si se borra una cuenta, ON DELETE CASCADE elimina sus roles y su ficha sin dejar registros huérfanos.'",
           handover: "Pase a Germán: Germán explicará cómo la API gestiona este acceso mediante doble token JWT."
         },
-        14: {
+        16: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'La API de autenticación implementa un esquema de doble token JWT: Access Token de 15 minutos para peticiones seguras y Refresh Token de 7 días para renovación silenciosa. Las contraseñas se guardan como hash bcrypt con 10 rondas de salt. En cada endpoint protegido primero se verifica el JWT: si falta o venció, la API responde 401. Después, los middlewares de rol como isAdmin o canManageAlquileres validan los permisos: si el rol no alcanza, responde 403 Forbidden.'",
           handover: "Pase a Matías: Matías mostrará cómo consume el frontend esta capa de autenticación."
         },
-        15: {
+        17: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría.'",
           handover: "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
         },
-        16: {
+        18: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'El socio titular está en Socio, con DNI y legajo únicos, su tipo y un campo Aprobado que arranca en falso: nadie entra hasta que secretaría lo aprueba. Cada familiar es una fila en Miembro_Familiar, con su foto de DNI en Railway; así no hay columnas fijas como Hijo1 o Hijo2. El parentesco sale de un catálogo, para no tener variantes mal escritas. Los cambios de datos sensibles no se hacen directo: el socio genera una solicitud con los valores nuevos y secretaría la aprueba, quedando registrado quién y cuándo. Lo mismo para altas y bajas de familiares. Y para el buscador del panel usamos índices FULLTEXT sobre nombre, apellido y email.'",
           handover: "Pase a Germán: Germán detallará las reglas de negocio de la API de socios."
         },
-        17: {
+        19: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'En la API de socios, el registro inicial nace en estado Pendiente. El administrador revisa la documentación y aprueba o rechaza, momento en que el sistema despacha un email automático vía Resend. Ningún socio puede modificar su DNI directamente: debe generar una solicitud auditable.'",
           handover: "Pase a Matías: Matías mostrará el perfil del socio y el panel de socios."
         },
-        18: {
+        20: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'En /perfil el socio ve sus datos organizados en secciones. Lo importante es que los cambios no se guardan directo: generan una solicitud que secretaría revisa. Del otro lado, /admin/socios es una bandeja con altas, cambios de datos y cambios de familiares. Al aprobar un alta, el modal pregunta si es un socio nuevo o uno que ya existía, porque eso define su deuda inicial. Y en /admin/usuarios el superadmin gestiona al personal con una matriz de permisos por rol.'",
           handover: "Pase a Elenio: Entramos al módulo de Alquileres. Elenio explicará la disponibilidad y el Event Scheduler."
         },
-        19: {
+        21: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Espacio guarda las reglas de cada cancha o quincho: precio para socios y no socios, seña mínima, seguro y anticipación máxima. Con Espacio_Precio_Dia se puede cobrar distinto un sábado que un martes. Horario_Espacio define las franjas, con un UNIQUE que impide repetirlas y un CHECK para que inicio y fin sean distintos. Como un espacio ofrece varios accesorios y un accesorio sirve para varios espacios, esa relación N:M se resuelve con la tabla intermedia Espacio_Accesorio; Accesorio lleva el stock. La reserva es Alquiler: guarda total, saldo, estado y, si es un invitado, sus datos y un token de seguimiento. Alquiler_Espacio une la reserva con el turno, y la API valida la disponibilidad en una transacción. Finalmente, FechaExpiracion marca hasta cuándo se puede pagar la seña: un job que corre cada minuto cancela las vencidas y libera el horario.'",
           handover: "Pase a Matías: Matías mostrará cómo reserva un socio desde la web, de punta a punta."
         },
-        20: {
+        22: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Desde el catálogo cualquiera puede reservar. La reserva es un wizard cuyos pasos se arman según el caso: si el espacio no tiene accesorios no aparece Adicionales, y Tus Datos solo aparece para invitados o cuando hace falta un CBU para devolver el seguro. El calendario deshabilita los días sin turnos y las fechas completas, y el total se calcula con la tarifa de socio o de invitado. Un invitado sin cuenta sigue su alquiler con un link con token y paga por MercadoPago; por eso esas páginas de retorno son públicas. Al final de la demo se ve Mis alquileres: la cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y la opción de cancelar o cambiar la fecha con más de 10 días de anticipación.'",
           handover: "Pase a Germán: Germán explicará qué hace la API detrás de esa reserva: concurrencia, vencimiento de la seña y tokens de invitado."
         },
-        21: {
+        23: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'La API asegura la disponibilidad con una transacción SQL: si dos pedidos llegan al mismo turno, el primero se confirma y el segundo hace rollback, así no hay solapamientos. La seña vence en 1 hora, o 24 horas para un invitado aprobado; si no se paga, el cron expireAlquileres cancela la reserva y libera el horario. Para invitados generamos un TokenSeguimiento único que les permite gestionar su turno sin crear cuenta. Al cancelar, el turno se libera al instante. No hay reembolsos automáticos: con menos de 48 horas la seña queda retenida, y el único reintegro sistematizado es el seguro de depósito, que el administrador devuelve tras revisar las instalaciones.'",
           handover: "Pase a Matías: Matías mostrará cómo el encargado gestiona esas reservas desde el panel."
         },
-        22: {
+        24: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Del lado del panel, alquileres se filtra por estado y fecha, alterna entre tabla y tarjetas, exporta a Excel y permite cargar reservas manuales o cancelar con devolución de seña. Y en espacios se configuran precios por día, horarios, imágenes y accesorios con stock.'",
           handover: "Pase a Elenio: Pasamos al Módulo de Pagos y Cuotas. Elenio explicará la estructura de cuotas y cajas."
         },
-        23: {
+        25: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Cada socio tiene una cuota por mes, y el UNIQUE entre socio y período impide generarla dos veces. PorcentajePagado va de 0 a 1 con un CHECK, así una cuota puede quedar pendiente, parcial o pagada. Un pago se reparte entre varias cuotas mediante Pago_Cuota. Para no sumar todo el historial cada vez que alguien abre su perfil, guardamos la deuda ya calculada en Deuda_Socio; es una desnormalización a propósito que se actualiza en la misma transacción del pago. Cada pago aprobado genera un movimiento de caja, con un UNIQUE que impide registrarlo dos veces. Y los pagos de la planilla de sueldos quedan atados a su importación, de modo que se puede revertir completa mientras no esté confirmada.'",
           handover: "Pase a Germán: Germán explicará la integración de MercadoPago y el procesador de planillas con Rollback."
         },
-        24: {
+        26: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'Integramos MercadoPago Checkout Pro en dos circuitos: cuotas, en /api/pagos, y alquileres, en /api/pagos-alquileres. La API crea la preferencia y registra el pago en estado PENDIENTE. Cuando MercadoPago notifica por webhook, validamos el paymentId contra su API y, en una transacción atómica, descontamos cuotas en Deuda_Socio, registramos el Pago y el ingreso en Caja_Movimiento; una notificación repetida se ignora. Para las retenciones de haberes procesamos el Excel con la librería xlsx cruzando por CUIL, solo para socios de tipo COMÚN, y desarrollamos un Rollback transaccional que revierte una planilla errónea restaurando las deudas previas.'",
           handover: "Pase a Matías: Matías mostrará cómo el socio paga sus cuotas desde el portal."
         },
-        25: {
+        27: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'En /pagos-cuotas el socio ve cuántas cuotas debe, el valor vigente y el total, El pago online con MercadoPago está integrado: el front genera la preferencia y redirige a la pasarela, pero el club decidió mantenerlo desactivado por ahora y se habilita con una variable de configuración, sin tocar código. Si debe más de 6 meses, el guard solo le deja esta pantalla para que regularice. Al volver, la página de retorno lee el payment_id y le explica si se acreditó, quedó pendiente o fue rechazado.'",
           handover: "Pase a Elenio: Avanzamos al Módulo de Noticias. Elenio comentará el esquema editorial."
         },
-        26: {
+        28: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'La tabla Noticia sigue la estructura de un diario: volanta, título, copete y cuerpo, más imagen destacada y un link de video. Las categorías están en un catálogo, y RESTRICT impide borrar una categoría con noticias. Las fotos de la galería van en Noticia_Imagen con su orden; guardamos la URL de cada foto, alojada en Railway. El autor apunta a Usuario con SET NULL: si se da de baja esa cuenta, la noticia sigue publicada. Y con el estado y la fecha de publicación, prensa puede dejar notas en borrador o programadas; el portal solo muestra las publicadas.'",
           handover: "Pase a Matías: Matías mostrará la portada y la interfaz editorial."
         },
-        27: {
+        29: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'La portada es la cara pública del club: el hero, los cumpleaños del día, la bienvenida a los socios recién aprobados y las últimas noticias publicadas. La nota respeta la estructura periodística, con volanta, copete, galería y video. Y el editor del panel maneja los estados borrador, programado y publicado, con categorías e imágenes guardadas en Railway.'",
           handover: "Pase a Germán: Germán detallará la API editorial, la subida de imágenes con Multer a Railway y la seguridad por rol."
         },
-        28: {
+        30: {
           speaker: "Germán Muñoz [Backend]",
           content: "<strong>Qué decir:</strong> 'Recibimos las imágenes con Multer en memoria y las guardamos en Railway, junto al backend, que las sirve por URL pública. Aplicamos validaciones contra ataques XSS en el cuerpo y, con el middleware canManageNoticias, restringimos la publicación a los roles ADMIN_NOTICIAS y SUPERADMIN: cualquier otro rol recibe 403.'",
           handover: "Pase a Matías: Entramos al Bloque 8 de Testing y Despliegue. Matías iniciará con la suite de Playwright."
         },
-        29: {
+        31: {
           speaker: "Matías Giménez [Frontend]",
           content: "<strong>Qué decir:</strong> 'Para asegurar la calidad escribimos 25 archivos de pruebas con Playwright, 108 pruebas en total, que usan la aplicación como lo haría una persona. Son dos suites distintas. La real tiene 29 pruebas de punta a punta: corre contra la API y una base de datos de prueba, registra un socio, lo aprueba el admin, reserva, paga y cambia datos del perfil. La mock tiene 79 pruebas de interfaz: intercepta las llamadas a la API con respuestas fijas y valida en segundos los estados de pantalla, como los permisos por rol y la caja chica. No las llamo E2E porque no pasan por el backend. Todo se ejecuta automáticamente en cada Pull Request.'",
           handover: "Pase a Elenio: Elenio explicará el despliegue en la nube."
         },
-        30: {
+        32: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Todo el sistema está publicado en Railway. Cuando un socio entra desde el celular, la conexión viaja por HTTPS. Railway sirve la pantalla web hecha en React, y desde ahí el navegador le pide datos a la API en Node.js con Express. La API verifica el token, aplica las reglas y se conecta a MySQL por la red interna del proyecto. Las claves, como el token de MercadoPago o los datos de la base, son variables de entorno de Railway y no están en el código. Desde la API se cobra con MercadoPago, se guardan fotos en Railway y se mandan mails con Resend. Además, el sistema trabaja solo: un job cada minuto cancela las señas vencidas y un evento de MySQL arma cada día el resumen de pagos.'",
           handover: "Sigo yo: muestro cómo queda registrada la actividad del sistema en la auditoría."
         },
-        31: {
+        33: {
           speaker: "Elenio García [Base de Datos]",
           content: "<strong>Qué decir:</strong> 'Además de guardar los datos, el sistema deja registro de la actividad: quién hizo cada acción y cuándo, sobre reservas, datos de socios, pagos y planillas. Esta pantalla del panel de administración nos permite rastrear cualquier cambio ante un reclamo o un error.'",
           handover: "Pase a Equipo: Pasamos a las conclusiones; cada uno comparte el balance de su capa."
         },
-        32: {
+        34: {
           speaker: "Equipo Completo (Los Tres)",
           content: "<strong>Qué decir (conclusión del equipo, se reparte entre los tres):</strong> <br><b>Elenio:</b> 'Como conclusión general, la Práctica Profesional Supervisada nos permitió integrar los conocimientos de la carrera en un sistema real, que hoy está en producción y moderniza la gestión del Club Judicial. Desde Bases de Datos y Sistemas de Información construimos un modelo íntegro a partir de los procesos reales del club.' <br><b>Germán:</b> 'Ingeniería de Software y Paradigmas de Programación nos dieron la base para una arquitectura en capas, con patrones de diseño como MVC, middleware y capa de servicios. Programación Web, Redes y Sistemas Distribuidos y Paralelo se reflejan en una aplicación cliente-servidor segura y con la concurrencia controlada.' <br><b>Matías:</b> 'Y no fue solo técnica: Organización Empresarial, Ética y Habilitación Profesional y Auditoría de Sistemas nos guiaron para alinear los roles con la institución, resguardar los datos personales y dejar trazabilidad de cada operación. Es un sistema preparado para crecer con el club.'",
           handover: "Sigue el equipo: cerramos con el impacto institucional."
         },
-        33: {
+        35: {
           speaker: "Equipo Completo (Los Tres)",
           content: "<strong>Qué decir:</strong> 'El impacto en el Club Judicial es contundente: las reservas, que antes se hacían de forma manual, ahora son online y sin solapamientos; los socios ganaron autogestión 24/7 para consultar y pagar cuotas, y secretaría redujo el trabajo manual repetitivo.'",
           handover: "Pase a Cierre: Cierre de la presentación y apertura de preguntas del tribunal."
         },
-        34: {
+        36: {
           speaker: "Equipo Completo (Cierre)",
           content: "<strong>Qué decir:</strong> 'Agradecemos profundamente a la Universidad Nacional de Villa Mercedes, a la Escuela de Ingeniería, a nuestro tutor Ing. Alejandro Marcelo Altaba y al supervisor Fernando Rigoni por su acompañamiento. Quedamos a total disposición del tribunal evaluador para responder sus preguntas. ¡Muchas gracias!'",
           handover: "Fin de la exposición oral."
@@ -2611,12 +2873,7 @@
           correr(corrida).catch(() => {});
         }
 
-        new MutationObserver(() => {
-          if (slide.classList.contains("active")) iniciar();
-          else corrida++;
-        }).observe(slide, { attributes: true, attributeFilter: ["class"] });
-
-        if (slide.classList.contains("active")) iniciar();
+        window.ppsPlayGate(slide, iniciar, () => { corrida++; reiniciar(); });
       })();
     </script>
     <script>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alternativas de capturas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Fira+Code:wght@400;500&display=swap" />
+<style>
+  :root {
+    --green: #273b27;
+    --green-2: #476946;
+    --gold: #c29a1d;
+    --gold-d: #9a7b16;
+    --ink: #1f2a1f;
+    --muted: #6b7468;
+    --card: #f7f6f2;
+    --line: #e4e1d8;
+    --app: #eeedea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e7e1; font-family: Outfit, sans-serif; color: var(--ink); padding: 32px 16px 80px; }
+  .intro { max-width: 1200px; margin: 0 auto 28px; }
+  .intro h1 { font-family: "Playfair Display", serif; font-size: 2rem; }
+  .intro p { color: var(--muted); margin-top: 6px; }
+  .alt { max-width: 1200px; margin: 0 auto 44px; }
+  .alt-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .alt-head b { font-size: 1.6rem; font-weight: 800; color: var(--gold-d); }
+  .alt-head h2 { font-size: 1.15rem; }
+  .alt-head p { color: var(--muted); font-size: 0.92rem; }
+
+  /* ---------- lienzo 16:9 que escala con cqw ---------- */
+  .slide {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+  .in { position: absolute; inset: 0; padding: 2.6cqw 3.2cqw; display: flex; flex-direction: column; }
+  .hd { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 1cqw; margin-bottom: 1.4cqw; flex: none; }
+  .tag { font-size: .72cqw; font-weight: 700; letter-spacing: .12cqw; color: var(--green-2); text-transform: uppercase; }
+  .ttl { font-family: "Playfair Display", serif; font-size: 2.2cqw; line-height: 1.15; color: var(--ink); }
+  .sub { font-size: .9cqw; color: #4a5248; margin-top: .2cqw; }
+  .badge { align-self: start; font-size: .75cqw; font-weight: 600; border: 1px solid #e6d9a8; background: #fbf6e6; border-radius: 99px; padding: .25cqw .8cqw; }
+  .body { flex: 1; min-height: 0; position: relative; }
+
+  /* tarjetas de texto */
+  .cards { display: flex; flex-direction: column; gap: .8cqw; }
+  .c { background: var(--card); border: 1px solid var(--line); border-radius: .8cqw; padding: 1cqw 1.2cqw; }
+  .c.g { border-left: .35cqw solid var(--gold); }
+  .c.v { border-left: .35cqw solid var(--green-2); }
+  .c h4 { font-size: 1.1cqw; margin-bottom: .5cqw; }
+  .c li { font-size: .92cqw; list-style: none; margin: .35cqw 0; padding-left: 1cqw; position: relative; line-height: 1.35; }
+  .c li::before { content: ""; position: absolute; left: 0; top: .5cqw; width: .4cqw; height: .4cqw; border-radius: 50%; background: var(--gold); }
+  .routes { display: flex; flex-wrap: wrap; gap: .4cqw; }
+  .routes code { font-family: "Fira Code", monospace; font-size: .8cqw; background: #fff; border: 1px solid var(--line); border-radius: .35cqw; padding: .15cqw .45cqw; }
+
+  /* ventana de navegador */
+  .win { background: #fff; border: 1px solid var(--line); border-radius: .7cqw; overflow: hidden; box-shadow: 0 .6cqw 2cqw rgba(30,40,30,.14); display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: .35cqw; padding: .45cqw .7cqw; background: #f4f1ea; border-bottom: 1px solid var(--line); }
+  .bar i { width: .5cqw; height: .5cqw; border-radius: 50%; background: #d8d4c7; }
+  .bar span { margin-left: .4cqw; flex: 1; font-family: "Fira Code", monospace; font-size: .68cqw; color: var(--green); background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: .1cqw .7cqw; white-space: nowrap; overflow: hidden; }
+  .bar span b { color: var(--gold-d); font-weight: 500; }
+  .shot { aspect-ratio: 16/9; background: var(--app) center top / cover no-repeat; }
+  .s1 { background-image: url(assets_presentacion/frontend/fe_admin_socios.jpg); }
+  .s2 { background-image: url(assets_presentacion/frontend/fe_perfil.png); }
+  .s3 { background-image: url(assets_presentacion/frontend/fe_admin_usuarios.jpg); }
+  .cap { font-size: .78cqw; color: var(--muted); margin-top: .5cqw; }
+  .cap b { color: var(--ink); font-weight: 600; }
+
+  /* ===== 1 · Actual ===== */
+  .a1 .body { display: grid; grid-template-columns: 35fr 65fr; gap: 1.6cqw; }
+  .a1 .shots { display: flex; flex-direction: column; gap: .8cqw; align-items: center; justify-content: center; }
+  .a1 .main { width: 76%; }
+  .a1 .row { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; width: 100%; }
+
+  /* ===== 2 · Ventana con pestañas ===== */
+  .a2 .body { display: grid; grid-template-columns: 27fr 73fr; gap: 1.6cqw; align-items: center; }
+  .a2 .tabs { display: flex; gap: .2cqw; padding: .5cqw .6cqw 0; background: #e8e4da; }
+  .a2 .tabs button { font: 500 .78cqw Outfit, sans-serif; border: 0; background: transparent; padding: .45cqw 1cqw; border-radius: .5cqw .5cqw 0 0; color: var(--muted); cursor: pointer; }
+  .a2 .tabs button.on { background: #f4f1ea; color: var(--ink); box-shadow: 0 -1px 0 var(--line); }
+  .a2 .tabs button em { font-style: normal; font-family: "Fira Code", monospace; color: var(--gold-d); margin-left: .3cqw; }
+
+  /* ===== 3 · A sangre con panel de vidrio ===== */
+  .a3 .bleed { position: absolute; top: 9cqw; right: -3cqw; bottom: -2cqw; width: 74%; border-radius: 1cqw 0 0 0; overflow: hidden; box-shadow: -1cqw 1cqw 3cqw rgba(0,0,0,.18); }
+  .a3 .bleed .shot { height: 100%; aspect-ratio: auto; background-position: left top; }
+  .a3 .glass { position: absolute; left: 3.2cqw; top: 9.5cqw; width: 30%; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.7); border-radius: 1cqw; padding: 1.4cqw; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.16); z-index: 2; }
+  .a3 .glass .c { background: transparent; border: 0; padding: .6cqw 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  .a3 .glass .c:last-child { border-bottom: 0; }
+  .a3 .mini { position: absolute; left: 3.2cqw; bottom: 2.6cqw; display: flex; gap: .7cqw; z-index: 2; }
+  .a3 .mini .win { width: 13cqw; }
+
+  /* ===== 4 · Notebook ===== */
+  .a4 .body { display: grid; grid-template-columns: 30fr 70fr; gap: 1.6cqw; align-items: center; }
+  .laptop { position: relative; width: 88%; margin: 0 auto; }
+  .lid { background: #1d1f1d; border-radius: 1.2cqw 1.2cqw 0 0; padding: 1cqw 1cqw 1.2cqw; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.25); }
+  .lid .shot { border-radius: .2cqw; }
+  .base { height: 1.3cqw; background: linear-gradient(#d9dbd8, #b5b8b4); border-radius: 0 0 1.6cqw 1.6cqw; margin: 0 -5%; position: relative; }
+  .base::after { content: ""; position: absolute; left: 42%; right: 42%; top: 0; height: .5cqw; background: #9fa29e; border-radius: 0 0 .6cqw .6cqw; }
+  .a4 .float { position: absolute; width: 34%; }
+  .a4 .f1 { right: -4%; top: -8%; transform: rotate(2deg); }
+  .a4 .f2 { left: -8%; bottom: 6%; transform: rotate(-2deg); }
+
+  /* ===== 5 · Cascada ===== */
+  .a5 .body { display: grid; grid-template-columns: 32fr 68fr; gap: 1.6cqw; }
+  .stack { position: relative; }
+  .stack .win { position: absolute; width: 64%; transition: transform .35s ease, z-index 0s; cursor: pointer; }
+  .stack .w1 { left: 0; top: 0; z-index: 3; }
+  .stack .w2 { left: 14%; top: 12%; z-index: 2; }
+  .stack .w3 { left: 28%; top: 24%; z-index: 1; }
+  .stack .win:hover { transform: translateY(-1cqw); z-index: 5; }
+
+  /* ===== 6 · Perspectiva 3D ===== */
+  .a6 .body { display: flex; flex-direction: column; gap: 1.2cqw; }
+  .a6 .cards { flex-direction: row; }
+  .a6 .cards .c { flex: 1; }
+  .gallery { flex: 1; display: flex; align-items: center; justify-content: center; perspective: 120cqw; gap: 1.5cqw; }
+  .gallery .win { width: 30%; transform: rotateY(22deg); transform-origin: center; transition: transform .4s; }
+  .gallery .win:nth-child(2) { width: 36%; transform: rotateY(0) translateZ(4cqw); }
+  .gallery .win:nth-child(3) { transform: rotateY(-22deg); }
+  .gallery .win:hover { transform: rotateY(0) translateZ(6cqw); }
+
+  /* ===== 7 · Abanico ===== */
+  .a7 .body { display: grid; grid-template-columns: 32fr 68fr; gap: 1.6cqw; }
+  .fan { position: relative; }
+  .fan .win { position: absolute; width: 62%; left: 19%; top: 14%; transform-origin: 50% 160%; transition: transform .35s; }
+  .fan .win:nth-child(1) { transform: rotate(-11deg); }
+  .fan .win:nth-child(3) { transform: rotate(11deg); }
+  .fan .win:nth-child(2) { z-index: 2; transform: translateY(-2cqw); }
+  .fan .win:hover { z-index: 5; }
+
+  /* ===== 8 · Bento ===== */
+  .a8 .body { display: grid; grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1cqw; }
+  .a8 .tile { border-radius: 1cqw; overflow: hidden; position: relative; }
+  .a8 .t-main { grid-column: 2 / 4; grid-row: 1 / 2; }
+  .a8 .t-text { grid-row: 1 / 3; background: var(--green); color: #fff; padding: 1.8cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .a8 .t-text h3 { font-family: "Playfair Display", serif; font-size: 1.9cqw; line-height: 1.2; }
+  .a8 .t-text li { color: #e8ede6; font-size: .95cqw; list-style: none; margin: .7cqw 0; padding-left: 1.1cqw; position: relative; }
+  .a8 .t-text li::before { content: ""; position: absolute; left: 0; top: .55cqw; width: .45cqw; height: .45cqw; border-radius: 50%; background: var(--gold); }
+  .a8 .t-text .routes code { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: #f1e3b0; }
+  .a8 .tile .shot { position: absolute; inset: 0; aspect-ratio: auto; }
+  .a8 .lbl { position: absolute; left: .8cqw; bottom: .8cqw; background: rgba(31,42,31,.86); color: #fff; font-family: "Fira Code", monospace; font-size: .72cqw; padding: .25cqw .7cqw; border-radius: 99px; }
+
+  /* ===== 9 · Miniaturas laterales ===== */
+  .a9 .body { display: grid; grid-template-columns: 26fr 10fr 64fr; gap: 1.2cqw; align-items: center; }
+  .rail { display: flex; flex-direction: column; gap: .8cqw; }
+  .rail button { border: 2px solid transparent; border-radius: .6cqw; overflow: hidden; padding: 0; cursor: pointer; background: none; opacity: .6; transition: .2s; text-align: left; }
+  .rail button.on { border-color: var(--gold); opacity: 1; }
+  .rail button span { display: block; font: 500 .66cqw "Fira Code", monospace; padding: .25cqw .4cqw; background: #fff; color: var(--green); }
+
+  /* ===== 10 · Galería en fila ===== */
+  .a10 .body { display: flex; flex-direction: column; gap: 1.6cqw; justify-content: center; }
+  .a10 .cards { flex-direction: row; }
+  .a10 .cards .c { flex: 1; }
+  .a10 .rowg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; }
+
+  /* ===== 11 · Foco con anotaciones ===== */
+  .a11 .body { display: grid; grid-template-columns: 30fr 70fr; gap: 1.8cqw; align-items: center; }
+  .steps { display: flex; flex-direction: column; gap: 1cqw; }
+  .step { display: grid; grid-template-columns: 2.2cqw 1fr; gap: .8cqw; align-items: start; }
+  .num { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 800; font-size: 1cqw; display: grid; place-items: center; box-shadow: 0 0 0 .3cqw rgba(194,154,29,.2); }
+  .step b { font-size: 1.05cqw; display: block; }
+  .step span { font-size: .88cqw; color: #4a5248; }
+  .hot { position: relative; }
+  .hot .num { position: absolute; }
+  .ring { position: absolute; border: .2cqw solid var(--gold); border-radius: .6cqw; box-shadow: 0 0 0 100cqw rgba(20,28,20,.0); }
+
+  /* ===== 12 · Zoom al detalle ===== */
+  .a12 .body { display: grid; grid-template-columns: 30fr 70fr; gap: 1.8cqw; align-items: center; }
+  .zoomwrap { position: relative; }
+  .zoomwrap .big { border-radius: 1cqw; overflow: hidden; box-shadow: 0 1cqw 3cqw rgba(0,0,0,.16); }
+  .zoomwrap .big .shot { aspect-ratio: 16/9; background-size: 230%; background-position: 13% 58%; }
+  .zoomwrap .map { position: absolute; right: -1.5cqw; bottom: -2cqw; width: 30%; border: .3cqw solid #fff; border-radius: .7cqw; overflow: hidden; box-shadow: 0 1cqw 2.5cqw rgba(0,0,0,.25); }
+  .zoomwrap .map i { position: absolute; left: 8%; top: 38%; width: 42%; height: 42%; border: .18cqw solid var(--gold); border-radius: .3cqw; }
+  .zoomwrap .chip { position: absolute; left: 1cqw; top: 1cqw; background: var(--green); color: #fff; font: .78cqw "Fira Code", monospace; padding: .3cqw .8cqw; border-radius: 99px; }
+
+  /* ===== 13 · Editorial ===== */
+  .a13 .in { padding: 0; flex-direction: row; }
+  .a13 .left { width: 40%; padding: 3cqw 3cqw 3cqw 3.2cqw; display: flex; flex-direction: column; }
+  .a13 .left .ttl { font-size: 2.6cqw; margin: .6cqw 0 .8cqw; }
+  .a13 .left .lead { font-size: 1.05cqw; color: #4a5248; line-height: 1.5; margin-bottom: 1.6cqw; }
+  .a13 .right { flex: 1; background: var(--green); position: relative; overflow: hidden; }
+  .a13 .right .win { position: absolute; width: 82%; }
+  .a13 .r1 { left: 9%; top: 9%; }
+  .a13 .r2 { left: 4%; bottom: -6%; width: 46% !important; }
+  .a13 .r3 { right: -4%; bottom: 6%; width: 46% !important; }
+  .a13 .ghost { position: absolute; right: 2cqw; top: 1cqw; font-family: "Playfair Display", serif; font-size: 13cqw; color: rgba(255,255,255,.05); line-height: 1; }
+
+  /* ===== 14 · Antes / después del clic (flujo) ===== */
+  .a14 .body { display: flex; flex-direction: column; gap: 1.4cqw; justify-content: center; }
+  .flow { display: grid; grid-template-columns: 1fr 3cqw 1fr 3cqw 1fr; align-items: center; }
+  .flow .arrow { text-align: center; color: var(--gold); font-size: 2cqw; }
+  .flow .who { font-size: .72cqw; font-weight: 700; letter-spacing: .1cqw; text-transform: uppercase; color: var(--green-2); margin-bottom: .5cqw; }
+  .a14 .cards { flex-direction: row; }
+  .a14 .cards .c { flex: 1; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Alternativas para acomodar las capturas</h1>
+  <p>Todas usan la misma slide (20 · Perfil del Socio y Panel de Socios) con las capturas reales. Pasá el mouse o hacé clic en las que son interactivas. Decime el número que más te guste (o una mezcla).</p>
+</div>
+
+<!-- plantilla de encabezado reutilizada -->
+<template id="hd"><div class="hd"><div><div class="tag">Bloque 4 · Padrón social</div><div class="ttl">Frontend: Perfil del Socio y Panel de Socios</div><div class="sub">El socio pide cambios; secretaría los aprueba</div></div><div class="badge">● MG · Frontend</div></div></template>
+<template id="cards"><div class="cards"><div class="c"><h4>Rutas</h4><div class="routes"><code>/perfil</code><code>/admin</code><code>/admin/socios</code><code>/admin/usuarios</code></div></div><div class="c g"><h4>Perfil</h4><ul><li>Datos, familia y seguridad en secciones.</li><li>Cada cambio genera una <b>solicitud</b> a aprobar.</li></ul></div><div class="c v"><h4>Panel</h4><ul><li>Bandeja de altas y cambios con <b>Aprobar / Rechazar</b>.</li><li><b>Matriz de permisos</b> por rol para el personal.</li></ul></div></div></template>
+<template id="w1"><div class="win"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar<b>/admin/socios</b></span></div><div class="shot s1"></div></div></template>
+<template id="w2"><div class="win"><div class="bar"><i></i><i></i><i></i><span>…<b>/perfil</b></span></div><div class="shot s2"></div></div></template>
+<template id="w3"><div class="win"><div class="bar"><i></i><i></i><i></i><span>…<b>/admin/usuarios</b></span></div><div class="shot s3"></div></div></template>
+
+<section class="alt"><div class="alt-head"><b>1</b><h2>Actual · principal + fila</h2><p>La de hoy, como referencia.</p></div>
+<div class="slide a1"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="shots"><div class="main"><x-w1></x-w1></div><div class="row"><x-w2></x-w2><x-w3></x-w3></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>2</b><h2>Una sola ventana con pestañas</h2><p>Una captura grande; cada ruta es una pestaña del navegador. Clic para cambiar.</p></div>
+<div class="slide a2"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="win tabwin"><div class="tabs"><button class="on" data-s="s1">Socios<em>/admin/socios</em></button><button data-s="s2">Perfil<em>/perfil</em></button><button data-s="s3">Admins<em>/admin/usuarios</em></button></div><div class="bar"><i></i><i></i><i></i><span class="u">clubjudicialvm.com.ar<b>/admin/socios</b></span></div><div class="shot s1"></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>3</b><h2>A sangre con panel de vidrio</h2><p>La captura sale por el borde derecho; el texto flota encima en un panel translúcido.</p></div>
+<div class="slide a3"><div class="in"><x-hd></x-hd></div><div class="bleed"><div class="shot s1"></div></div><div class="glass"><div class="c"><h4>Perfil</h4><ul><li>Cada cambio genera una <b>solicitud</b>.</li></ul></div><div class="c"><h4>Panel</h4><ul><li><b>Aprobar / Rechazar</b> altas y cambios.</li><li><b>Matriz de permisos</b> por rol.</li></ul></div></div><div class="mini"><x-w2></x-w2><x-w3></x-w3></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>4</b><h2>Notebook con ventanas flotantes</h2><p>La principal dentro de una notebook dibujada; las secundarias flotan sobre los bordes.</p></div>
+<div class="slide a4"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="laptop"><div class="lid"><div class="shot s1"></div></div><div class="base"></div><div class="float f1"><x-w3></x-w3></div><div class="float f2"><x-w2></x-w2></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>5</b><h2>Cascada de ventanas</h2><p>Ventanas apiladas en diagonal, como un escritorio real. Al pasar el mouse sube la ventana.</p></div>
+<div class="slide a5"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="stack"><div class="win w1"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar<b>/admin/socios</b></span></div><div class="shot s1"></div></div><div class="win w2"><div class="bar"><i></i><i></i><i></i><span>…<b>/perfil</b></span></div><div class="shot s2"></div></div><div class="win w3"><div class="bar"><i></i><i></i><i></i><span>…<b>/admin/usuarios</b></span></div><div class="shot s3"></div></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>6</b><h2>Galería en perspectiva 3D</h2><p>Texto arriba en tres columnas; las tres pantallas abajo giradas como en una exposición.</p></div>
+<div class="slide a6"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="gallery"><x-w2></x-w2><x-w1></x-w1><x-w3></x-w3></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>7</b><h2>Abanico</h2><p>Las capturas abiertas en abanico como cartas, la principal al centro.</p></div>
+<div class="slide a7"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="fan"><x-w2></x-w2><x-w1></x-w1><x-w3></x-w3></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>8</b><h2>Bento</h2><p>Grilla de mosaicos sin marco de navegador: texto en un bloque verde, capturas a ras.</p></div>
+<div class="slide a8"><div class="in"><x-hd></x-hd><div class="body"><div class="tile t-text"><div><h3>El socio pide,<br />secretaría aprueba</h3><ul><li>Perfil en secciones: datos, familia, seguridad.</li><li>Cada cambio es una <b>solicitud</b>.</li><li>Bandeja con <b>Aprobar / Rechazar</b>.</li><li><b>Matriz de permisos</b> por rol.</li></ul></div><div class="routes"><code>/perfil</code><code>/admin/socios</code><code>/admin/usuarios</code></div></div><div class="tile t-main"><div class="shot s1"></div><span class="lbl">/admin/socios</span></div><div class="tile"><div class="shot s2"></div><span class="lbl">/perfil</span></div><div class="tile"><div class="shot s3"></div><span class="lbl">/admin/usuarios</span></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>9</b><h2>Visor con miniaturas</h2><p>Una captura grande y una tira de miniaturas al costado. Clic en una miniatura para verla en grande.</p></div>
+<div class="slide a9"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="rail"><button class="on" data-s="s1" data-u="/admin/socios"><div class="shot s1"></div><span>/admin/socios</span></button><button data-s="s2" data-u="/perfil"><div class="shot s2"></div><span>/perfil</span></button><button data-s="s3" data-u="/admin/usuarios"><div class="shot s3"></div><span>/admin/usuarios</span></button></div><div class="win viewer"><div class="bar"><i></i><i></i><i></i><span class="u">clubjudicialvm.com.ar<b>/admin/socios</b></span></div><div class="shot s1"></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>10</b><h2>Galería en fila</h2><p>Texto arriba, tres capturas del mismo tamaño abajo con su pie. Simple y ordenada.</p></div>
+<div class="slide a10"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="rowg"><div><x-w2></x-w2><div class="cap"><b>Socio</b> · edita su perfil y genera la solicitud</div></div><div><x-w1></x-w1><div class="cap"><b>Secretaría</b> · aprueba o rechaza</div></div><div><x-w3></x-w3><div class="cap"><b>Superadmin</b> · asigna permisos por rol</div></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>11</b><h2>Una captura con anotaciones</h2><p>Una sola pantalla grande con puntos numerados que se leen en orden a la izquierda.</p></div>
+<div class="slide a11"><div class="in"><x-hd></x-hd><div class="body"><div class="steps"><div class="step"><div class="num">1</div><div><b>Buscador del padrón</b><span>Nombre, DNI, CUIL o legajo; exporta a Excel.</span></div></div><div class="step"><div class="num">2</div><div><b>Solicitudes pendientes</b><span>Altas y cambios que pidió el socio desde /perfil.</span></div></div><div class="step"><div class="num">3</div><div><b>Aprobar / Rechazar</b><span>Un clic; el socio recibe el resultado.</span></div></div><div class="step"><div class="num">4</div><div><b>Nuevo socio</b><span>Alta directa desde secretaría.</span></div></div></div><div class="hot"><x-w1></x-w1><div class="num" style="left:22%;top:31%">1</div><div class="num" style="left:13%;top:46%">2</div><div class="num" style="left:17%;top:69%">3</div><div class="num" style="left:79%;top:16%">4</div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>12</b><h2>Zoom al detalle + mapa</h2><p>La captura ampliada en la parte importante y un mapa chico de la página completa marcando dónde está.</p></div>
+<div class="slide a12"><div class="in"><x-hd></x-hd><div class="body"><x-cards></x-cards><div class="zoomwrap"><div class="big"><div class="shot s1"></div></div><span class="chip">/admin/socios · solicitud pendiente</span><div class="map"><div class="shot s1"></div><i></i></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>13</b><h2>Editorial</h2><p>Mitad texto tipo revista, mitad un paño verde institucional con las capturas compuestas.</p></div>
+<div class="slide a13"><div class="in"><div class="left"><div class="tag">Bloque 4 · Padrón social</div><div class="ttl">El socio pide cambios; secretaría los aprueba</div><div class="lead">Perfil del socio y panel de socios: cada cambio queda como solicitud hasta que el personal lo revisa.</div><x-cards></x-cards></div><div class="right"><div class="ghost">04</div><div class="win r1"><div class="bar"><i></i><i></i><i></i><span>clubjudicialvm.com.ar<b>/admin/socios</b></span></div><div class="shot s1"></div></div><div class="win r2"><div class="bar"><i></i><i></i><i></i><span>…<b>/perfil</b></span></div><div class="shot s2"></div></div><div class="win r3"><div class="bar"><i></i><i></i><i></i><span>…<b>/admin/usuarios</b></span></div><div class="shot s3"></div></div></div></div></div></section>
+
+<section class="alt"><div class="alt-head"><b>14</b><h2>Flujo de pantallas</h2><p>Las capturas en el orden en que ocurre el proceso, unidas por flechas y con quién actúa en cada paso.</p></div>
+<div class="slide a14"><div class="in"><x-hd></x-hd><div class="body"><div class="flow"><div><div class="who">1 · Socio</div><x-w2></x-w2></div><div class="arrow">→</div><div><div class="who">2 · Secretaría</div><x-w1></x-w1></div><div class="arrow">→</div><div><div class="who">3 · Superadmin</div><x-w3></x-w3></div></div><div class="cards"><div class="c g"><h4>Perfil</h4><ul><li>Cada cambio genera una <b>solicitud</b> a aprobar.</li></ul></div><div class="c v"><h4>Panel</h4><ul><li><b>Aprobar / Rechazar</b> altas y cambios.</li></ul></div><div class="c"><h4>Permisos</h4><ul><li><b>Matriz</b> de permisos por rol del personal.</li></ul></div></div></div></div></div></section>
+
+<script>
+  // reemplaza los marcadores <x-…> por sus plantillas
+  for (const name of ["hd", "cards", "w1", "w2", "w3"]) {
+    const tpl = document.getElementById(name);
+    document.querySelectorAll("x-" + name).forEach((el) => el.replaceWith(tpl.content.cloneNode(true)));
+  }
+  // 2 · pestañas
+  document.querySelectorAll(".tabwin").forEach((w) => {
+    w.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+      w.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      w.querySelector(".shot").className = "shot " + b.dataset.s;
+      w.querySelector(".u").innerHTML = "clubjudicialvm.com.ar<b>" + b.querySelector("em").textContent + "</b>";
+    }));
+  });
+  // 9 · miniaturas
+  document.querySelectorAll(".a9").forEach((s) => {
+    const v = s.querySelector(".viewer");
+    s.querySelectorAll(".rail button").forEach((b) => b.addEventListener("click", () => {
+      s.querySelectorAll(".rail button").forEach((x) => x.classList.toggle("on", x === b));
+      v.querySelector(".shot").className = "shot " + b.dataset.s;
+      v.querySelector(".u").innerHTML = "clubjudicialvm.com.ar<b>" + b.dataset.u + "</b>";
+    }));
+  });
+</script>
+</body>
+</html>

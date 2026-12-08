@@ -1,33 +1,38 @@
 const slide = {
   "id": 21,
-  "type": "split",
-  "speaker": "german",
-  "speakerLabel": "GM · Backend",
+  "type": "frontend-custom",
+  "speaker": "matias",
+  "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 5 — ESPACIOS Y ALQUILERES",
   "blockTag": "Bloque 5 · Deportes & Alquileres",
-  "title": "Backend: API de Alquileres y Turnos",
-  "subtitle": "Concurrencia atómica, token de invitado y reintegros",
-  "cards": [
+  "title": "Frontend: Catálogo y Reserva de Espacios",
+  "subtitle": "Socios e invitados reservan y pagan online",
+  "routes": [
+    "/espacios",
+    "/espacios/:id/reservar",
+    "/alquiler-guest/:token",
+    "/pagos-alquileres/…"
+  ],
+  "images": [
     {
-      "accent": "accent-green",
-      "heading": "Motor de Reservas",
-      "list": [
-        "Transacciones SQL",
-        "TokenSeguimiento para invitados",
-        "Cancelación con devolución"
-      ]
+      "src": "assets_presentacion/frontend/fe_reservar.jpg",
+      "alt": "Wizard de reserva con turnos"
     },
     {
-      "accent": "accent-gold",
-      "heading": "Endpoints",
-      "code": "<span class=\"method m-get\">GET</span> /api/espacios/:id/horarios-disponibles<br><span class=\"method m-post\">POST</span> /api/alquileres<br><span class=\"method m-patch\">PATCH</span> /api/alquileres/:id/cancelar"
+      "src": "assets_presentacion/frontend/fe_espacios.jpg",
+      "alt": "Catálogo de espacios"
+    },
+    {
+      "src": "assets_presentacion/frontend/fe_pago_alq_pending.png",
+      "alt": "Retorno de pago pendiente de alquiler"
     }
-  ]
+  ],
+  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
 };
 
 export const notes = {
-  "speaker": "Germán Muñoz [Backend]",
-  "content": "<strong>Qué decir:</strong> 'La API asegura la disponibilidad con una transacción SQL: si dos pedidos llegan al mismo turno, el primero se confirma y el segundo hace rollback, así no hay solapamientos. La seña vence en 1 hora, o 24 horas para un invitado aprobado; si no se paga, el cron expireAlquileres cancela la reserva y libera el horario. Para invitados generamos un TokenSeguimiento único que les permite gestionar su turno sin crear cuenta. Al cancelar, el turno se libera al instante. No hay reembolsos automáticos: con menos de 48 horas la seña queda retenida, y el único reintegro sistematizado es el seguro de depósito, que el administrador devuelve tras revisar las instalaciones.'",
-  "handover": "Pase a Matías: Matías mostrará cómo el encargado gestiona esas reservas desde el panel."
+  "speaker": "Matías Giménez [Frontend]",
+  "content": "<strong>Qué decir:</strong> 'Desde el catálogo cualquiera puede reservar. La reserva es un wizard cuyos pasos se arman según el caso: si el espacio no tiene accesorios no aparece Adicionales, y Tus Datos solo aparece para invitados o cuando hace falta un CBU para devolver el seguro. El calendario deshabilita los días sin turnos y las fechas completas, y el total se calcula con la tarifa de socio o de invitado. Un invitado sin cuenta sigue su alquiler con un link con token y paga por MercadoPago; por eso esas páginas de retorno son públicas. Al final de la demo se ve Mis alquileres: la cuenta regresiva para pagar la seña, el pago en revisión si transfirió, y la opción de cancelar o cambiar la fecha con más de 10 días de anticipación.'",
+  "handover": "Pase a Germán: Germán explicará qué hace la API detrás de esa reserva: concurrencia, vencimiento de la seña y tokens de invitado."
 };
 export default slide;

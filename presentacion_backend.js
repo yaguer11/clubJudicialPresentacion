@@ -107,10 +107,50 @@
         schedule();
       });
     }
-    // Sin panel de recorrido (sin botón ▶): se muestra todo junto de una vez.
-    // Al entrar a la diapositiva se limpian las clases y se vuelven a poner,
-    // así las animaciones de entrada se reproducen cada vez.
+    // Sin panel de recorrido (sin botón ▶): se muestra todo junto de una vez,
+    // salvo si tiene data-seq-step="ms", donde las peticiones (.be-msg) van
+    // apareciendo y animándose de una en una.
     if (!playBtn) {
+      const seqMs = Number(root.dataset.seqStep) || 0;
+      if (seqMs > 0) {
+        const msgs = [...root.querySelectorAll(".be-msg")];
+        const fixedOn = onEls.filter((el) => !el.classList.contains("be-msg"));
+        const fixedFrom = fromEls.filter((el) => !el.classList.contains("be-msg"));
+        // Actores y tarjetas del costado siempre visibles y sin animación de apagado
+        fixedOn.concat(tabEls).forEach((el) => el.classList.add("on"));
+        fixedFrom.forEach((el) => el.classList.add("in"));
+        let seqTimer = null;
+        let idx = -1;
+
+        const clearSeq = () => {
+          clearTimeout(seqTimer);
+          idx = -1;
+          msgs.forEach((m) => m.classList.remove("in", "on"));
+        };
+
+        const tick = () => {
+          idx++;
+          if (idx >= msgs.length) return;
+          msgs.forEach((m, i) => {
+            m.classList.toggle("in", i <= idx);
+            m.classList.toggle("on", i === idx);
+          });
+          if (idx + 1 < msgs.length) {
+            seqTimer = setTimeout(tick, seqMs);
+          }
+        };
+
+        onSlideActive(
+          slide,
+          () => {
+            clearSeq();
+            seqTimer = setTimeout(tick, 350);
+          },
+          clearSeq,
+        );
+        return;
+      }
+
       root.classList.add("be-all");
       const clear = () => {
         delete root.dataset.step;
@@ -267,32 +307,10 @@
     );
   });
 
-  /* ---------- Diapositiva 38: interruptor Antes / Ahora ---------- */
+  /* ---------- Diapositiva 34: estado fijo "Con el sistema" ---------- */
   (function () {
     const root = document.getElementById("be-impact");
     if (!root) return;
-    const slide = root.closest(".slide");
-    const btns = [...root.querySelectorAll(".be-switch button")];
-    let timer = null;
-    let state = "antes";
-    function set(s) {
-      state = s;
-      root.dataset.state = s;
-      btns.forEach((b) => b.classList.toggle("on", b.dataset.state === s));
-    }
-    btns.forEach((b) =>
-      b.addEventListener("click", (e) => {
-        e.stopPropagation();
-        clearTimeout(timer);
-        set(b.dataset.state);
-      }),
-    );
-    onSlideActive(
-      slide,
-      () => {
-        set("antes");
-      },
-      () => clearTimeout(timer),
-    );
+    root.dataset.state = "ahora";
   })();
 })();

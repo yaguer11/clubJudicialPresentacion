@@ -4,17 +4,13 @@ const slide = {
   "speaker": "matias",
   "speakerLabel": "MG · Frontend",
   "block": "BLOQUE 2 — METODOLOGÍA Y ARQUITECTURA",
-  "blockTag": "Bloque 2 · Reglas de Diseño",
-  "title": "Reglas de Diseño Aplicadas a una Pantalla Real",
-  "subtitle": "Las convenciones de config/README.md, cada una resuelta por un componente compartido",
+  "blockTag": "Bloque 2 · Identidad Visual",
+  "title": "Paleta Institucional a partir del Logo",
+  "subtitle": "Los colores del escudo, llevados a tokens con contraste accesible para pantalla",
   "images": [
     {
-      "src": "assets_presentacion/frontend/fe_rules_admin.png",
-      "alt": "Gestión de alquileres con las reglas de diseño señaladas"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_m_admin_alquileres.png",
-      "alt": "Gestión de alquileres en celular"
+      "src": "assets_presentacion/logo.svg",
+      "alt": "Logo del Club Judicial"
     }
   ],
   "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
@@ -22,7 +18,7 @@ const slide = {
 
 export const notes = {
   "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'Las reglas de diseño no quedaron solo escritas: cada una la resuelve un componente compartido. Sobre la pantalla de alquileres se ven todas: el encabezado común con AdminPageLayout, una sola acción principal en dorado, las métricas arriba con AdminStatCard, los estados con StatusChip, que usan siempre el mismo color para el mismo estado, tablas con el dato principal arriba y el secundario abajo, y las acciones de fila en íconos grises con un menú. La séptima regla es que cada pantalla se revisa a 375 píxeles: en el celular, esa misma tabla pasa a tarjetas y las acciones extra van al menú Más. Y nada lleva valores sueltos: todo sale de los tokens.'",
-  "handover": "Pase a Elenio: Comenzamos con los módulos funcionales. Elenio iniciará con la base de datos de Autenticación."
+  "content": "<strong>Qué decir:</strong> 'Antes de los módulos, cómo definimos la identidad visual. La paleta sale del escudo del club: el dorado del sol es el color primario, el de la acción principal de cada pantalla; y como blanco sobre dorado da 2,1 a 1, el texto de los botones va en verde, que da 7,4 a 1. El verde de los pinos lo oscurecí casi a negro y reemplaza al negro de las letras: títulos, header y texto, con 15,5 a 1 sobre blanco. El fondo del escudo lo bajé un tono para que las tarjetas blancas se despeguen. Brillo, rayos y anillo quedan afuera porque son detalles de la ilustración, y verde, naranja, rojo y azul se reservan para estados. Todo esto vive como tokens en src/config/colors.js: en las pantallas no se escriben colores sueltos, así que si mañana cambia el dorado, se cambia en un solo lugar.'",
+  "handover": "Sigo yo: las reglas que fijamos para aplicar este sistema."
 };
 export default slide;

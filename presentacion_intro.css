@@ -2477,3 +2477,56 @@
 .cg-ic { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-green-pale); display: grid; place-items: center; }
 .cg-ic svg { width: 30px; height: 30px; fill: none; stroke: var(--brand-green-light); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cg-area { justify-content: flex-start; padding: 44px 26px 26px; gap: 18px; }
+
+/* Slide 2: Estructura de la presentación (módulos por capa + captura del panel) */
+.in-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.48fr);
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+.in-plan-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  justify-content: center;
+}
+.in-plan-col .in-card {
+  padding: 13px 18px;
+  gap: 5px;
+}
+.in-plan-col .in-card h3 {
+  font-size: 1.24rem;
+}
+.in-plan-col .in-card p {
+  font-size: 1.08rem;
+  line-height: 1.38;
+}
+.in-plan-col .in-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.in-plan-col .in-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.in-plan-col .in-icon.blue {
+  background: rgba(25, 118, 210, 0.12);
+}
+.in-plan-col .in-icon.blue svg {
+  fill: #1976d2;
+}
+.in-plan-frame {
+  background: #f5f4f0;
+}
+.in-plan-frame .in-frame-media.contain img {
+  padding: 10px;
+}
+@media (max-width: 900px) {
+  .in-plan {
+    grid-template-columns: 1fr;
+  }
+}

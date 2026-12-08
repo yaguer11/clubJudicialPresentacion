@@ -170,8 +170,8 @@
   function play() {
     reset();
     build();
-    KEYS.forEach((_, i) => timers.push(setTimeout(() => { show(i); shown = i + 1; }, 500 + i * 1400)));
-    timers.push(setTimeout(() => status && status.classList.add("on"), 500 + KEYS.length * 1400 + 300));
+    KEYS.forEach((_, i) => timers.push(setTimeout(() => { show(i); shown = i + 1; }, 100 + i * 1400)));
+    timers.push(setTimeout(() => status && status.classList.add("on"), 100 + KEYS.length * 1400 + 300));
   }
 
   // al cambiar el tamaño, redibuja sin repetir la animación
@@ -181,7 +181,7 @@
     for (let i = 0; i < shown; i++) show(i, true);
   });
 
-  if (window.beOnSlideActive) window.beOnSlideActive(slide, play, reset);
+  window.ppsPlayGate(slide, play, reset);
 })();
 
 /* ====================================================================
@@ -273,7 +273,58 @@
       timer = setTimeout(() => step(nid), 1800);
     });
   }
-  function play() { reset(); const id = run; timer = setTimeout(() => step(id), 1800); }
+  function play() { reset(); const id = run; timer = setTimeout(() => step(id), 600); }
   reset();
-  if (window.beOnSlideActive) window.beOnSlideActive(slide, play, reset);
+  window.ppsPlayGate(slide, play, reset);
+})();
+
+/* ====================================================================
+ DIAPOSITIVA — Sistema de diseño con tokens: se cambia un token en
+ theme.js y toda la mini interfaz responde junta.
+ ==================================================================== */
+(function () {
+  const body = document.querySelector(".slide-body.tk");
+  if (!body) return;
+  const slide = body.closest(".slide");
+  const ui = body.querySelector(".tk-ui");
+  const msg = body.querySelector(".tk-msg");
+  const line = (k) => body.querySelector(`.tk-ln[data-k="${k}"]`);
+  const STEPS = [
+    ["p", "#2A9D8F", "--p", "#2a9d8f", "Cambio <b>primary.main</b>: botones, precios e indicadores cambian juntos."],
+    ["p", "#D4AF37", "--p", "#d4af37", "Vuelve el dorado: <b>un solo lugar</b> para toda la app."],
+    ["r", "4px", "--r", "4px", "Cambio <b>radius.card</b>: todas las tarjetas se ajustan."],
+    ["r", "16px", "--r", "16px", "<b>createTheme(tokens)</b> → cada componente lee el mismo valor."],
+  ];
+  const INIT = msg.innerHTML;
+  let timer = null, i = 0;
+  function step() {
+    const [k, txt, v, val, m] = STEPS[i++ % STEPS.length];
+    body.querySelectorAll(".tk-ln.on").forEach((l) => l.classList.remove("on"));
+    const ln = line(k), el = ln.querySelector(".tk-val");
+    ln.classList.add("on");
+    el.textContent = `"${txt}"`;
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    setTimeout(() => ui.style.setProperty(v, val), 350);
+    msg.innerHTML = m;
+  }
+  function reset() {
+    clearInterval(timer);
+    clearTimeout(timer);
+    timer = null;
+    i = 0;
+    ui.style.removeProperty("--p");
+    ui.style.removeProperty("--r");
+    line("p").querySelector(".tk-val").textContent = '"#D4AF37"';
+    line("r").querySelector(".tk-val").textContent = '"16px"';
+    body.querySelectorAll(".tk-ln.on").forEach((l) => l.classList.remove("on"));
+    msg.innerHTML = INIT;
+  }
+  function play() {
+    reset();
+    step();
+    timer = setInterval(step, 2800);
+  }
+  window.ppsPlayGate(slide, play, reset);
 })();

@@ -1,39 +1,33 @@
 const slide = {
   "id": 15,
-  "type": "frontend-custom",
-  "speaker": "matias",
-  "speakerLabel": "MG · Frontend",
+  "type": "split",
+  "speaker": "german",
+  "speakerLabel": "GM · Backend",
   "block": "BLOQUE 3 — AUTENTICACIÓN Y REGISTRO",
   "blockTag": "Bloque 3 · Autenticación",
-  "title": "Frontend: Acceso, Registro y Sesiones",
-  "subtitle": "Ingresos separados para socios y personal",
-  "routes": [
-    "/login",
-    "/register",
-    "/admin/login",
-    "/validar-email/:token",
-    "/reset-password"
-  ],
-  "images": [
+  "title": "Backend: API de Autenticación",
+  "subtitle": "Esquema de doble token JWT y autorización RBAC",
+  "cards": [
     {
-      "src": "assets_presentacion/frontend/fe_login.jpg",
-      "alt": "Pantalla de inicio de sesión de socios"
+      "accent": "accent-green",
+      "heading": "Doble Token",
+      "list": [
+        "Access token corto",
+        "Refresh token de 7 días",
+        "BcryptJS para contraseña"
+      ]
     },
     {
-      "src": "assets_presentacion/frontend/fe_register.jpg",
-      "alt": "Registro de socios"
-    },
-    {
-      "src": "assets_presentacion/frontend/fe_admin_login.jpg",
-      "alt": "Ingreso del personal"
+      "accent": "accent-gold",
+      "heading": "Endpoints",
+      "code": "<span class=\"method m-post\">POST</span> /api/auth/login-socio<br><span class=\"method m-post\">POST</span> /api/auth/login-admin<br><span class=\"method m-post\">POST</span> /api/auth/refresh-token"
     }
-  ],
-  "html": "Contenido maquetado directamente en presentacion_pps.html (estilos en presentacion_frontend.css)."
+  ]
 };
 
 export const notes = {
-  "speaker": "Matías Giménez [Frontend]",
-  "content": "<strong>Qué decir:</strong> 'En el cliente hay dos ingresos: /login para socios, con DNI, y /admin/login para el personal. Cada uno guarda su propio token y refresh token, así una sesión no pisa a la otra. El registro es guiado: primero se elige el tipo de socio y el formulario se adapta; se puede cargar el grupo familiar con la foto del DNI, que se guarda en Railway, y la cuenta queda pendiente hasta que la aprueba secretaría.'",
-  "handover": "Pase a Elenio: Pasamos al Módulo de Socios. Elenio explicará el modelo de datos de miembros y familias."
+  "speaker": "Germán Muñoz [Backend]",
+  "content": "<strong>Qué decir:</strong> 'La API de autenticación implementa un esquema de doble token JWT: Access Token de 15 minutos para peticiones seguras y Refresh Token de 7 días para renovación silenciosa. Las contraseñas se guardan como hash bcrypt con 10 rondas de salt. En cada endpoint protegido primero se verifica el JWT: si falta o venció, la API responde 401. Después, los middlewares de rol como isAdmin o canManageAlquileres validan los permisos: si el rol no alcanza, responde 403 Forbidden.'",
+  "handover": "Pase a Matías: Matías mostrará cómo consume el frontend esta capa de autenticación."
 };
 export default slide;
